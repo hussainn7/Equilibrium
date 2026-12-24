@@ -2,10 +2,11 @@
 # Builds Equilibrium.ipa for tools that sign apps with your own Apple ID.
 #   tools/release/ipa.sh [output folder]
 set -euo pipefail
-cd "${0:A:h}/../../ios"
-out=${1:-../build}
+repo=${0:A:h:h:h}
+out=${1:-$repo/build}
 mkdir -p "$out"
 out=${out:A}
+cd "$repo/ios"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
