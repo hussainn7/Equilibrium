@@ -153,7 +153,8 @@ public struct ChatGPTLogin: Sendable {
         body += String(repeating: "=", count: (4 - body.count % 4) % 4)
         guard let data = Data(base64Encoded: body),
               let claims = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let issuer = claims["iss"] as? String, URL(string: issuer)?.host?.hasSuffix("openai.com") == true,
+              let issuer = (claims["iss"] as? String).flatMap(URL.init)?.host,
+              issuer == "openai.com" || issuer.hasSuffix(".openai.com"),
               let expiry = claims["exp"] as? Double, expiry > now.timeIntervalSince1970 - 60 else { return false }
         let audience = (claims["aud"] as? [String]) ?? [claims["aud"] as? String].compactMap { $0 }
         return audience.contains(clientID) && claims["nonce"] as? String == nonce
