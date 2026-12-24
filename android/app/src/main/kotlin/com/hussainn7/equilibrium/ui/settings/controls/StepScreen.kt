@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -37,6 +38,7 @@ import com.hussainn7.equilibrium.ui.shell.page
  * of the thumb.
  *
  * @param stage what the step shows now. A new one fades in and starts at its top.
+ * @param leadsOn false where nothing can be done, so there is no room for it either.
  */
 @Composable
 fun <T> StepScreen(
@@ -44,6 +46,7 @@ fun <T> StepScreen(
     stage: T,
     showsBack: Boolean = true,
     stageKey: (T) -> Any? = { it },
+    leadsOn: (T) -> Boolean = { true },
     actions: @Composable ColumnScope.(T) -> Unit,
     content: @Composable ColumnScope.(T) -> Unit,
 ) {
@@ -61,12 +64,13 @@ fun <T> StepScreen(
                 Column(Modifier.fillMaxSize().verticalScroll(own)) {
                     Column(Modifier.page()) {
                         content(shown)
-                        if (!isPinned) Actions { actions(shown) }
+                        if (!isPinned && leadsOn(shown)) Actions { actions(shown) }
                     }
                 }
             }
-            if (isPinned) {
-                EngravedRule()
+            if (isPinned && leadsOn(stage)) {
+                // Lies on the end of the text, where a section may have a rule of its own.
+                EngravedRule(Modifier.offset(y = (-2).dp))
                 Box(Modifier.page()) { Actions { actions(stage) } }
             }
         }
@@ -76,7 +80,7 @@ fun <T> StepScreen(
 @Composable
 private fun Actions(content: @Composable ColumnScope.() -> Unit) {
     Column(
-        Modifier.fillMaxWidth().navigationBarsPadding().padding(start = margin, end = margin, top = 16.dp, bottom = 6.dp),
+        Modifier.fillMaxWidth().navigationBarsPadding().padding(start = margin, end = margin, top = 14.dp, bottom = 14.dp),
         Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally, content,
     )
 }

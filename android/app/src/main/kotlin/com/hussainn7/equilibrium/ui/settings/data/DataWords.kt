@@ -21,7 +21,11 @@ val SyncMetric.title: String get() = if (this == SyncMetric.HRV) "Heart rate var
 
 /** "resting heart rate", but "HRV" and "VO₂ max". */
 val SyncMetric.midSentence: String
-    get() = if (this == SyncMetric.HRV || this == SyncMetric.VO2_MAX) label else label.lowercase()
+    get() = when (this) {
+        SyncMetric.HRV -> label
+        SyncMetric.VO2_MAX -> label.replace(' ', '\u00A0')
+        else -> label.lowercase()
+    }
 
 /** "synced at 07:10", or what is in the way. */
 fun AppState.syncWords(): String? = when {

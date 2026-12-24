@@ -52,7 +52,7 @@ fun SwitchRow(title: String, detail: String, isOn: Boolean, onChange: (Boolean) 
     val words = @Composable { words: Modifier ->
         Column(words, verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(title, Role.ROW, weight = 600)
-            Text(detail, Role.LABEL, color = palette.ink2)
+            SmallPrint(detail)
         }
     }
     if (isLargeText) {

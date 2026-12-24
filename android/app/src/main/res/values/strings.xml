@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Equilibrium</string>
     <string name="rationale_title">What Equilibrium does with your data</string>
-    <string name="rationale_why">Sleep, heart rate, heart rate variability, breathing, blood oxygen, skin temperature, steps, distance, calories, workouts and VO₂ max are used to work out your recovery, load and sleep. Equilibrium only reads. It never changes anything in Health Connect.</string>
+    <string name="rationale_why">Sleep, heart rate, heart rate variability, breathing, blood oxygen, skin temperature, steps, distance, calories, workouts and VO₂ max are used to work out your recovery, load and sleep. Equilibrium only reads. It never changes anything in Health Connect.</string>
     <string name="rationale_where_title">Where it goes</string>
     <string name="rationale_where">Your data stays on this phone. There is no account and no server. Only if you set up an AI that runs elsewhere are the numbers it needs sent to it. AI on this phone uses a library from Google that sends Google technical diagnostics, never your questions or your data.</string>
     <string name="rationale_choice_title">What you decide</string>

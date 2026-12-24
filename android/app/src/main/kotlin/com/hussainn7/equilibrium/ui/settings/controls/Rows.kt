@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.hussainn7.equilibrium.ui.design.EngravedRule
 import com.hussainn7.equilibrium.ui.design.Role
 import com.hussainn7.equilibrium.ui.design.Text
+import com.hussainn7.equilibrium.ui.design.keepingLastWords
 import com.hussainn7.equilibrium.ui.design.margin
 import com.hussainn7.equilibrium.ui.design.palette
 
@@ -49,7 +50,7 @@ fun RowSection(title: String? = null, note: String? = null, content: @Composable
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 if (title != null) Text(title, Role.SECTION, Modifier.semantics { heading() })
-                if (note != null) Text(note, Role.LABEL, color = palette.ink2)
+                if (note != null) SmallPrint(note)
             }
         }
         content()
@@ -104,7 +105,7 @@ fun Statements(vararg items: String) {
                 Box(Modifier.height((Role.ROW.size * 1.35f * scale).dp), contentAlignment = Alignment.Center) {
                     Spacer(Modifier.size((9 * scale).dp, (1.8f * scale).dp).background(palette.ink))
                 }
-                Text(text, Role.ROW)
+                Text(text.keepingLastWords, Role.ROW)
             }
         }
     }
@@ -112,7 +113,7 @@ fun Statements(vararg items: String) {
 
 /** What else there is to know, in small print. */
 @Composable
-fun SmallPrint(text: String, modifier: Modifier = Modifier) = Text(text, Role.LABEL, modifier, color = palette.ink2)
+fun SmallPrint(text: String, modifier: Modifier = Modifier) = Text(text.keepingLastWords, Role.LABEL, modifier, color = palette.ink2)
 
 /** Text as it is, sunk into the surface like something to read off. */
 @Composable
