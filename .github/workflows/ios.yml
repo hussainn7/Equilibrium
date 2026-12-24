@@ -1,0 +1,30 @@
+name: iOS
+on:
+  push:
+    branches: [main]
+    paths: [ios/**, shared/**, tools/**, .github/workflows/ios.yml]
+  pull_request:
+    paths: [ios/**, shared/**, tools/**, .github/workflows/ios.yml]
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the core against the mock Google server
+        run: |
+          node tools/mock-google-health/server.mjs --flaky > /tmp/mock.log &
+          sleep 1
+          cd ios && MOCK_GOOGLE_HEALTH=http://127.0.0.1:8787 swift test
+      - name: Build the app and widgets
+        run: |
+          brew install xcodegen
+          cd ios
+          xcodegen generate
+          xcodebuild -project Equilibrium.xcodeproj -scheme Equilibrium \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet build
