@@ -7,6 +7,8 @@ struct EntryField: View {
     @Binding var text: String
     /// Shows dots instead of the text.
     var isSecret = false
+    /// Grows with the text, for whole sentences.
+    var isLong = false
     /// Offers the clipboard and hands over what was in it.
     var onPaste: (() -> Void)?
     var onSubmit: () -> Void = {}
@@ -50,6 +52,17 @@ struct EntryField: View {
         let prompt = Text(example).foregroundStyle(Palette.ink2)
         if isSecret {
             SecureField(label, text: $text, prompt: prompt)
+        } else if isLong {
+            TextField(label, text: $text, prompt: prompt, axis: .vertical)
+                .lineLimit(1...6)
+                .padding(.vertical, 13)
+                .onChange(of: text) { _, new in
+                    // Return ends the entry here too, instead of starting a new line.
+                    guard new.contains("\n") else { return }
+                    text = new.replacingOccurrences(of: "\n", with: " ").trimmingCharacters(in: .whitespaces)
+                    isFocused = false
+                    onSubmit()
+                }
         } else {
             TextField(label, text: $text, prompt: prompt)
         }

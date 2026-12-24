@@ -38,6 +38,7 @@ struct StepScreen<Content: View, Actions: View>: View {
 
     private var buttons: some View {
         VStack(spacing: 4) { actions }
+            .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
             .padding(.horizontal, margin)
             .padding(.top, 16)

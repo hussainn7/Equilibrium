@@ -19,7 +19,7 @@ struct HandoffPage: View {
             EngravedRule()
             VStack(alignment: .leading, spacing: 18) {
                 Choices(options: Handoff.allCases.map { ($0, name($0)) }, selection: $app)
-                EntryField(label: "Your question", example: Self.fallback, text: $question)
+                EntryField(label: "Your question", example: Self.fallback, text: $question, isLong: true)
             }
             .padding(.horizontal, margin)
             .padding(.vertical, 22)
