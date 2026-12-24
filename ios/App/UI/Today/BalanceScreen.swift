@@ -248,13 +248,21 @@ private struct DaysPart: View {
                     days: content.days.map { .init(day: $0.key, load: $0.day.flatMap { VialReading($0).load }, range: $0.day.flatMap(range)) },
                     typical: content.day.balance.typicalLoad, showsNumbers: showsNumbers, selection: $selection
                 )
-                ChartKey(items: [(.bubble, "Load"), (.range, "Range that day"), (.typical, "Typical day")])
+                ChartKey(items: key)
             }
         }
     }
 
+    private var key: [(mark: KeyMark, label: String)] {
+        var items: [(mark: KeyMark, label: String)] = [(.bubble, "Load")]
+        if content.days.contains(where: { $0.day.flatMap(range) != nil }) { items.append((.range, "Range that day")) }
+        if content.day.balance.typicalLoad != nil { items.append((.typical, "Typical day")) }
+        return items
+    }
+
+    /// Only ranges that have settled; a first estimate would look just as certain here.
     private func range(_ day: DaySummary) -> ClosedRange<Double>? {
-        day.balance.state == .unknown ? nil : day.balance.target
+        day.balance.state == .unknown || day.isLearning ? nil : day.balance.target
     }
 
     private func reading(_ key: String) -> String {

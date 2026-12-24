@@ -11,7 +11,7 @@ struct BalanceWords {
     private var range: String { isToday ? "today’s range" : "that day’s range" }
 
     var verdict: String {
-        guard let recovery = day.recovery else { return isToday ? "No range yet today" : "No range that day" }
+        guard let recovery = day.recovery else { return isToday ? (isEvening ? "No range today" : "No range yet today") : "No range that day" }
         if recovery.isCalibrating { return "Learning your usual" }
         switch balance.state {
         case .over: return "Past \(range)"
@@ -27,7 +27,7 @@ struct BalanceWords {
     /// Why the range sits where it does.
     var reason: String {
         guard let recovery = day.recovery else {
-            return "The range comes from your recovery, and that needs a night with your resting heart rate."
+            return "The range comes from your recovery, and that needs a night with your band on."
         }
         if recovery.isCalibrating { return "The range is a first estimate. It gets personal after a few more nights." }
         guard let typical = balance.typicalLoad else {
