@@ -28,7 +28,6 @@ import com.hussainn7.equilibrium.ui.shell.LocalRepository
 import com.hussainn7.equilibrium.ui.shell.open
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.time.Instant
 
 /** What the screen shows on the way to real data. */
 internal sealed interface Stage {
@@ -50,11 +49,11 @@ internal enum class Refusal {
 }
 
 /**
- * @param before when the last sync before this try was.
+ * @param before when the last sync before this try was, in milliseconds.
  * @param found null while it is being counted.
  */
 internal fun stage(
-    hasTried: Boolean, isBusy: Boolean, before: Instant?, lastSync: Instant?, found: FoundData?, problem: AppProblem?,
+    hasTried: Boolean, isBusy: Boolean, before: Long?, lastSync: Long?, found: FoundData?, problem: AppProblem?,
 ): Stage = when {
     !hasTried -> Stage.Steps
     isBusy || found == null -> Stage.Reading
@@ -75,16 +74,19 @@ internal class Connecting(
 
     var hasTried by kept.hasTried
         private set
-    private var beforeMillis by kept.before
+    var before by kept.before
+        private set
     var refusal by kept.refusal
         private set
     var isWorking by mutableStateOf(false)
         private set
-    val before: Instant? get() = beforeMillis?.let(Instant::ofEpochMilli)
 
     /** Null until the first look at Health Connect is done. */
     var access by mutableStateOf<Access?>(null)
-        internal set
+        private set
+
+    /** Something was allowed before that first look, because Android had rebuilt the app behind its question. */
+    private var isAllowed = false
     internal var askForData: (Set<String>) -> Unit = {}
     internal var askForExtras: (Set<String>) -> Unit = {}
 
@@ -100,12 +102,20 @@ internal class Connecting(
     }
 
     internal fun answered(granted: Set<String>, isSilent: Boolean) {
-        val access = access ?: return
-        if (granted.any { it in access.wanted.data }) {
-            askForRest(access.copy(granted = access.granted + granted))
-        } else {
-            refusal = if (isSilent || refusal != null) Refusal.FOR_GOOD else Refusal.ONCE
+        val access = access
+        when {
+            granted.isEmpty() -> refusal = if (isSilent || refusal != null) Refusal.FOR_GOOD else Refusal.ONCE
+            access == null -> isAllowed = true
+            else -> askForRest(access.copy(granted = access.granted + granted))
         }
+    }
+
+    internal fun looked(access: Access?) {
+        this.access = access
+        if (access?.sharesData != true) return
+        // Back from Health Connect, where it was allowed.
+        if (refusal == Refusal.FOR_GOOD) read() else if (isAllowed) askForRest(access)
+        isAllowed = false
     }
 
     private fun askForRest(access: Access) {
@@ -113,7 +123,7 @@ internal class Connecting(
     }
 
     fun read() {
-        beforeMillis = repository.sync.value.lastSync?.toEpochMilli()
+        before = repository.sync.value.lastSync?.toEpochMilli()
         refusal = null
         isWorking = true
         hasTried = true
@@ -140,11 +150,7 @@ internal fun rememberConnecting(isUnderWay: Boolean): Connecting {
     val access by rememberAccess()
     connecting.askForData = rememberPermissionRequest(connecting::answered)
     connecting.askForExtras = rememberPermissionRequest { _, _ -> connecting.read() }
-    LaunchedEffect(access) {
-        connecting.access = access
-        // Back from Health Connect, where it was allowed.
-        if (connecting.refusal == Refusal.FOR_GOOD && access?.sharesData == true) connecting.read()
-    }
+    LaunchedEffect(access) { connecting.looked(access) }
     return connecting
 }
 
@@ -159,7 +165,7 @@ internal fun Connecting.currentStage(): Stage {
     LaunchedEffect(found) {
         if (!isBusy) found.value = withContext(Dispatchers.Default) { FoundData.count(days, app.today) }
     }
-    val stage = stage(hasTried, isBusy, before, app.sync.lastSync, found.value, app.problem)
+    val stage = stage(hasTried, isBusy, before, app.sync.lastSync?.toEpochMilli(), found.value, app.problem)
     val current by rememberUpdatedState(stage)
     // Whoever comes back from Google Health wants to know whether it helped.
     LifecycleEventEffect(Lifecycle.Event.ON_START) { if (current == Stage.Nothing) lookAgain() }

@@ -4,14 +4,13 @@ import com.hussainn7.equilibrium.core.model.DayRecord
 import com.hussainn7.equilibrium.data.AppProblem
 import com.hussainn7.equilibrium.ui.TODAY
 import com.hussainn7.equilibrium.ui.settings.data.FoundData
-import java.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
 
 class ConnectingTest {
-    private val earlier = Instant.parse("2026-12-20T08:00:00Z")
-    private val now = Instant.parse("2026-12-24T08:00:00Z")
+    private val earlier = 1_000L
+    private val now = 2_000L
     private val nothing = FoundData.count(emptyMap(), TODAY)
     private val steps = FoundData.count(mapOf(TODAY to DayRecord(TODAY, steps = 10)), TODAY)
     private val problem = AppProblem("Health Connect didn’t answer.")
