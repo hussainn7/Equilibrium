@@ -1,7 +1,8 @@
 package com.hussainn7.equilibrium.core.ai
 
 object Prompts {
-    private const val LONGEST_QUESTION = 400
+    /** Longer questions are cut off. */
+    const val LONGEST_QUESTION = 400
 
     val system = """
         You are an assistant in a fitness app who explains a person's sleep, recovery and training numbers in plain words.
