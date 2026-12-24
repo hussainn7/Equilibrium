@@ -84,7 +84,7 @@ class BalanceStrip(private val reading: Reading) : Face {
     override fun draw(board: Board) = with(board) {
         housing()
         val left = 18f
-        val most = width * 0.42f - left
+        val most = width * 0.46f - left
         val verdict = pen.fit(reading.headline, 18f, 600, colors.ink, most, height * 0.42f, maxLines = 2)
         val (range, time) = rangeAndTime(reading, 14f, 13f, most)
         val hasNote = reading.time.isNotEmpty()
