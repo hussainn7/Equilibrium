@@ -97,3 +97,25 @@ Both platforms must agree. Change Swift and Kotlin together, then rewrite the sh
 cd ios && UPDATE_FIXTURES=1 swift test
 cd ../android && ./gradlew :core:test
 ```
+
+## Making a release
+
+Raise the version in `ios/project.yml` and `android/app/build.gradle.kts`, and describe it in `CHANGELOG.md`.
+
+```sh
+tools/release/ipa.sh   # build/Equilibrium.ipa, without a signature
+tools/release/apk.sh   # build/Equilibrium.apk, signed
+```
+
+The APK needs a key, described in `android/keystore.properties` (never committed):
+
+```
+storeFile=/path/to/release.jks
+storePassword=…
+keyAlias=…
+keyPassword=…
+```
+
+Keep that key. Android only installs an update that is signed with the same one.
+
+Attach both files to a GitHub release under these exact names, because the website links to the latest ones.

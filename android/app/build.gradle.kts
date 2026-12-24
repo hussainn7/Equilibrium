@@ -1,9 +1,15 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+}
+
+// Where the release key is and how to open it. The file stays on the computer that makes releases.
+val releaseKey = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { file ->
+    Properties().apply { file.inputStream().use(::load) }
 }
 
 android {
@@ -24,10 +30,28 @@ android {
         compose = true
     }
 
+    signingConfigs {
+        releaseKey?.let { key ->
+            create("release") {
+                storeFile = file(key.getProperty("storeFile"))
+                storePassword = key.getProperty("storePassword")
+                keyAlias = key.getProperty("keyAlias")
+                keyPassword = key.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         // `-PmockAI=http://10.0.2.2:8788` points a debug build at tools/mock-ai.
         debug { buildConfigField("String", "MOCK_AI", "\"${providers.gradleProperty("mockAI").getOrElse("")}\"") }
-        release { buildConfigField("String", "MOCK_AI", "\"\"") }
+        release {
+            buildConfigField("String", "MOCK_AI", "\"\"")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            // Null without a key: the build works, but the app has to be signed before it installs.
+            signingConfig = signingConfigs.findByName("release")
+        }
     }
 
     compileOptions {

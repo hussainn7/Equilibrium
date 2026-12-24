@@ -22,6 +22,7 @@ android/local.properties
 keystore.properties
 
 # Everything else
+/build/
 node_modules/
 .DS_Store
 .idea/
