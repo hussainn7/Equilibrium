@@ -19,6 +19,9 @@ abstract class InstrumentWidget : AppWidgetProvider() {
 
     override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) =
         redraw(context, intArrayOf(id))
+
+    /** The last of its kind is gone. Without any widget left, the next update is called off. */
+    override fun onDisabled(context: Context) = redraw(context)
 }
 
 class BalanceWidget : InstrumentWidget()
