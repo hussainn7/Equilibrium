@@ -39,6 +39,7 @@ class AppRepositoryTest {
     private var now: Instant = LocalDate.parse(today).atTime(15, 0).atZone(ZoneId.systemDefault()).toInstant()
     private val background = mutableListOf<Boolean>()
     private var snapshots = 0
+    private var wipes = 0
 
     private class Health : HealthAccess {
         override var status = HealthStatus.AVAILABLE
@@ -68,6 +69,7 @@ class AppRepositoryTest {
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
         scheduleBackgroundSync = { background += it },
         onSnapshot = { snapshots++ },
+        onWipe = { wipes++ },
         now = { now },
     )
 
@@ -198,6 +200,7 @@ class AppRepositoryTest {
         assertFalse(File(folder.root, Snapshot.FILE_NAME).exists())
         assertFalse(File(folder.root, "health/days.json").exists())
         assertFalse(background.last())
+        assertEquals(1, wipes)
     }
 
     @Test

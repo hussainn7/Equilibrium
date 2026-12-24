@@ -53,6 +53,8 @@ class AppRepository(
     private val scheduleBackgroundSync: (Boolean) -> Unit,
     /** Called after every change to the snapshot, for the widgets. */
     private val onSnapshot: () -> Unit = {},
+    /** Forgets what is stored outside of the repository. */
+    private val onWipe: suspend () -> Unit = {},
     private val now: () -> Instant = Instant::now,
 ) {
     private val store = DayStore(File(directory, "health"))
@@ -213,6 +215,7 @@ class AppRepository(
         _sync.value = SyncState()
         _journal.value = emptyMap()
         show(emptyMap())
+        onWipe()
     }
 
     // Changing
