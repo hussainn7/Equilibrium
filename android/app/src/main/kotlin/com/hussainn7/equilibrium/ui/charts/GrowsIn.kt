@@ -13,6 +13,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onVisibilityChanged
+import androidx.compose.ui.platform.LocalContext
+import com.hussainn7.equilibrium.ui.design.reducesMotion
 
 /** How far the lines of a chart have grown from their baseline. */
 @Stable
@@ -34,7 +36,8 @@ class Growth internal constructor(hasGrown: Boolean) {
  */
 @Composable
 fun rememberGrowth(): Growth {
-    var hasGrown by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+    var hasGrown by rememberSaveable { mutableStateOf(context.reducesMotion()) }
     val growth = remember { Growth(hasGrown) }
     if (growth.isSeen) {
         LaunchedEffect(growth) {
