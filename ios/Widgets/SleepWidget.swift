@@ -76,11 +76,14 @@ struct LockValue: View {
     var body: some View {
         ZStack {
             AccessoryWidgetBackground()
-            VStack(spacing: 0) {
-                value.font(Typeface.fixed(24, weight: 600)).lineLimit(1).minimumScaleFactor(0.6).widgetAccentable()
-                Text(name).font(Typeface.fixed(11, weight: 600)).lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(.secondary)
-            }
-            .padding(.horizontal, 5)
+            // Fixed places, so that two of these side by side share their lines, and the
+            // name stays high enough for the circle to be wide around it.
+            value.font(Typeface.fixed(24, weight: 600)).lineLimit(1).minimumScaleFactor(0.6).widgetAccentable()
+                .padding(.horizontal, 5)
+                .offset(y: -6)
+            Text(name).font(Typeface.fixed(10, weight: 650)).lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(.secondary)
+                .padding(.horizontal, 7)
+                .offset(y: 11)
         }
         .containerBackground(.clear, for: .widget)
     }
