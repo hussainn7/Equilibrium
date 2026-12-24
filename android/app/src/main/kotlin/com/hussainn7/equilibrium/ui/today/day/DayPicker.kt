@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -93,7 +94,10 @@ fun DayPicker(selected: String, onSelect: (String) -> Unit, onDismiss: () -> Uni
 private fun Key() {
     Column(Modifier.clearAndSetSemantics {}) {
         EngravedRule()
-        FlowRow(Modifier.padding(horizontal = margin, vertical = 12.dp), Arrangement.spacedBy(20.dp), Arrangement.spacedBy(6.dp)) {
+        FlowRow(
+            Modifier.navigationBarsPadding().padding(horizontal = margin, vertical = 12.dp), Arrangement.spacedBy(20.dp),
+            Arrangement.spacedBy(6.dp),
+        ) {
             for ((level, label) in listOf(1.7 to "Over", 0.0 to "In range", -1.7 to "Under")) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Staff(listOf(level), listOf(true), Modifier.width(26.dp))
