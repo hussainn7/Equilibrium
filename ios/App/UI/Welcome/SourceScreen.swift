@@ -39,10 +39,10 @@ struct SourceRowLabel: View {
     var body: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 5) {
-                Flow(spacing: 10, lineSpacing: 4) {
-                    Text(source == .google ? "Google directly" : "Apple Health").type(.section).foregroundStyle(Palette.ink)
-                    if isCurrent { Tag(text: "Connected") } else if source == .appleHealth { Tag(text: "Recommended") }
-                }
+                TaggedTitle(
+                    title: source == .google ? "Google directly" : "Apple Health",
+                    tag: isCurrent ? "Connected" : source == .appleHealth ? "Recommended" : nil
+                )
                 Text(text).type(.label).foregroundStyle(Palette.ink2)
             }
             .multilineTextAlignment(.leading)

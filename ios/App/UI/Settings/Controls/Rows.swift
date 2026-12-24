@@ -63,21 +63,26 @@ extension Opening where Extra == EmptyView {
     init(_ title: String, _ text: String) { self.init(title: title, text: text) { EmptyView() } }
 }
 
-/// Numbered steps, for things to do in another app.
-struct Steps: View {
-    let items: [String]
+/// Something to do in another app. The words between ** are the ones to look for on its
+/// screen. They are set in bold by hand, because Markdown can't move a variable font.
+struct Directions: View {
+    let text: String
+    var role = TextRole.reason
+    @ScaledMetric private var scale = 1.0
+
+    init(_ text: String, role: TextRole = .reason) {
+        self.text = text
+        self.role = role
+        _scale = ScaledMetric(wrappedValue: 1, relativeTo: role.scalesWith)
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            ForEach(Array(items.enumerated()), id: \.offset) { number, text in
-                HStack(alignment: .firstTextBaseline, spacing: 14) {
-                    Text("\(number + 1)").type(.row, weight: 650).foregroundStyle(Palette.ink)
-                    // Bold parts are the words to look for on the other app's screen.
-                    Text(LocalizedStringKey(text)).type(.reason).foregroundStyle(Palette.ink)
-                }
-                .accessibilityElement(children: .combine)
+        let bold = Typeface.fixed(role.size * scale, weight: 650)
+        text.components(separatedBy: "**").enumerated()
+            .reduce(Text(verbatim: "")) { whole, part in
+                whole + (part.offset % 2 == 1 ? Text(part.element).font(bold) : Text(part.element))
             }
-        }
+            .type(role)
     }
 }
 

@@ -37,6 +37,7 @@ struct StepScreen<Content: View, Actions: View>: View {
 
     private var buttons: some View {
         VStack(spacing: 4) { actions }
+            .frame(maxWidth: .infinity)
             .padding(.horizontal, margin)
             .padding(.top, 16)
             .padding(.bottom, 6)
@@ -57,8 +58,9 @@ struct StepScreen<Content: View, Actions: View>: View {
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .foregroundStyle(Palette.ink)
         .padding(.horizontal, margin)
         .frame(minHeight: 48)
-        .background { Palette.lit.ignoresSafeArea() }
+        .background { HeaderBackground() }
     }
 }

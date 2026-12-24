@@ -62,12 +62,11 @@ struct NothingFound: View {
                 Opening("Nothing found yet", "iPhones don’t tell an app whether there is no data or whether it may not read it. So it’s one of these two.")
                 EngravedRule()
                 Part("Is the data there?") {
-                    Text("In Google Health, open **Connections**, then **Apps and services**. Apple Health should be on, with all categories. The first transfer can take a while.")
-                        .type(.reason)
+                    Directions("In Google Health, open **Connections**, then **Apps and services**. Apple Health should be on, with all categories. The first transfer can take a while.")
                 }
                 Part("May Equilibrium read it?") {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("In the Health app, press your picture, then **Apps**, then **Equilibrium**, and turn on all.").type(.reason)
+                        Directions("In the Health app, press your picture, then **Apps**, then **Equilibrium**, and turn on all.")
                         if let url = Self.health {
                             Button("Open the Health app") { openURL(url) }.buttonStyle(QuietButtonStyle())
                         }

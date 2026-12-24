@@ -14,6 +14,9 @@ struct ConnectScreen: View {
     @State private var clientID = ""
     /// Said under the steps, such as a cancelled sign-in.
     @State private var remark: String?
+    /// Counts the tries, so a late answer to an earlier one changes nothing.
+    @State private var attempt = 0
+    @State private var isSlow = false
 
     enum Stage: Equatable { case steps, waiting, found, nothing, failed(String) }
 
@@ -38,6 +41,7 @@ struct ConnectScreen: View {
         .animation(.easeOut(duration: 0.25), value: model.isSyncing)
         .animation(.easeOut(duration: 0.25), value: stage)
         .onAppear { clientID = model.settings.googleClientID }
+        .task(id: attempt) { await watch() }
     }
 
     private var name: String { source == .google ? "Google" : "Apple Health" }
@@ -66,7 +70,9 @@ struct ConnectScreen: View {
             switch stage {
             case .steps, .waiting:
                 Button(action: connect) {
-                    if stage == .waiting {
+                    if isSlow {
+                        Text("Ask again")
+                    } else if stage == .waiting {
                         HStack(spacing: 12) {
                             WorkingMark(color: Palette.enamel)
                             Text(source == .google ? "Waiting for Google" : "Waiting for Apple Health")
@@ -76,7 +82,7 @@ struct ConnectScreen: View {
                     }
                 }
                 .buttonStyle(PrimaryButtonStyle())
-                .disabled(stage == .waiting || (source == .google && clientID.isEmpty))
+                .disabled((stage == .waiting && !isSlow) || (source == .google && clientID.isEmpty))
                 if isFirstRun { demo }
             case .found:
                 Button(isFirstRun ? "Open Today" : "Done", action: finish).buttonStyle(PrimaryButtonStyle())
@@ -110,13 +116,26 @@ struct ConnectScreen: View {
         run { await model.sync() }
     }
 
+    /// Apple Health sometimes never answers. The sign-in with Google has its own way out.
+    private func watch() async {
+        guard stage == .waiting, source == .appleHealth else { return }
+        try? await Task.sleep(for: .seconds(8))
+        guard !Task.isCancelled, stage == .waiting, !model.isSyncing else { return }
+        isSlow = true
+        remark = "Apple Health hasn’t answered yet. Ask again, or close Equilibrium and open it once more."
+    }
+
     private func run(_ work: @escaping () async -> Void) {
         let before = model.lastSync
+        attempt += 1
+        isSlow = false
+        let mine = attempt
         model.problem = nil
         Task {
             await work()
             // The demo was picked while the sync was still running.
-            guard !model.isDemo else { return }
+            guard !model.isDemo, mine == attempt else { return }
+            isSlow = false
             let problem = model.problem
             found = await FoundData.count(model.days, log: model.syncLog, today: model.today)
             if model.lastSync != before {

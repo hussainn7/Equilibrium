@@ -14,7 +14,7 @@ extension View {
                 case .sent: SentPage()
                 }
             }
-            .toolbar(.hidden, for: .navigationBar)
+            .insideSheet()
         }
     }
 }

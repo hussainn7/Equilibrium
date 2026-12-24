@@ -15,16 +15,14 @@ struct HealthSteps: View {
             EngravedRule()
             Part("1. In Google Health") {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Open **Connections**, then **Apps and services**, then **Apple Health**. Press **Get started** and turn on all categories.")
-                        .type(.reason)
+                    Directions("Open **Connections**, then **Apps and services**, then **Apple Health**. Press **Get started** and turn on all categories.")
                     if let url = Self.googleHealth {
                         Button("Find Google Health in the App Store") { openURL(url) }.buttonStyle(QuietButtonStyle())
                     }
                 }
             }
             Part("2. Here") {
-                Text("Press **Allow reading** below and turn on all categories. Equilibrium only reads. It never writes to Apple Health.")
-                    .type(.reason)
+                Directions("Press **Allow reading** below and turn on all categories. Equilibrium only reads. It never writes to Apple Health.")
             }
             Part("What doesn’t come this way") {
                 VStack(alignment: .leading, spacing: 12) {
@@ -73,8 +71,7 @@ struct GoogleSteps: View {
                 }
             }
             Part("What to expect") {
-                Text("Google warns that the app isn’t verified. That is the project you just made yourself. Choose **Advanced**, then continue, and allow all four kinds of data.")
-                    .type(.reason)
+                Directions("Google warns that the app isn’t verified. That is the project you just made yourself. Choose **Advanced**, then continue, and allow all four kinds of data.")
             }
             Text("Your data goes from Google to this iPhone and nowhere else. You can end the access at any time, here or in your Google account.")
                 .type(.label).foregroundStyle(Palette.ink2)

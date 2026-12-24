@@ -37,6 +37,24 @@ struct Tag: View {
     }
 }
 
+/// A name with its tag on the same line, or below it when the text is large.
+struct TaggedTitle: View {
+    let title: String
+    let tag: String?
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) { parts }
+            VStack(alignment: .leading, spacing: 4) { parts }
+        }
+    }
+
+    @ViewBuilder private var parts: some View {
+        Text(title).type(.section).foregroundStyle(Palette.ink)
+        if let tag { Tag(text: tag) }
+    }
+}
+
 /// Something that went wrong, said calmly. The line on the left keeps it apart from the
 /// text around it without a colour for "bad".
 struct Notice: View {

@@ -6,7 +6,10 @@ struct SettingsScreen: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
     @State private var path = NavigationPath()
+    /// The phone's own look, known once someone goes back to "Like iPhone" in here.
+    @State private var phoneScheme: ColorScheme?
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -20,12 +23,31 @@ struct SettingsScreen: View {
                 About()
             }
             .navigationDestination(for: SettingsPage.self) { page in
-                page.view.toolbar(.hidden, for: .navigationBar)
+                page.view.insideSheet()
             }
             .assistantPages()
         }
         .environment(\.closeSheet, CloseSheet { dismiss() })
+        .preferredColorScheme(scheme)
+        .onChange(of: model.settings.theme) { readPhoneScheme() }
+        .onChange(of: phase) { if phoneScheme != nil { readPhoneScheme() } }
         .onAppear { if startsAtAssistant, path.isEmpty { path.append(AssistantPage.choices) } }
+    }
+
+    private var scheme: ColorScheme? {
+        switch model.settings.theme {
+        case .light: return .light
+        case .dark: return .dark
+        case .system: return phoneScheme
+        }
+    }
+
+    /// An open sheet keeps its last look when the preference is taken away, so the way
+    /// back to "Like iPhone" has to name the look the phone has.
+    private func readPhoneScheme() {
+        let scene = UIApplication.shared.connectedScenes.first { $0 is UIWindowScene } as? UIWindowScene
+        // The scene still carries the look that was just given up; the screen never does.
+        phoneScheme = scene?.screen.traitCollection.userInterfaceStyle == .dark ? .dark : .light
     }
 }
 

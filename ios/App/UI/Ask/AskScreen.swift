@@ -44,7 +44,7 @@ struct AskScreen: View {
                     AskField(text: $draft, isWriting: isWriting, send: send, stop: assistant.stop)
                 }
             }
-            .navigationDestination(for: Handover.self) { HandoffPage(day: day, question: $0.question) }
+            .navigationDestination(for: Handover.self) { HandoffPage(day: day, question: $0.question).insideSheet() }
             .assistantPages()
         }
         .environment(\.closeSheet, CloseSheet { dismiss() })

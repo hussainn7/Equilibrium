@@ -77,8 +77,7 @@ struct ConnectSection: View {
     private var address: some View {
         Part {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Both programs only listen to their own computer at first. In LM Studio, turn on **Serve on Local Network**. Start Ollama with **OLLAMA_HOST=0.0.0.0**.")
-                    .type(.reason)
+                Directions("Both programs only listen to their own computer at first. In LM Studio, turn on **Serve on Local Network**. Start Ollama with **OLLAMA_HOST=0.0.0.0**.")
                 EntryField(label: "Address of the computer", example: "192.168.1.20:11434", text: $entry, onPaste: {}, onSubmit: submit)
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
