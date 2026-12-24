@@ -8,6 +8,7 @@ import com.hussainn7.equilibrium.core.data.DemoData
 import com.hussainn7.equilibrium.core.data.EquilibriumJson
 import com.hussainn7.equilibrium.core.data.Export
 import com.hussainn7.equilibrium.core.model.DayRecord
+import com.hussainn7.equilibrium.core.model.SleepSession
 import com.hussainn7.equilibrium.data.AppClock
 import com.hussainn7.equilibrium.data.AppRepository
 import kotlinx.coroutines.CoroutineScope
@@ -65,6 +66,8 @@ class TodayLab : BroadcastReceiver() {
             "learning" -> days.takeLast(3)
             "oneday" -> days.takeLast(1)
             "nonight" -> days.dropLast(1) + days.last().withoutNight()
+            "naps" -> days.map { it.withNaps() }
+            "nostages" -> days.map { day -> day.copy(sleepSessions = day.sleepSessions.map { it.copy(stages = emptyList()) }) }
             "noheart" -> days.map { it.copy(hrSamples = emptyList(), zoneMinutes = null) }
             else -> days
         }
@@ -74,4 +77,14 @@ class TodayLab : BroadcastReceiver() {
     private fun DayRecord.withoutNight(): DayRecord = copy(
         sleepSessions = emptyList(), hrv = null, hrvKind = null, restingHR = null, respiratoryRate = null, spo2 = null, skinTemp = null,
     )
+
+    private fun DayRecord.withNaps(): DayRecord {
+        val night = mainSleep ?: return this
+        fun nap(hoursAfter: Long, minutes: Long): SleepSession {
+            val start = night.end + Duration.ofHours(hoursAfter)
+            val end = start + Duration.ofMinutes(minutes)
+            return SleepSession("nap-$date-$hoursAfter", start, end, minutes - 4.0, 4.0, isMainSleep = false)
+        }
+        return copy(sleepSessions = sleepSessions + nap(4, 34) + nap(6, 71))
+    }
 }
