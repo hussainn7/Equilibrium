@@ -51,6 +51,18 @@ class SyncTest {
     }
 
     @Test
+    fun halfReadDayBeforeTheWindowIsIgnored() = runTest {
+        val window = SyncWindow(from = "2026-06-02", to = "2026-06-03", heartRateFrom = "2026-05-30")
+        val source = Source(
+            SyncStep.daily(SyncMetric.STEPS, { mapOf("2026-06-01" to 40, "2026-06-02" to 8000) }) { copy(steps = it) },
+        )
+        val old = DayRecord("2026-06-01", steps = 9000)
+        val outcome = SyncEngine.run(source, mapOf("2026-06-01" to old), window, at("2026-06-03", 12.0))
+        assertEquals(9000, outcome.days["2026-06-01"]?.steps)
+        assertEquals(8000, outcome.days["2026-06-02"]?.steps)
+    }
+
+    @Test
     fun atMostThreeStepsRunAtOnceAndProgressCountsUp() = runTest {
         var running = 0
         var most = 0

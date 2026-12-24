@@ -76,6 +76,12 @@ public struct DayTable: Sendable {
     public mutating func merge<T>(_ values: [String: T], _ change: (inout DayRecord, T) -> Void) {
         for (key, value) in values { update(key) { change(&$0, value) } }
     }
+
+    /// To catch the first night, sources start reading the evening before. What they see of
+    /// that earlier day is incomplete and must not replace what is stored.
+    mutating func mergeComplete<T>(_ values: [String: T], _ change: (inout DayRecord, T) -> Void) {
+        merge(values.filter { $0.key >= window.from }, change)
+    }
 }
 
 /// One fetch, plus how its result lands in the table.
@@ -106,7 +112,7 @@ public struct SyncStep: Sendable {
     ) {
         self.init(metric) {
             let values = try await fetch()
-            return Patch(days: values.count) { $0.merge(values, apply) }
+            return Patch(days: values.count) { $0.mergeComplete(values, apply) }
         }
     }
 }

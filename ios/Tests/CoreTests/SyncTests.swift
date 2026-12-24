@@ -24,6 +24,18 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(outcome.log.map(\.outcome), [.loaded, .notShared, .failed])
     }
 
+    func testHalfReadDayBeforeTheWindowIsIgnored() async throws {
+        let window = SyncWindow(from: "2026-06-02", to: "2026-06-03", heartRateFrom: "2026-05-30")
+        let source = Source(list: [
+            SyncStep(.steps, fetch: { ["2026-06-01": 40.0, "2026-06-02": 8000.0] }) { $0.steps = Int($1) },
+        ])
+        var old = DayRecord(date: "2026-06-01")
+        old.steps = 9000
+        let outcome = try await SyncEngine.run(source, existing: ["2026-06-01": old], window: window)
+        XCTAssertEqual(outcome.days["2026-06-01"]?.steps, 9000)
+        XCTAssertEqual(outcome.days["2026-06-02"]?.steps, 8000)
+    }
+
     func testExpiredSignInIsReported() async throws {
         let source = Source(list: [SyncStep(.hrv, fetch: { throw AuthError.expired }) { (r: inout DayRecord, v: Double) in r.hrv = v }])
         let outcome = try await SyncEngine.run(source, existing: [:], window: window)

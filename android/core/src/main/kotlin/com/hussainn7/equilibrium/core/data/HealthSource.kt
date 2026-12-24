@@ -37,6 +37,13 @@ class DayTable(days: Map<String, DayRecord>, private val window: SyncWindow, pri
     fun <T> merge(values: Map<String, T>, change: DayRecord.(T) -> DayRecord) {
         for ((key, value) in values) update(key) { it.change(value) }
     }
+
+    /**
+     * To catch the first night, sources start reading the evening before. What they see of
+     * that earlier day is incomplete and must not replace what is stored.
+     */
+    internal fun <T> mergeComplete(values: Map<String, T>, change: DayRecord.(T) -> DayRecord) =
+        merge(values.filterKeys { it >= window.from }, change)
 }
 
 /** One fetch, plus how its result lands in the table. */
@@ -51,7 +58,7 @@ class SyncStep(val metric: SyncMetric, val run: suspend () -> Patch) {
             apply: DayRecord.(T) -> DayRecord,
         ) = SyncStep(metric) {
             val values = fetch()
-            Patch(values.size) { it.merge(values, apply) }
+            Patch(values.size) { it.mergeComplete(values, apply) }
         }
     }
 }
