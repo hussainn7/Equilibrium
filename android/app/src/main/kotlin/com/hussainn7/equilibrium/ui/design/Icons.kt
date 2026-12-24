@@ -37,6 +37,9 @@ enum class IconKind(val width: Int, val height: Int, val stroke: Float, val data
         24, 24, 1.7f,
         "M5 4.5H19Q21 4.5 21 6.5V14.5Q21 16.5 19 16.5H11.5L7 20.5V16.5H5Q3 16.5 3 14.5V6.5Q3 4.5 5 4.5Z",
     ),
+
+    /** At the end of a row that can be dragged. */
+    HANDLE(20, 14, 1.8f, "M1 2H19M1 7H19M1 12H19"),
     SHARE(24, 24, 1.7f, "M12 14.5V3.5M8 7L12 3.2L16 7M8 10.5H5V20.5H19V10.5H16"),
 }
 

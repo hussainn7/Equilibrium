@@ -19,9 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -32,7 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
@@ -56,7 +52,6 @@ import com.hussainn7.equilibrium.ui.trends.TrendsScreen
 import com.hussainn7.equilibrium.ui.design.Role as Type
 
 /** The three tabs, what opens on top of them, and the sheets. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen() {
     val navigator = LocalNavigator.current
@@ -72,13 +67,7 @@ fun MainScreen() {
     }
 
     navigator.sheet?.let { sheet ->
-        ModalBottomSheet(
-            onDismissRequest = { navigator.sheet = null },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-            containerColor = palette.enamel,
-            shape = RectangleShape,
-            dragHandle = null,
-        ) {
+        EnamelSheet(onDismiss = { navigator.sheet = null }) {
             when (sheet) {
                 is Sheet.Ask -> AskSheet(sheet.day, sheet.topic)
                 is Sheet.Notes -> NotesSheet(sheet.day)

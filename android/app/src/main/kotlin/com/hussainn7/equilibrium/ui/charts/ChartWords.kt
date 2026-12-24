@@ -34,18 +34,26 @@ data class ChartReading(val day: String, val value: String)
  *
  * @param idle the words on the right while nobody touches the chart.
  * @param widest the longest value to expect, so that nothing moves while a finger does.
+ * @param widestDay the longest day or time to expect.
  * @param reading called only by the words it changes.
  */
 @Composable
 fun ChartTitle(
-    title: String, modifier: Modifier = Modifier, idle: String = "", widest: String = "100", role: Role = Role.SECTION, reading: () -> ChartReading?,
+    title: String,
+    modifier: Modifier = Modifier,
+    idle: String = "",
+    widest: String = "100",
+    widestDay: String = "Wed 28 Sep",
+    role: Role = Role.SECTION,
+    reading: () -> ChartReading?,
 ) {
+    val longest = ChartReading(widestDay, widest)
     ThatFits(
         {
             Row(Modifier.fillMaxWidth()) {
                 Heading(title, role, Modifier.alignByBaseline())
                 Spacer(Modifier.width(12.dp).weight(1f))
-                Side(idle, widest, Alignment.CenterEnd, Modifier.alignByBaseline(), reading)
+                Side(idle, longest, Alignment.CenterEnd, Modifier.alignByBaseline(), reading)
             }
         },
         {
@@ -58,7 +66,7 @@ fun ChartTitle(
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Heading(title, role)
-                    Side(idle, widest, Alignment.CenterStart, reading = reading)
+                    Side(idle, longest, Alignment.CenterStart, reading = reading)
                 }
             }
         },
@@ -71,9 +79,9 @@ private fun Heading(title: String, role: Role, modifier: Modifier = Modifier) =
     Text(title, role, modifier.semantics { heading() }, weight = 600)
 
 @Composable
-private fun Side(idle: String, widest: String, edge: Alignment, modifier: Modifier = Modifier, reading: () -> ChartReading?) {
+private fun Side(idle: String, longest: ChartReading, edge: Alignment, modifier: Modifier = Modifier, reading: () -> ChartReading?) {
     Box(modifier, contentAlignment = edge) {
-        Reading(ChartReading("Wed 28 Sep", widest), Modifier.alpha(0f).clearAndSetSemantics {})
+        Reading(longest, Modifier.alpha(0f).clearAndSetSemantics {})
         val current = reading()
         if (current != null) Reading(current) else Text(idle, Role.LABEL, color = palette.ink2, maxLines = 1)
     }

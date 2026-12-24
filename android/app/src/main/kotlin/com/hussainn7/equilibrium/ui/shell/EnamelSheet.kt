@@ -1,0 +1,63 @@
+package com.hussainn7.equilibrium.ui.shell
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.hussainn7.equilibrium.ui.design.Icon
+import com.hussainn7.equilibrium.ui.design.IconKind
+import com.hussainn7.equilibrium.ui.design.Text
+import com.hussainn7.equilibrium.ui.design.margin
+import com.hussainn7.equilibrium.ui.design.palette
+import kotlinx.coroutines.launch
+import com.hussainn7.equilibrium.ui.design.Role as Type
+
+/**
+ * What comes up from below, in the look of the app.
+ *
+ * @param onDismiss called once the sheet is out of sight.
+ * @param content gets a function that lets the sheet slide away.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun EnamelSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
+    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val scope = rememberCoroutineScope()
+    ModalBottomSheet(onDismiss, sheetState = state, containerColor = palette.enamel, shape = RectangleShape, dragHandle = null) {
+        content { scope.launch { state.hide() }.invokeOnCompletion { if (!state.isVisible) onDismiss() } }
+    }
+}
+
+/** Title, one line of help and a way out. */
+@Composable
+fun SheetHeader(title: String, onClose: () -> Unit, modifier: Modifier = Modifier, note: String? = null) {
+    Row(modifier.fillMaxWidth().padding(start = margin, end = 12.dp, top = 14.dp, bottom = 12.dp)) {
+        Column(Modifier.weight(1f).padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(title, Type.SECTION, Modifier.semantics { heading() })
+            if (note != null) Text(note, Type.LABEL, color = palette.ink2)
+        }
+        Box(
+            Modifier.size(48.dp).clickable(null, indication = null, role = Role.Button, onClick = onClose)
+                .semantics { contentDescription = "Close" },
+            contentAlignment = Alignment.Center,
+        ) { Icon(IconKind.CLOSE) }
+    }
+}

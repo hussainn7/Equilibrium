@@ -1,6 +1,5 @@
 package com.hussainn7.equilibrium.ui.charts
 
-import android.view.View
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.runtime.Composable
@@ -12,8 +11,7 @@ import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalView
-import androidx.core.view.HapticFeedbackConstantsCompat
-import androidx.core.view.ViewCompat
+import com.hussainn7.equilibrium.ui.design.lightTick
 import kotlin.math.abs
 
 private const val HOLD_MILLIS = 180L
@@ -42,7 +40,7 @@ fun Modifier.scrub(target: (x: Float, width: Float) -> Int, onChange: (x: Float?
                     finger.consume()
                     val x = finger.position.x / density
                     val next = currentTarget(x, width)
-                    if (next != last) view.tick()
+                    if (next != last) view.lightTick()
                     last = next
                     currentOnChange(x, width)
                     finger = awaitChange(down.id) ?: break
@@ -74,7 +72,3 @@ private suspend fun AwaitPointerEventScope.awaitScrub(down: PointerInputChange):
 
 private suspend fun AwaitPointerEventScope.awaitChange(id: PointerId): PointerInputChange? =
     awaitPointerEvent().changes.firstOrNull { it.id == id }
-
-private fun View.tick() {
-    ViewCompat.performHapticFeedback(this, HapticFeedbackConstantsCompat.SEGMENT_FREQUENT_TICK)
-}

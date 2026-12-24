@@ -112,10 +112,11 @@ fun LineRow(
     modifier: Modifier = Modifier,
     detail: String? = null,
     showsArrow: Boolean = true,
+    isEnabled: Boolean = true,
     accessory: @Composable RowScope.() -> Unit = {},
 ) {
     Row(
-        modifier.fillMaxWidth().pressable(onClick).defaultMinSize(minHeight = 60.dp).padding(horizontal = margin, vertical = 12.dp),
+        modifier.fillMaxWidth().pressable(onClick, enabled = isEnabled).defaultMinSize(minHeight = 60.dp).padding(horizontal = margin, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
