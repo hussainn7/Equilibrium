@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the journal: everything else can be read from Health Connect again. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="health/journal.json" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="health/journal.json" />
+    </device-transfer>
+</data-extraction-rules>

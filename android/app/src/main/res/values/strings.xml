@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Equilibrium</string>
+    <string name="rationale_title">What Equilibrium does with your data</string>
+    <string name="rationale_why">Sleep, heart rate, heart rate variability, breathing, blood oxygen, skin temperature, steps, distance, calories, workouts and VO₂ max are used to work out your recovery, load and sleep. Equilibrium only reads. It never changes anything in Health Connect.</string>
+    <string name="rationale_where">Everything stays on this phone. There is no account and no server, and the app has no access to the internet.</string>
+    <string name="rationale_choice">You choose what to share and can change it in Health Connect at any time. You can also delete everything Equilibrium has stored from its settings.</string>
+</resources>
