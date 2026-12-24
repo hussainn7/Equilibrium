@@ -62,7 +62,7 @@ struct ConnectSection: View {
                     Text("Make a key on \(choice.company)’s page, copy it, and paste it here.").type(.reason)
                     Button("Open \(page.host() ?? "the page")") { openURL(page) }.buttonStyle(QuietButtonStyle())
                 }
-                EntryField(label: "API key", example: "Paste your key", text: $entry, isSecret: true, onPaste: submit, onSubmit: submit)
+                EntryField(label: "API key", example: "Your key", text: $entry, isSecret: true, onPaste: submit, onSubmit: submit)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                 if let problem { Notice(text: problem) }

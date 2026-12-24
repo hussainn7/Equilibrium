@@ -79,6 +79,8 @@ extension AIChoice {
             return "The models behind OpenRouter run on other companies’ computers, not on this iPhone. To answer, it has to see a short summary of your days."
         case .local:
             return "This address can lie outside your home network. To answer, the model there has to see a short summary of your days."
+        case .openAI:
+            return "OpenAI’s models run on its own computers, not on this iPhone. To answer, they have to see a short summary of your days."
         default:
             return "\(writer) runs on \(company)’s computers, not on this iPhone. To answer, it has to see a short summary of your days."
         }

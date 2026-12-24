@@ -89,12 +89,14 @@ struct Directions: View {
 /// Short statements side by side with a mark, such as what is sent and what never is.
 struct Statements: View {
     let items: [String]
+    @ScaledMetric(relativeTo: .body) private var scale = 1.0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             ForEach(items, id: \.self) { text in
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Palette.ink.frame(width: 9, height: 1.8).alignmentGuide(.firstTextBaseline) { $0[.bottom] + 4.5 }
+                    Palette.ink.frame(width: 9 * scale, height: 1.8 * scale)
+                        .alignmentGuide(.firstTextBaseline) { [scale] in $0[.bottom] + 4.5 * scale }
                         .accessibilityHidden(true)
                     Text(text).type(.row).foregroundStyle(Palette.ink)
                 }

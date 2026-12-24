@@ -71,6 +71,7 @@ private struct DayStepper: View {
 /// The chips and the free line of one day. Every tap is saved.
 private struct DayNotes: View {
     let day: String
+    @Environment(\.dynamicTypeSize) private var textSize
     @Environment(AppModel.self) private var model
     @State private var line = ""
 
@@ -95,7 +96,7 @@ private struct DayNotes: View {
             .padding(.horizontal, margin)
             .sensoryFeedback(.selection, trigger: entry?.factors)
             VStack(alignment: .leading, spacing: 10) {
-                EntryField(label: "Anything else", example: "New mattress, late flight, a wedding", text: $line)
+                EntryField(label: "Anything else", example: textSize.isAccessibilitySize ? "Late flight" : "New mattress, late flight, a wedding", text: $line)
                 Text("This line is only for you. It is never sent to an AI.").type(.label).foregroundStyle(Palette.ink2)
             }
             .padding(.horizontal, margin)

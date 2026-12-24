@@ -21,10 +21,12 @@ struct NotesOverview: View {
                             Palette.line.frame(height: 1).accessibilityHidden(true)
                             row(effect)
                         }
-                        Text("The bubble is your recovery after it, the line below it your recovery on other nights. Yellow is your usual range.")
-                            .type(.axis).foregroundStyle(Palette.ink2)
-                            .padding(.top, 12)
-                            .accessibilityHidden(true)
+                        if showsGauge {
+                            Text("The bubble is your recovery after it, the line below it your recovery on other nights. Yellow is your usual range.")
+                                .type(.axis).foregroundStyle(Palette.ink2)
+                                .padding(.top, 12)
+                                .accessibilityHidden(true)
+                        }
                     }
                 }
             }
