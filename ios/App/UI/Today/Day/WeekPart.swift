@@ -45,8 +45,7 @@ struct WeekPart: View {
         }
         .buttonStyle(WeekRowStyle())
         .disabled(item.day == nil || isShown)
-        .accessibilityElement()
-        .accessibilityAddTraits(isShown ? .isSelected : .isButton)
+        .accessibilityAddTraits(isShown ? .isSelected : [])
         .accessibilityLabel(DayLabel.spoken(item.id, today: page.isToday ? page.key : ""))
         .accessibilityValue(spoken(item))
     }

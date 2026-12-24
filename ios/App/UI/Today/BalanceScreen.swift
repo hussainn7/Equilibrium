@@ -16,7 +16,7 @@ struct BalanceScreen: View {
             if let content {
                 BalanceTop(content: content, showsNumbers: showsNumbers)
                 if !content.shares.isEmpty { SourcesPart(content: content, showsNumbers: showsNumbers) }
-                if !content.zones.isEmpty { ZonesPart(zones: content.zones, isToday: content.isToday) }
+                if content.zones.contains(where: { $0.minutes >= 0.5 }) { ZonesPart(zones: content.zones, isToday: content.isToday) }
                 DaysPart(content: content, today: model.today, showsNumbers: showsNumbers)
                 if let trend = content.words.trend { TrendPart(trend: trend) }
                 MethodPart(paragraphs: content.words.method)
@@ -181,7 +181,7 @@ private struct ZonesPart: View {
 
     private var longest: Double { zones.map { max($0.minutes, $0.usual?.upperBound ?? 0) }.max() ?? 0 }
     /// Lines need room: five minutes each on most days, more when the day was long.
-    private var step: Double { [1, 2, 5, 10, 15].first { longest / $0 <= 56 } ?? 20 }
+    private var step: Double { [1, 2, 5, 10, 15].first { longest / $0 <= 66 } ?? 20 }
     private var hasUsual: Bool { zones.contains { $0.usual != nil } }
 
     var body: some View {

@@ -15,8 +15,6 @@ struct NightPart: View {
                 Part(title: title, trailing: { Text("\(sleep.sleptMinutes.shortDuration) asleep") }) { drawing(session) }
             }
             .buttonStyle(RowButtonStyle())
-            .accessibilityElement()
-            .accessibilityAddTraits(.isButton)
             .accessibilityLabel(title)
             .accessibilityValue(spoken(session, sleep))
         } else {

@@ -40,7 +40,7 @@ struct DayHeader: View {
         .foregroundStyle(Palette.ink)
         .padding(.horizontal, margin)
         .frame(minHeight: 48)
-        .background { background }
+        .background { HeaderBackground() }
         .overlay(alignment: .bottom) { if isScrolled { EngravedRule() } }
         .overlay(alignment: .bottom) { progress }
         .animation(.easeOut(duration: 0.2), value: isScrolled)
@@ -74,21 +74,6 @@ struct DayHeader: View {
             .accessibilityLabel("Updating")
             .accessibilityValue("\(Int((model.progress?.fraction ?? 0) * 100)) percent")
         }
-    }
-
-    /// The same light as the page behind it, so the header has no edge until something passes under it.
-    private var background: some View {
-        Color.clear
-            .overlay(alignment: .top) { EnamelBackground.light }
-            .clipped()
-            .ignoresSafeArea(edges: .top)
-    }
-}
-
-extension EnamelBackground {
-    /// The lit top of the screen on its own.
-    static var light: some View {
-        LinearGradient(colors: [Palette.lit, Palette.enamel], startPoint: .top, endPoint: .bottom).frame(height: 360)
     }
 }
 

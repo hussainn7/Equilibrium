@@ -53,12 +53,17 @@ struct LoadRuler: View {
                 let isMajor = mark % 10 == 0
                 fill(min(CGFloat(mark) * unit, size.width - 1) - 0.4, baseline, isMajor ? 1.25 : 0.9, isMajor ? 8 : 4, Palette.tick)
             }
-            for (mark, anchor) in [(0, UnitPoint.topLeading), (50, .top), (100, .topTrailing)] {
-                ctx.draw(label("\(mark)"), at: CGPoint(x: CGFloat(mark) * unit, y: baseline + 11), anchor: anchor)
-            }
-            if let typical { fill(CGFloat(typical) * unit - 1.2, baseline, 2.4, 15, Palette.ink) }
+            let under = baseline + 15, low = label("0"), high = label("100")
+            ctx.draw(low, at: CGPoint(x: 0, y: under), anchor: .topLeading)
+            ctx.draw(high, at: CGPoint(x: size.width, y: under), anchor: .topTrailing)
+            // The long mark says what it is, like the one under the vial.
+            let place = CGFloat(typical ?? 50) * unit, words = label(typical == nil ? "50" : "Typical day")
+            if typical != nil { fill(place - 1.2, baseline, 2.4, 13, Palette.ink) }
+            let half = words.measure(in: size).width / 2
+            let left = low.measure(in: size).width + 8 + half, right = size.width - high.measure(in: size).width - 8 - half
+            ctx.draw(words, at: CGPoint(x: min(max(place, left), right), y: under), anchor: .top)
         }
-        .frame(height: top + long + axis + 16)
+        .frame(height: top + long + axis + 20)
         .accessibilityHidden(true)
     }
 

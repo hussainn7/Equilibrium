@@ -8,11 +8,13 @@ struct ReasonText: View {
     /// A model is ready and may still write.
     let keepsRoom: Bool
 
+    @Environment(\.dynamicTypeSize) private var textSize
+
     var body: some View {
         if keepsRoom {
             ZStack(alignment: .topLeading) {
                 Text(rules).padding(.bottom, 36)
-                Text(" \n \n \n ").padding(.bottom, 12)
+                Text(textSize.isAccessibilitySize ? " \n \n \n \n " : " \n \n ").padding(.bottom, 20)
             }
             .hidden()
             .frame(maxWidth: .infinity, alignment: .topLeading)

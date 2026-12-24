@@ -20,7 +20,7 @@ struct ThreeValues: View {
     }
 
     private var columns: some View {
-        HStack(alignment: .top, spacing: 0) {
+        ValueColumns(weights: [1, 1.18, 1]) {
             ForEach(items) { item in
                 Button { router.open(item.route) } label: {
                     VStack(alignment: .leading, spacing: 0) {
@@ -145,10 +145,31 @@ private struct OpensDetail: ViewModifier {
         content
             .buttonStyle(RowButtonStyle())
             .disabled(!isEnabled)
-            .accessibilityElement()
-            .accessibilityAddTraits(.isButton)
             .accessibilityLabel(item.title)
             .accessibilityValue(item.spoken)
+    }
+}
+
+/// Columns that start at the same places on every day. The middle one is wider: a night's
+/// length needs the room.
+private struct ValueColumns: Layout {
+    let weights: [CGFloat]
+
+    private func share(_ i: Int) -> CGFloat { weights[i] / weights.reduce(0, +) }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        let needed = sizes.indices.map { (sizes[$0].width + 6) / share($0) }.max() ?? 0
+        return CGSize(width: max(needed, proposal.width ?? 0), height: sizes.map(\.height).max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX
+        for (i, view) in subviews.enumerated() {
+            let width = bounds.width * share(i)
+            view.place(at: CGPoint(x: x, y: bounds.minY), proposal: ProposedViewSize(width: width, height: bounds.height))
+            x += width
+        }
     }
 }
 

@@ -114,7 +114,8 @@ private struct VitalsRow: View {
         .buttonStyle(RowButtonStyle())
         .disabled(page.day == nil)
         .overlay(alignment: .bottom) { EngravedRule() }
-        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Vitals")
+        .accessibilityValue(words)
     }
 
     private var words: String {
