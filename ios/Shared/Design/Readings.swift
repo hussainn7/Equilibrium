@@ -1,0 +1,34 @@
+import Foundation
+
+extension VialReading {
+    init(_ day: DaySummary) {
+        let measured = !day.record.hrSamples.isEmpty || day.record.steps != nil || !day.record.workouts.isEmpty
+        self.init(
+            load: measured || day.load.score > 0 ? day.load.score : nil,
+            low: day.balance.targetLow, high: day.balance.targetHigh,
+            typical: day.balance.typicalLoad ?? 40,
+            state: day.recovery.map { $0.isCalibrating ? .learning : .known } ?? .unknown
+        )
+    }
+
+    /// "Balance. Load 12 so far. Today's range 40 to 58. A typical day is 36."
+    func spoken(isToday: Bool = true) -> String {
+        var parts: [String] = []
+        if let load { parts.append("Load \(Int(load.rounded()))\(isToday ? " so far" : "").") }
+        switch state {
+        case .unknown: parts.append("No range\(isToday ? " today" : "").")
+        case .learning: parts.append("First estimate of your range, \(Int(low.rounded())) to \(Int(high.rounded())).")
+        case .known: parts.append("\(isToday ? "Today’s range" : "Range") \(Int(low.rounded())) to \(Int(high.rounded())).")
+        }
+        parts.append("A typical day is \(Int(typical.rounded())).")
+        return parts.joined(separator: " ")
+    }
+}
+
+extension VitalReading {
+    /// −1…1 inside the usual range, beyond that outside it.
+    var deviation: Double? {
+        guard let value, let low, let high, high > low else { return nil }
+        return (value - (low + high) / 2) / ((high - low) / 2)
+    }
+}
