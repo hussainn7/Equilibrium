@@ -25,9 +25,15 @@ This is what Google Health shares as of December 2026. Google can change it at a
 
 ## iPhone: add HRV and skin temperature
 
-Google Health doesn't write these two to Apple Health. To get them, Equilibrium can read from Google directly, using a client ID that belongs to you. It is free and takes about five minutes.
+Google Health doesn't write these two to Apple Health. To get them, Equilibrium can read from Google directly.
 
-There is no shared client ID because Google limits an unverified one to 100 people, ever.
+**If your copy offers Google when you first open it,** choose **Google**, press the sign-in button and pick the account you use in Google Health. That's all.
+
+**If it doesn't,** the copy was built without a client ID, which is how Google recognises an app. The downloads on GitHub are like this, because Google limits an app it hasn't verified to 100 people. You can use a client ID of your own.
+
+### Your own client ID
+
+It is free and takes about five minutes on a computer.
 
 First sign in to the Google Health app once with the same Google account. Then:
 
@@ -43,8 +49,10 @@ First sign in to the Google Health app once with the same Google account. Then:
    ```
 5. Under **Clients**, create a client of type **iOS**. The bundle ID is `com.hussainn7.equilibrium`, or your own if you build the app with a different one.
 6. Under **Audience**, press **Publish app**. You don't need to submit it for verification. If you skip this step, Google signs you out every 7 days.
-7. Copy the client ID into Equilibrium under **Settings › Where your data comes from**.
+7. Copy the client ID into Equilibrium under **Settings › Where your data comes from › Google**. On a fresh install, start with the demo data to get to Settings.
 
 Google will warn you that the app is unverified. That is your own project: choose **Advanced**, then continue.
 
 An iOS client ID is not a password. It contains no secret.
+
+If you build the app yourself, you can [build the ID in](BUILD.md#sign-in-with-google). Then nobody has to type it.

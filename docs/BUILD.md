@@ -23,6 +23,22 @@ Widgets, app group and background refresh all follow from that one app ID. Local
 
 A free Apple ID is enough. The app then runs for 7 days before Xcode has to install it again; with a paid developer account it runs for a year.
 
+### Sign in with Google
+
+With a client ID in the build, the app offers a plain Google sign-in from the start. Make one as described in [Your own client ID](FITBIT.md#your-own-client-id), for the app ID you build with, and add it to `Local.xcconfig`:
+
+```
+GOOGLE_CLIENT_ID = 123-abc.apps.googleusercontent.com
+```
+
+Google shows a warning and allows 100 people in total until it has verified the app. For health data, verification includes a yearly security assessment that costs money.
+
+`tools/release/ipa.sh` leaves this ID out, unless you pass `GOOGLE_CLIENT_ID` to it.
+
+### The Apple Health icon
+
+Apple doesn't allow its icon in a public repository, so a plain build shows a drawn heart. Members of the Apple Developer Program can download it from [Apple Design Resources](https://developer.apple.com/design/resources/#technologies), accept its license, and add it to `ios/App/Assets.xcassets` as an image set called `AppleHealth`. Git ignores it.
+
 ### Installing the .ipa instead
 
 Every [release](https://github.com/hussainn7/Equilibrium/releases) has an unsigned `Equilibrium.ipa` for tools that sign apps with your own Apple ID, such as [AltStore](https://altstore.io) or [SideStore](https://sidestore.io).
