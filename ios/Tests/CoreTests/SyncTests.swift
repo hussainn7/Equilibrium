@@ -87,6 +87,40 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(snapshot.week.count, 7)
     }
 
+    func testImportKeepsTheDaySyncedLast() throws {
+        func day(_ key: String, _ steps: Int, _ synced: String?) -> DayRecord {
+            var record = DayRecord(date: key)
+            record.steps = steps
+            record.syncedAt = synced.flatMap { ISO8601DateFormatter().date(from: $0) }
+            return record
+        }
+        func table(_ days: DayRecord...) -> [String: DayRecord] { Dictionary(uniqueKeysWithValues: days.map { ($0.date, $0) }) }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        var file = Export(
+            days: table(day("2026-06-01", 1, "2026-06-02T08:00:00Z"), day("2026-06-02", 2, "2026-06-02T08:00:00Z"), day("2026-06-03", 3, "2026-06-03T08:00:00Z")),
+            journal: ["2026-06-02": JournalEntry(date: "2026-06-02", factors: [.sauna])]
+        )
+        // Anything can be in a file.
+        for odd in ["", "soon", "2026-02-30", "2026-6-1", "9999-01-01"] {
+            file.days[odd] = DayRecord(date: odd)
+            file.journal[odd] = JournalEntry(date: odd)
+        }
+        file.days["2026-06-04"] = DayRecord(date: "2026-06-05")
+        try DayStore.encoder.encode(file).write(to: url)
+
+        let phone = table(day("2026-06-02", 20, "2026-06-03T08:00:00Z"), day("2026-06-03", 30, nil))
+        let journal = ["2026-06-01": JournalEntry(date: "2026-06-01"), "2026-06-02": JournalEntry(date: "2026-06-02")]
+        let merged = try Export(contentsOf: url).merged(into: phone, journal)
+        XCTAssertEqual(merged.days.sorted { $0.key < $1.key }.map(\.value.steps), [1, 20, 3])
+        XCTAssertEqual(merged.journal.count, 2)
+        XCTAssertEqual(merged.journal["2026-06-02"]?.factors, [.sauna])
+
+        try Data("{}".utf8).write(to: url)
+        XCTAssertThrowsError(try Export(contentsOf: url)) { XCTAssertEqual($0 as? ExportError, .notAnExport) }
+    }
+
     /// Runs against tools/mock-google-health when MOCK_GOOGLE_HEALTH is set.
     func testFullSyncAgainstTheMockServer() async throws {
         guard let address = ProcessInfo.processInfo.environment["MOCK_GOOGLE_HEALTH"], let base = URL(string: address) else {

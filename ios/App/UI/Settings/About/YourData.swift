@@ -4,6 +4,8 @@ struct YourData: View {
     @Environment(AppModel.self) private var model
     @State private var export: Export?
     @State private var isPreparing = false
+    @State private var isChoosing = false
+    @State private var isAdding = false
     @State private var remark: String?
 
     private struct Export: Identifiable {
@@ -20,10 +22,19 @@ struct YourData: View {
             }
             .buttonStyle(RowButtonStyle())
             .disabled(isPreparing)
+            Hairline()
+            Button { isChoosing = true } label: {
+                LineLabel(title: "Add a file", detail: "an export from any phone", showsArrow: false) {
+                    if isAdding { WorkingMark() } else { Icon(.plus).foregroundStyle(Palette.ink2) }
+                }
+            }
+            .buttonStyle(RowButtonStyle())
+            .disabled(isAdding)
             if let remark { Notice(text: remark).padding(.horizontal, margin).padding(.bottom, 16) }
             Hairline()
             PageLink("Erase everything", page: SettingsPage.erase)
         }
+        .fileImporter(isPresented: $isChoosing, allowedContentTypes: [.json]) { add($0) }
         .sheet(item: $export) { ShareSheet(url: $0.url).presentationDetents([.medium, .large]) }
     }
 
@@ -38,6 +49,23 @@ struct YourData: View {
                 remark = "The file couldn’t be written: \(error.localizedDescription)"
             }
             isPreparing = false
+        }
+    }
+
+    private func add(_ choice: Result<URL, Error>) {
+        guard case .success(let url) = choice else { return }
+        isAdding = true
+        remark = nil
+        Task {
+            do {
+                let file = try await model.importFile(url)
+                let days = file.days.count, notes = file.journal.count
+                remark = "Added \(days) \(days == 1 ? "day" : "days") and notes on \(notes) \(notes == 1 ? "day" : "days")."
+            } catch {
+                remark = error.localizedDescription
+            }
+            isAdding = false
+            if let remark { AccessibilityNotification.Announcement(remark).post() }
         }
     }
 }

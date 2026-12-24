@@ -68,6 +68,8 @@ final class AppModel {
     private let webSignIn = WebSignIn()
     private let defaults = UserDefaults.standard
     private static let lastSyncKey = "lastSync"
+    /// Counts imported files, so that a sync begun before can't overwrite one.
+    private var imports = 0
 
     init() {
         endpoints = Self.googleEndpoints
@@ -239,12 +241,7 @@ final class AppModel {
 
     private func use(_ source: DataSource) async {
         problem = nil
-        if isDemo {
-            // The demo was only ever in memory. Bring back what is really on this phone.
-            days = await store.loadDays()
-            journal = await store.loadJournal()
-            summaries = [:]
-        }
+        await leaveDemo()
         if settings.source != source {
             // A different source fills in different things, so look at the whole history again.
             for key in days.keys {
@@ -255,6 +252,15 @@ final class AppModel {
         settings.source = source
         selectedDay = today
         await sync()
+    }
+
+    /// The demo was only ever in memory. Brings back what is really on this phone.
+    private func leaveDemo() async {
+        guard isDemo else { return }
+        days = await store.loadDays()
+        journal = await store.loadJournal()
+        summaries = [:]
+        settings.source = .none
     }
 
     // MARK: Syncing
@@ -269,7 +275,7 @@ final class AppModel {
         }
 
         let source: HealthSource
-        let startedWith = settings.source
+        let startedWith = settings.source, importsBefore = imports
         let config = GoogleOAuthConfig(clientID: settings.googleClientID)
         let client = GoogleHealthClient(base: endpoints.health) { [auth] in
             try await auth.accessToken(config: config, forceRefresh: $0)
@@ -285,8 +291,8 @@ final class AppModel {
             let outcome = try await SyncEngine.run(source, existing: days, window: .next(after: days)) { progress in
                 Task { @MainActor [weak self] in self?.progress = progress }
             }
-            // Disconnected, erased or switched to the demo in the meantime.
-            guard settings.source == startedWith else { return }
+            // Disconnected, erased, switched to the demo or added a file in the meantime.
+            guard settings.source == startedWith, imports == importsBefore else { return }
             if let error = outcome.authError {
                 problem = AppProblem(message: error.localizedDescription, fix: .reconnectGoogle)
                 return
@@ -344,16 +350,27 @@ final class AppModel {
 
     // MARK: Data ownership
 
-    struct Export: Codable {
-        var version = 1
-        var days: [String: DayRecord]
-        var journal: [String: JournalEntry]
-    }
-
     func exportFile() throws -> URL {
         let url = URL.temporaryDirectory.appending(path: "Equilibrium \(today).json")
         try DayStore.encoder.encode(Export(days: days, journal: journal)).write(to: url, options: .atomic)
         return url
+    }
+
+    /// Adds an exported file to what is on this phone. Files from the Android app work too.
+    /// - Returns: what was in the file.
+    func importFile(_ url: URL) async throws -> Export {
+        let isScoped = url.startAccessingSecurityScopedResource()
+        defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
+        let file = try await Task.detached { try Export(contentsOf: url) }.value
+        await leaveDemo()
+        let merged = file.merged(into: days, journal)
+        imports += 1
+        days = merged.days
+        journal = merged.journal
+        await analyze()
+        try await store.save(days: days, config: settings.analysis.load)
+        try await store.save(journal: journal)
+        return file
     }
 
     func disconnect() {
