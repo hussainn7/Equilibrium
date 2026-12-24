@@ -28,6 +28,7 @@ public struct BalanceResult: Sendable, Hashable {
     public let trend: LoadTrend?
 
     public var target: ClosedRange<Double> { targetLow...targetHigh }
+    public var isAboveTypical: Bool { load >= typicalLoad ?? BalanceEngine.defaultTypicalLoad }
 }
 
 /// The idea the app is named after: how much you put on your body should follow how

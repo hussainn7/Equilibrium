@@ -7,6 +7,9 @@ import com.hussainn7.equilibrium.core.model.HRVKind
 import com.hussainn7.equilibrium.core.model.JournalEntry
 import com.hussainn7.equilibrium.core.model.JournalFactor
 import com.hussainn7.equilibrium.core.model.SleepSession
+import com.hussainn7.equilibrium.core.model.Night
+import com.hussainn7.equilibrium.core.model.SleepStage
+import com.hussainn7.equilibrium.core.model.StageSpan
 import org.junit.Test
 import java.time.Instant
 import kotlin.test.assertEquals
@@ -146,5 +149,26 @@ class EngineTest {
     fun briefWithoutDataAsksToWait() {
         val day = Analyzer.run(mapOf("2026-06-17" to day("2026-06-17"))).getValue("2026-06-17")
         assertEquals("Waiting for last night", BriefEngine.brief(day, isToday = true, hour = 8).headline)
+    }
+
+    @Test
+    fun nightIsStoredInTwoMinuteSteps() {
+        val start = Instant.ofEpochSecond(1_781_000_000)
+        fun span(stage: SleepStage, from: Long, to: Long) =
+            StageSpan(stage, start.plusSeconds(from * 60), start.plusSeconds(to * 60))
+        val night = Night.of(
+            SleepSession(
+                id = "n", start = start, end = start.plusSeconds(20 * 60), minutesAsleep = 14.0, minutesAwake = 2.0,
+                stages = listOf(
+                    span(SleepStage.LIGHT, 2, 8), span(SleepStage.AWAKE, 0, 2),
+                    span(SleepStage.DEEP, 8, 14), span(SleepStage.REM, 16, 20),
+                ),
+            ),
+        )
+        assertEquals("allldddurr", night.track)
+        assertEquals(
+            listOf(SleepStage.LIGHT, SleepStage.LIGHT, SleepStage.DEEP, SleepStage.UNKNOWN, SleepStage.REM),
+            night.parts(5),
+        )
     }
 }

@@ -40,6 +40,16 @@
       "skinTemp" : "calibrating",
       "spo2" : "calibrating"
     },
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "first estimate",
+      "sleep" : "all you needed",
+      "vitals" : "Learning your usual",
+      "week" : ""
+    },
     "workoutLoads" : [
 
     ],
@@ -93,6 +103,16 @@
       "restingHR" : "calibrating",
       "skinTemp" : "calibrating",
       "spo2" : "calibrating"
+    },
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "first estimate",
+      "sleep" : "all you needed",
+      "vitals" : "Learning your usual",
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
       50.3415
@@ -148,6 +168,16 @@
       "skinTemp" : "calibrating",
       "spo2" : "calibrating"
     },
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "first estimate",
+      "sleep" : "a little short",
+      "vitals" : "Learning your usual",
+      "week" : "Never over your range"
+    },
     "workoutLoads" : [
       23.8315
     ],
@@ -201,6 +231,16 @@
       "restingHR" : "calibrating",
       "skinTemp" : "calibrating",
       "spo2" : "calibrating"
+    },
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "first estimate",
+      "sleep" : "a little short",
+      "vitals" : "Learning your usual",
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
       24.2535
@@ -256,6 +296,16 @@
       "skinTemp" : "calibrating",
       "spo2" : "calibrating"
     },
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "first estimate",
+      "sleep" : "all you needed",
+      "vitals" : "Learning your usual",
+      "week" : "Never over your range"
+    },
     "workoutLoads" : [
       59.343
     ],
@@ -309,6 +359,16 @@
       "restingHR" : "normal",
       "skinTemp" : "normal",
       "spo2" : "normal"
+    },
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "out of 100",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
 
@@ -364,6 +424,16 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "out of 100",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 1 of 7 days"
+    },
     "workoutLoads" : [
       53.025
     ],
@@ -379,14 +449,14 @@
   "2026-04-26" : {
     "brief" : {
       "action" : "Keep today light and see how tomorrow looks.",
-      "detail" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "consistency" : 46.4583,
     "debtMinutes" : 25.7296,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
-      "detail" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "flagged" : [
@@ -398,7 +468,7 @@
     "needMinutes" : 457.3481,
     "nextNeedMinutes" : 461.1459,
     "pastBrief" : {
-      "detail" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "pulls" : {
@@ -412,12 +482,26 @@
     "state" : "room",
     "targetHigh" : 33.0031,
     "targetLow" : 15.0031,
+    "usualRecovery" : [
+      62.2,
+      82
+    ],
     "vitals" : {
       "hrv" : "low",
       "respiratoryRate" : "normal",
       "restingHR" : "high",
       "skinTemp" : "normal",
       "spo2" : "normal"
+    },
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "below usual",
+      "sleep" : "a little short",
+      "vitals" : "Two outside usual",
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
 
@@ -466,12 +550,26 @@
     "state" : "over",
     "targetHigh" : 54.1874,
     "targetLow" : 36.1874,
+    "usualRecovery" : [
+      61.4,
+      81
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
       "restingHR" : "normal",
       "skinTemp" : "normal",
       "spo2" : "normal"
+    },
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "above usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 2 of 7 days"
     },
     "workoutLoads" : [
       57.965
@@ -520,12 +618,26 @@
     "state" : "room",
     "targetHigh" : 50.2868,
     "targetLow" : 32.2868,
+    "usualRecovery" : [
+      61.6,
+      83.4
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
       "restingHR" : "normal",
       "skinTemp" : "normal",
       "spo2" : "normal"
+    },
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
       22.1199
@@ -574,12 +686,26 @@
     "state" : "room",
     "targetHigh" : 45.0602,
     "targetLow" : 27.0602,
+    "usualRecovery" : [
+      61.8,
+      83.2
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
       "restingHR" : "normal",
       "skinTemp" : "normal",
       "spo2" : "normal"
+    },
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "below usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
       23.8315
@@ -628,12 +754,26 @@
     "state" : "over",
     "targetHigh" : 52.929,
     "targetLow" : 34.929,
+    "usualRecovery" : [
+      61,
+      83
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
       "restingHR" : "normal",
       "skinTemp" : "normal",
       "spo2" : "normal"
+    },
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 7 days"
     },
     "workoutLoads" : [
       57.965
@@ -682,12 +822,26 @@
     "state" : "room",
     "targetHigh" : 49.2511,
     "targetLow" : 31.2511,
+    "usualRecovery" : [
+      61.2,
+      82
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
       "restingHR" : "normal",
       "skinTemp" : "normal",
       "spo2" : "normal"
+    },
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "below usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
     },
     "workoutLoads" : [
 
@@ -736,12 +890,26 @@
     "state" : "over",
     "targetHigh" : 46.9253,
     "targetLow" : 28.9253,
+    "usualRecovery" : [
+      60.4,
+      81
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
       "restingHR" : "normal",
       "skinTemp" : "normal",
       "spo2" : "normal"
+    },
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 7 days"
     },
     "workoutLoads" : [
       56.5402
@@ -791,6 +959,10 @@
     "targetHigh" : 49.7915,
     "targetLow" : 31.7915,
     "trend" : "steady",
+    "usualRecovery" : [
+      60.6,
+      80
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -799,6 +971,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0153,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -847,6 +1029,10 @@
     "targetHigh" : 51.951,
     "targetLow" : 33.951,
     "trend" : "steady",
+    "usualRecovery" : [
+      60.8,
+      79
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -855,6 +1041,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0792,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 7 days"
+    },
     "workoutLoads" : [
       56.0546
     ],
@@ -903,6 +1099,10 @@
     "targetHigh" : 42.9552,
     "targetLow" : 24.9552,
     "trend" : "steady",
+    "usualRecovery" : [
+      61,
+      78
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -911,6 +1111,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0167,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "below usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
       28.7438
     ],
@@ -959,6 +1169,10 @@
     "targetHigh" : 49.2354,
     "targetLow" : 31.2354,
     "trend" : "steady",
+    "usualRecovery" : [
+      60.2,
+      77.2
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -967,6 +1181,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0472,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
       26.7368
     ],
@@ -1015,6 +1239,10 @@
     "targetHigh" : 46.5551,
     "targetLow" : 28.5551,
     "trend" : "steady",
+    "usualRecovery" : [
+      60.4,
+      76.4
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1023,6 +1251,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0657,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "below usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 7 days"
+    },
     "workoutLoads" : [
       59.7923
     ],
@@ -1071,6 +1309,10 @@
     "targetHigh" : 41.6903,
     "targetLow" : 23.6903,
     "trend" : "steady",
+    "usualRecovery" : [
+      58.8,
+      75.6
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1079,6 +1321,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0257,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "below usual",
+      "sleep" : "all you needed",
+      "vitals" : "Resting HR above usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -1094,14 +1346,14 @@
   "2026-05-09" : {
     "brief" : {
       "action" : "Keep today light and see how tomorrow looks.",
-      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "consistency" : 58.6806,
     "debtMinutes" : 3,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "flagged" : [
@@ -1112,7 +1364,7 @@
     "needMinutes" : 456,
     "nextNeedMinutes" : 456.6,
     "pastBrief" : {
-      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "pulls" : {
@@ -1127,6 +1379,10 @@
     "targetHigh" : 37.2908,
     "targetLow" : 19.2908,
     "trend" : "steady",
+    "usualRecovery" : [
+      56.8,
+      74.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1135,6 +1391,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0745,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "below usual",
+      "sleep" : "all you needed",
+      "vitals" : "Resting HR above usual",
+      "week" : "Over on 3 of 7 days"
+    },
     "workoutLoads" : [
       55.0671
     ],
@@ -1150,14 +1416,14 @@
   "2026-05-10" : {
     "brief" : {
       "action" : "Keep today light and see how tomorrow looks.",
-      "detail" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "consistency" : 69.3056,
     "debtMinutes" : 11.55,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
-      "detail" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "flagged" : [
@@ -1170,7 +1436,7 @@
     "needMinutes" : 456.6,
     "nextNeedMinutes" : 458.31,
     "pastBrief" : {
-      "detail" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "pulls" : {
@@ -1185,6 +1451,10 @@
     "targetHigh" : 34.2783,
     "targetLow" : 16.2783,
     "trend" : "steady",
+    "usualRecovery" : [
+      56,
+      74
+    ],
     "vitals" : {
       "hrv" : "low",
       "respiratoryRate" : "high",
@@ -1193,6 +1463,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0321,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "below usual",
+      "sleep" : "all you needed",
+      "vitals" : "Three outside usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -1241,6 +1521,10 @@
     "targetHigh" : 50.6556,
     "targetLow" : 32.6556,
     "trend" : "steady",
+    "usualRecovery" : [
+      50.4,
+      73.6
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1249,6 +1533,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0775,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 7 days"
+    },
     "workoutLoads" : [
       49.2256
     ],
@@ -1297,6 +1591,10 @@
     "targetHigh" : 46.2648,
     "targetLow" : 28.2648,
     "trend" : "steady",
+    "usualRecovery" : [
+      51.8,
+      73.2
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1305,6 +1603,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0219,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
       27.9477
     ],
@@ -1353,6 +1661,10 @@
     "targetHigh" : 51.1103,
     "targetLow" : 33.1103,
     "trend" : "steady",
+    "usualRecovery" : [
+      52.6,
+      72.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1361,6 +1673,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0232,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
       28.3469
     ],
@@ -1409,6 +1731,10 @@
     "targetHigh" : 49.5386,
     "targetLow" : 31.5386,
     "trend" : "steady",
+    "usualRecovery" : [
+      53.8,
+      72.4
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1417,6 +1743,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0346,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 7 days"
+    },
     "workoutLoads" : [
       58.8888
     ],
@@ -1465,6 +1801,10 @@
     "targetHigh" : 48.3015,
     "targetLow" : 30.3015,
     "trend" : "steady",
+    "usualRecovery" : [
+      55,
+      72
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1473,6 +1813,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.998,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -1521,6 +1871,10 @@
     "targetHigh" : 56.3849,
     "targetLow" : 38.3849,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.2,
+      70.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1529,6 +1883,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0337,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "above usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 2 of 6 days"
+    },
     "workoutLoads" : [
       51.9695
     ],
@@ -1577,6 +1941,10 @@
     "targetHigh" : 49.8908,
     "targetLow" : 31.8908,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.4,
+      73.2
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1585,6 +1953,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.9956,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 2 of 6 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -1633,6 +2011,10 @@
     "targetHigh" : 62.5093,
     "targetLow" : 44.5093,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.6,
+      72.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1641,6 +2023,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.9974,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "above usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 1 of 6 days"
+    },
     "workoutLoads" : [
       53.025
     ],
@@ -1689,6 +2081,10 @@
     "targetHigh" : 60.117,
     "targetLow" : 42.117,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.8,
+      74.4
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1697,6 +2093,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0096,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "above usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 1 of 6 days"
+    },
     "workoutLoads" : [
       25.5055
     ],
@@ -1745,6 +2151,10 @@
     "targetHigh" : 51.5915,
     "targetLow" : 33.5915,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.6,
+      76.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1753,6 +2163,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.9957,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 1 of 6 days"
+    },
     "workoutLoads" : [
       57.0204
     ],
@@ -1801,6 +2221,10 @@
     "targetHigh" : 56.1891,
     "targetLow" : 38.1891,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.6,
+      76.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1809,6 +2233,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0762,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 1 of 5 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -1857,6 +2291,10 @@
     "targetHigh" : 62.7687,
     "targetLow" : 44.7687,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.6,
+      74.8
+    ],
     "vitals" : {
       "hrv" : "high",
       "respiratoryRate" : "normal",
@@ -1865,6 +2303,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.8949,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "above usual",
+      "sleep" : "all you needed",
+      "vitals" : "HRV above usual",
+      "week" : "Over on 1 of 5 days"
+    },
     "workoutLoads" : [
       51.9695
     ],
@@ -1906,6 +2354,10 @@
     "targetHigh" : 43.6846,
     "targetLow" : 25.6846,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.6,
+      74.8
+    ],
     "vitals" : {
       "hrv" : "missing",
       "respiratoryRate" : "normal",
@@ -1914,6 +2366,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0553,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "No night",
+      "pastLoad" : "below usual",
+      "recovery" : "no night yet",
+      "sleep" : "not recorded",
+      "vitals" : "All three usual",
+      "week" : "Over on 1 of 5 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -1962,6 +2424,10 @@
     "targetHigh" : 60.6787,
     "targetLow" : 42.6787,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.4,
+      75.2
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -1970,6 +2436,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.8925,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "above usual",
+      "sleep" : "all you needed",
+      "vitals" : "Resting HR below usual",
+      "week" : "Over on 2 of 5 days"
+    },
     "workoutLoads" : [
       59.7923
     ],
@@ -2018,6 +2494,10 @@
     "targetHigh" : 55.0701,
     "targetLow" : 37.0701,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.4,
+      75.2
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -2026,6 +2506,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.079,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 2 of 4 days"
+    },
     "workoutLoads" : [
       27.9477
     ],
@@ -2074,6 +2564,10 @@
     "targetHigh" : 61.824,
     "targetLow" : 43.824,
     "trend" : "steady",
+    "usualRecovery" : [
+      56.4,
+      75.2
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -2082,6 +2576,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0094,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "above usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 2 of 5 days"
+    },
     "workoutLoads" : [
       52.5002
     ],
@@ -2129,6 +2633,10 @@
     "targetHigh" : 65.0327,
     "targetLow" : 47.0327,
     "trend" : "steady",
+    "usualRecovery" : [
+      56.4,
+      75.2
+    ],
     "vitals" : {
       "hrv" : "missing",
       "respiratoryRate" : "normal",
@@ -2137,6 +2645,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0867,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "above usual",
+      "sleep" : "a little short",
+      "vitals" : "All four usual",
+      "week" : "Over on 1 of 5 days"
+    },
     "workoutLoads" : [
       57.0204
     ],
@@ -2185,6 +2703,10 @@
     "targetHigh" : 63.1059,
     "targetLow" : 45.1059,
     "trend" : "steady",
+    "usualRecovery" : [
+      56.4,
+      79
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -2193,6 +2715,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0511,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "above usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 1 of 5 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -2241,6 +2773,10 @@
     "targetHigh" : 60.6012,
     "targetLow" : 42.6012,
     "trend" : "steady",
+    "usualRecovery" : [
+      57,
+      80.6
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -2249,6 +2785,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.1135,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "above usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 1 of 5 days"
+    },
     "workoutLoads" : [
       52.5002
     ],
@@ -2264,14 +2810,14 @@
   "2026-05-31" : {
     "brief" : {
       "action" : "Keep today light and see how tomorrow looks.",
-      "detail" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "consistency" : 63.9583,
     "debtMinutes" : 87.0924,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
-      "detail" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "flagged" : [
@@ -2283,7 +2829,7 @@
     "needMinutes" : 465.4335,
     "nextNeedMinutes" : 473.4185,
     "pastBrief" : {
-      "detail" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "pulls" : {
@@ -2298,6 +2844,10 @@
     "targetHigh" : 34.8465,
     "targetLow" : 16.8465,
     "trend" : "steady",
+    "usualRecovery" : [
+      57,
+      81
+    ],
     "vitals" : {
       "hrv" : "low",
       "respiratoryRate" : "normal",
@@ -2306,6 +2856,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0595,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "below usual",
+      "sleep" : "a little short",
+      "vitals" : "Two outside usual",
+      "week" : "Over on 1 of 6 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -2354,6 +2914,10 @@
     "targetHigh" : 61.8904,
     "targetLow" : 43.8904,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.8,
+      81
+    ],
     "vitals" : {
       "hrv" : "high",
       "respiratoryRate" : "normal",
@@ -2362,6 +2926,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.122,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "above usual",
+      "sleep" : "a little short",
+      "vitals" : "HRV above usual",
+      "week" : "Never over your range"
+    },
     "workoutLoads" : [
       52.5002
     ],
@@ -2377,14 +2951,14 @@
   "2026-06-02" : {
     "brief" : {
       "action" : "Keep today light and see how tomorrow looks.",
-      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "consistency" : 70.9028,
     "debtMinutes" : 43.4242,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
-      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "flagged" : [
@@ -2398,7 +2972,7 @@
     "needMinutes" : 472.8057,
     "nextNeedMinutes" : 464.6848,
     "pastBrief" : {
-      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "pulls" : {
@@ -2413,6 +2987,10 @@
     "targetHigh" : 31.5326,
     "targetLow" : 13.5326,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.8,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "low",
       "respiratoryRate" : "high",
@@ -2421,6 +2999,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0358,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "below usual",
+      "sleep" : "all you needed",
+      "vitals" : "Four outside usual",
+      "week" : "Never over your range"
+    },
     "workoutLoads" : [
       27.5463
     ],
@@ -2436,14 +3024,14 @@
   "2026-06-03" : {
     "brief" : {
       "action" : "Keep today light and see how tomorrow looks.",
-      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "consistency" : 69.7917,
     "debtMinutes" : 69.9106,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 50 min.",
-      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "flagged" : [
@@ -2457,7 +3045,7 @@
     "needMinutes" : 464.6848,
     "nextNeedMinutes" : 469.9821,
     "pastBrief" : {
-      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
       "headline" : "Not your usual night"
     },
     "pulls" : {
@@ -2472,6 +3060,10 @@
     "targetHigh" : 30.3883,
     "targetLow" : 12.3883,
     "trend" : "steady",
+    "usualRecovery" : [
+      51.4,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "low",
       "respiratoryRate" : "high",
@@ -2480,6 +3072,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0644,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "below usual",
+      "sleep" : "a little short",
+      "vitals" : "Four outside usual",
+      "week" : "Never over your range"
+    },
     "workoutLoads" : [
       27.1426
     ],
@@ -2528,6 +3130,10 @@
     "targetHigh" : 55.3695,
     "targetLow" : 37.3695,
     "trend" : "steady",
+    "usualRecovery" : [
+      46,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -2536,6 +3142,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.9658,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 1 of 7 days"
+    },
     "workoutLoads" : [
       57.0204
     ],
@@ -2584,6 +3200,10 @@
     "targetHigh" : 50.8818,
     "targetLow" : 32.8818,
     "trend" : "steady",
+    "usualRecovery" : [
+      48.4,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -2592,6 +3212,16 @@
       "spo2" : "low"
     },
     "weekRatio" : 0.9374,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "Blood oxygen below usual",
+      "week" : "Over on 1 of 6 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -2640,6 +3270,10 @@
     "targetHigh" : 45.9074,
     "targetLow" : 27.9074,
     "trend" : "steady",
+    "usualRecovery" : [
+      48.4,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -2648,6 +3282,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.9941,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 2 of 7 days"
+    },
     "workoutLoads" : [
       53.5441
     ],
@@ -2696,6 +3340,10 @@
     "targetHigh" : 41.0082,
     "targetLow" : 23.0082,
     "trend" : "steady",
+    "usualRecovery" : [
+      47.6,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "low",
       "respiratoryRate" : "normal",
@@ -2704,6 +3352,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.945,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "below usual",
+      "sleep" : "a little short",
+      "vitals" : "HRV below usual",
+      "week" : "Over on 2 of 6 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -2752,6 +3410,10 @@
     "targetHigh" : 54.3894,
     "targetLow" : 36.3894,
     "trend" : "steady",
+    "usualRecovery" : [
+      45.2,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "calibrating",
       "respiratoryRate" : "normal",
@@ -2760,6 +3422,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.001,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All four usual",
+      "week" : "Over on 3 of 7 days"
+    },
     "workoutLoads" : [
       56.5402
     ],
@@ -2808,6 +3480,10 @@
     "targetHigh" : 53.8846,
     "targetLow" : 35.8846,
     "trend" : "steady",
+    "usualRecovery" : [
+      53.8,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -2816,6 +3492,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.9606,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
       29.1386
     ],
@@ -2864,6 +3550,10 @@
     "targetHigh" : 57.7002,
     "targetLow" : 39.7002,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.8,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -2872,6 +3562,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.9848,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
       27.1426
     ],
@@ -2920,6 +3620,10 @@
     "targetHigh" : 58.7054,
     "targetLow" : 40.7054,
     "trend" : "steady",
+    "usualRecovery" : [
+      55.8,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -2928,6 +3632,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.9858,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 7 days"
+    },
     "workoutLoads" : [
       58.4294
     ],
@@ -2976,6 +3690,10 @@
     "targetHigh" : 58.0311,
     "targetLow" : 40.0311,
     "trend" : "steady",
+    "usualRecovery" : [
+      57.4,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -2984,6 +3702,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 0.963,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -3032,6 +3760,10 @@
     "targetHigh" : 54.7159,
     "targetLow" : 36.7159,
     "trend" : "steady",
+    "usualRecovery" : [
+      57.4,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -3040,6 +3772,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0215,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 7 days"
+    },
     "workoutLoads" : [
       64.2993
     ],
@@ -3088,6 +3830,10 @@
     "targetHigh" : 46.6723,
     "targetLow" : 28.6723,
     "trend" : "steady",
+    "usualRecovery" : [
+      57.4,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -3096,6 +3842,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.0261,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "below usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
 
     ],
@@ -3144,6 +3900,10 @@
     "targetHigh" : 57.5085,
     "targetLow" : 39.5085,
     "trend" : "building",
+    "usualRecovery" : [
+      55,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -3152,6 +3912,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.1585,
+    "words" : {
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
+      "recovery" : "as usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 7 days"
+    },
     "workoutLoads" : [
       55.7115
     ],
@@ -3200,6 +3970,10 @@
     "targetHigh" : 60.3369,
     "targetLow" : 42.3369,
     "trend" : "steady",
+    "usualRecovery" : [
+      55,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -3208,6 +3982,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.1356,
+    "words" : {
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
+      "recovery" : "as usual",
+      "sleep" : "a little short",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
       21.6861
     ],
@@ -3256,6 +4040,10 @@
     "targetHigh" : 60.9901,
     "targetLow" : 42.9901,
     "trend" : "building",
+    "usualRecovery" : [
+      55,
+      82.8
+    ],
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -3264,6 +4052,16 @@
       "spo2" : "normal"
     },
     "weekRatio" : 1.1671,
+    "words" : {
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
+      "recovery" : "as usual",
+      "sleep" : "all you needed",
+      "vitals" : "All five usual",
+      "week" : "Over on 3 of 6 days"
+    },
     "workoutLoads" : [
       37.2911
     ],

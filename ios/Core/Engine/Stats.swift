@@ -40,6 +40,18 @@ public enum Stats {
         return Baseline(mean: mean(values), sd: standardDeviation(values), count: values.count)
     }
 
+    /// Where most days fall: from the 20th to the 80th percentile. Needs a week of values.
+    public static func usualRange(_ values: [Double]) -> ClosedRange<Double>? {
+        guard values.count >= 7 else { return nil }
+        let sorted = values.sorted()
+        func percentile(_ p: Double) -> Double {
+            let position = p * Double(sorted.count - 1), i = Int(position)
+            guard i + 1 < sorted.count else { return sorted[i] }
+            return sorted[i] + (sorted[i + 1] - sorted[i]) * (position - Double(i))
+        }
+        return percentile(0.2)...percentile(0.8)
+    }
+
     public static func logistic(_ x: Double) -> Double {
         1 / (1 + exp(-x))
     }

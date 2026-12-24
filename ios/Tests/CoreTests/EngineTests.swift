@@ -174,4 +174,18 @@ final class EngineTests: XCTestCase {
         let demo = DemoData.generate(count: 365)
         measure { _ = Analyzer.run(demo.days) }
     }
+
+    func testNightIsStoredInTwoMinuteSteps() {
+        let start = Date(timeIntervalSince1970: 1_781_000_000)
+        func span(_ stage: SleepStage, _ from: Double, _ to: Double) -> StageSpan {
+            StageSpan(stage: stage, start: start.addingTimeInterval(from * 60), end: start.addingTimeInterval(to * 60))
+        }
+        let night = Night(SleepSession(
+            id: "n", start: start, end: start.addingTimeInterval(20 * 60), minutesAsleep: 14, minutesAwake: 2,
+            stages: [span(.light, 2, 8), span(.awake, 0, 2), span(.deep, 8, 14), span(.rem, 16, 20)]
+        ))
+        XCTAssertEqual(night.track, "allldddurr")
+        XCTAssertEqual(night.parts(5), [.light, .light, .deep, .unknown, .rem])
+        XCTAssertTrue(night.hasStages)
+    }
 }

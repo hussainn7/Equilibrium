@@ -41,6 +41,7 @@ data class BalanceResult(
     val trend: LoadTrend?,
 ) {
     val target: ClosedFloatingPointRange<Double> get() = targetLow..targetHigh
+    val isAboveTypical: Boolean get() = load >= (typicalLoad ?: BalanceEngine.DEFAULT_TYPICAL_LOAD)
 }
 
 /**
@@ -49,7 +50,7 @@ data class BalanceResult(
  * usual for you.
  */
 object BalanceEngine {
-    private const val DEFAULT_TYPICAL_LOAD = 40.0
+    const val DEFAULT_TYPICAL_LOAD = 40.0
     private const val HALF_WIDTH = 9.0
 
     /**

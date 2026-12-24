@@ -38,7 +38,7 @@ object BriefEngine {
             return Brief(
                 headline = "Not your usual night",
                 detail = "${names.replaceFirstChar(Char::uppercaseChar)} ${if (day.flagged.size == 1) "is" else "are"} " +
-                    "outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+                    "outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
                 action = when {
                     !isToday -> null
                     evening -> sleepGoal(day)
@@ -48,17 +48,18 @@ object BriefEngine {
         }
 
         return Brief(
-            headline = headline(recovery.zone, day.balance.state, evening, isToday),
+            headline = headline(recovery.zone, day.balance, evening, isToday),
             detail = reason(recovery, day.sleep),
             action = if (isToday) action(day, evening) else null,
         )
     }
 
-    private fun headline(zone: Zone, state: BalanceState, evening: Boolean, isToday: Boolean): String = when (state) {
+    private fun headline(zone: Zone, balance: BalanceResult, evening: Boolean, isToday: Boolean): String = when (balance.state) {
         BalanceState.OVER -> if (zone == Zone.LOW) "That was a lot" else "A big day"
         BalanceState.BALANCED -> "In balance"
         BalanceState.ROOM, BalanceState.UNKNOWN -> when {
-            evening || !isToday -> "An easy day"
+            // Past a typical day but short of the range is not easy.
+            evening || !isToday -> if (balance.isAboveTypical) "Nearly in balance" else "An easy day"
             zone == Zone.HIGH -> "Room to push"
             zone == Zone.MEDIUM -> "A steady day"
             else -> "Ease off today"

@@ -36,24 +36,25 @@ public enum BriefEngine {
             let names = list(day.flagged.map { $0 == .hrv ? "HRV" : $0.label.lowercased() })
             return Brief(
                 headline: "Not your usual night",
-                detail: "\(names.prefix(1).uppercased() + names.dropFirst()) \(day.flagged.count == 1 ? "is" : "are") outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+                detail: "\(names.prefix(1).uppercased() + names.dropFirst()) \(day.flagged.count == 1 ? "is" : "are") outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
                 action: isToday ? (evening ? sleepGoal(day) : "Keep today light and see how tomorrow looks.") : nil
             )
         }
 
         return Brief(
-            headline: headline(recovery.zone, day.balance.state, evening: evening, isToday: isToday),
+            headline: headline(recovery.zone, day.balance, evening: evening, isToday: isToday),
             detail: reason(recovery, sleep: day.sleep),
             action: isToday ? action(day, evening: evening) : nil
         )
     }
 
-    private static func headline(_ zone: Zone, _ state: BalanceState, evening: Bool, isToday: Bool) -> String {
-        switch state {
+    private static func headline(_ zone: Zone, _ balance: BalanceResult, evening: Bool, isToday: Bool) -> String {
+        switch balance.state {
         case .over: return zone == .low ? "That was a lot" : "A big day"
         case .balanced: return "In balance"
         case .room, .unknown:
-            if evening || !isToday { return "An easy day" }
+            // Past a typical day but short of the range is not easy.
+            if evening || !isToday { return balance.isAboveTypical ? "Nearly in balance" : "An easy day" }
             switch zone {
             case .high: return "Room to push"
             case .medium: return "A steady day"

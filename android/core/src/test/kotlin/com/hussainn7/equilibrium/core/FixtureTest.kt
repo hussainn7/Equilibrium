@@ -7,8 +7,11 @@ import com.hussainn7.equilibrium.core.engine.BriefEngine
 import com.hussainn7.equilibrium.core.engine.DaySummary
 import com.hussainn7.equilibrium.core.engine.LoadTrend
 import com.hussainn7.equilibrium.core.engine.RecoveryFactor
+import com.hussainn7.equilibrium.core.engine.Stats
 import com.hussainn7.equilibrium.core.engine.Vital
 import com.hussainn7.equilibrium.core.engine.VitalState
+import com.hussainn7.equilibrium.core.engine.Words
+import com.hussainn7.equilibrium.core.model.DayKey
 import com.hussainn7.equilibrium.core.model.rounded
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -42,13 +45,19 @@ class FixtureTest {
         val brief: Brief,
         val eveningBrief: Brief,
         val pastBrief: Brief,
+        val words: Map<String, String>,
+        val usualRecovery: List<Double>? = null,
     )
 
     // Adding zero turns -0.0 into 0.0, which data classes would otherwise tell apart.
     private fun round4(v: Double): Double = (v * 10_000).rounded() / 10_000 + 0.0
 
-    private fun expected(day: DaySummary): Expected {
+    private fun expected(day: DaySummary, all: Map<String, DaySummary>): Expected {
         val sleep = day.sleep!!
+        val night = sleep.takeIf { it.hasData }
+        val usual = Stats.usualRange(
+            DayKey.last(30, DayKey.addDays(day.date, -1)).mapNotNull { all[it]?.recovery?.score?.toDouble() },
+        )
         return Expected(
             load = round4(day.load.score),
             loadIsEstimate = day.load.isEstimate,
@@ -71,6 +80,17 @@ class FixtureTest {
             brief = BriefEngine.brief(day, isToday = true, hour = 9),
             eveningBrief = BriefEngine.brief(day, isToday = true, hour = 21),
             pastBrief = BriefEngine.brief(day, isToday = false, hour = 9),
+            words = mapOf(
+                "recovery" to Words.recovery(day, usual),
+                "sleep" to Words.sleep(night?.sleptMinutes, night?.needMinutes),
+                "load" to Words.load(day.balance, isToday = true),
+                "pastLoad" to Words.load(day.balance, isToday = false),
+                "day" to Words.day(day.balance.state, isToday = true),
+                "pastDay" to Words.day(day.balance.state, isToday = false),
+                "vitals" to Words.vitals(day.vitals),
+                "week" to Words.week(DayKey.last(7, day.date).mapNotNull(all::get), day.date),
+            ),
+            usualRecovery = usual?.let { listOf(round4(it.start), round4(it.endInclusive)) },
         )
     }
 
@@ -78,7 +98,7 @@ class FixtureTest {
     fun scoresMatchTheSharedFixtures() {
         // Strict on purpose: a field added on iOS has to be compared here too.
         val want = Json.decodeFromString<Map<String, Expected>>(Fixtures.expectedText)
-        val got = Analyzer.run(Fixtures.days, zone = ZoneOffset.UTC).mapValues { expected(it.value) }
+        val got = Analyzer.run(Fixtures.days, zone = ZoneOffset.UTC).let { all -> all.mapValues { expected(it.value, all) } }
         assertEquals(want.keys, got.keys)
         for ((key, value) in want) assertEquals(value, got[key], key)
         assertEquals(BalanceState.entries.toSet(), want.values.map { it.state }.toSet())

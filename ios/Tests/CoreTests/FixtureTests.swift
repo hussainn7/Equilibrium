@@ -27,6 +27,8 @@ final class FixtureTests: XCTestCase {
         var brief: Brief
         var eveningBrief: Brief
         var pastBrief: Brief
+        var words: [String: String]
+        var usualRecovery: [Double]?
     }
 
     private var directory: URL {
@@ -39,8 +41,11 @@ final class FixtureTests: XCTestCase {
     private func expected(_ days: [String: DayRecord]) -> [String: Expected] {
         var utc = Calendar(identifier: .gregorian)
         utc.timeZone = TimeZone(identifier: "UTC")!
-        return Analyzer.run(days, calendar: utc).mapValues { d in
-            Expected(
+        let all = Analyzer.run(days, calendar: utc)
+        return all.mapValues { d in
+            let usual = Stats.usualRange(DayKey.last(30, endingAt: DayKey.addDays(d.date, -1)).compactMap { all[$0]?.recovery.map { Double($0.score) } })
+            let night = d.sleep.flatMap { $0.hasData ? $0 : nil }
+            return Expected(
                 load: round4(d.load.score), loadIsEstimate: d.load.isEstimate, zoneMinutes: d.load.zoneMinutes.map(round4),
                 sleepScore: round4(d.sleep!.score), needMinutes: round4(d.sleep!.needMinutes),
                 debtMinutes: round4(d.sleep!.debtMinutes), nextNeedMinutes: round4(d.sleep!.nextNeedMinutes),
@@ -52,7 +57,16 @@ final class FixtureTests: XCTestCase {
                 flagged: d.flagged.map(\.rawValue), workoutLoads: d.record.workouts.map { $0.load.map(round4) },
                 brief: BriefEngine.brief(for: d, isToday: true, hour: 9),
                 eveningBrief: BriefEngine.brief(for: d, isToday: true, hour: 21),
-                pastBrief: BriefEngine.brief(for: d, isToday: false, hour: 9)
+                pastBrief: BriefEngine.brief(for: d, isToday: false, hour: 9),
+                words: [
+                    "recovery": Words.recovery(d, usual: usual),
+                    "sleep": Words.sleep(slept: night?.sleptMinutes, need: night?.needMinutes),
+                    "load": Words.load(d.balance, isToday: true), "pastLoad": Words.load(d.balance, isToday: false),
+                    "day": Words.day(d.balance.state, isToday: true), "pastDay": Words.day(d.balance.state, isToday: false),
+                    "vitals": Words.vitals(d.vitals),
+                    "week": Words.week(DayKey.last(7, endingAt: d.date).compactMap { all[$0] }, today: d.date),
+                ],
+                usualRecovery: usual.map { [round4($0.lowerBound), round4($0.upperBound)] }
             )
         }
     }
