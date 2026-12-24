@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -35,7 +36,10 @@ import com.hussainn7.equilibrium.ui.design.Role as Type
 @Composable
 fun DetailScreen(title: String, day: String? = null, scroll: ScrollState = rememberScrollState(), content: @Composable ColumnScope.() -> Unit) {
     DetailFrame(title, day, rule = { HeaderRule(scroll) }) {
-        Column(Modifier.fillMaxSize().verticalScroll(scroll)) { Column(Modifier.page(), content = content) }
+        // Room at the end, so that the last rule never meets the one of the tab bar.
+        Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
+            Column(Modifier.page().navigationBarsPadding().padding(bottom = 24.dp), content = content)
+        }
     }
 }
 
