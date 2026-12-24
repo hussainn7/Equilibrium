@@ -47,13 +47,17 @@ class AppRepositoryTest {
         override val permissions = HealthPermissions(setOf("sleep", "steps"), setOf("history"), setOf("background"))
         var granted = setOf("sleep")
         val windows = mutableListOf<SyncWindow>()
+        var broken = false
         var fetch: suspend () -> Map<String, Int> = { mapOf("2026-06-16" to 8000, "2026-06-17" to 4000) }
 
         override suspend fun granted() = granted
         override fun source(granted: Set<String>) = object : HealthSource {
             override fun steps(window: SyncWindow): List<SyncStep> {
                 windows += window
-                return listOf(SyncStep.daily(SyncMetric.STEPS, { fetch() }) { copy(steps = it) })
+                return listOfNotNull(
+                    SyncStep.daily(SyncMetric.STEPS, window, { _, _ -> fetch() }) { copy(steps = it) },
+                    SyncStep(SyncMetric.HRV) { throw IOException("Broken") }.takeIf { broken },
+                )
             }
         }
     }
@@ -134,7 +138,7 @@ class AppRepositoryTest {
         repository.connect().join()
         val whole = DayKey.addDays(today, -89)
         val recent = DayKey.addDays(today, -4)
-        assertEquals(listOf(whole, recent, recent, whole, whole), health.windows.map { it.from })
+        assertEquals(listOf(whole, recent, recent, whole, whole), health.windows.map { it.from(SyncMetric.STEPS) })
         assertEquals(listOf(false, false, true, true, true), background)
         assertEquals(now, repository.sync.value.lastSync)
         assertNull(repository.problem.value)
@@ -155,6 +159,21 @@ class AppRepositoryTest {
         now = now.plusSeconds(3600)
         repository.refresh().join()
         assertEquals(3, health.windows.size)
+        // The clock was an hour ahead.
+        now = now.minusSeconds(3600)
+        repository.refresh().join()
+        assertEquals(4, health.windows.size)
+    }
+
+    @Test
+    fun aMetricThatAlwaysFailsDoesNotBringBackTheWholeHistory() = runBlocking<Unit> {
+        val repository = repository()
+        health.broken = true
+        health.granted += "history"
+        repository.connect().join()
+        repository.sync().join()
+        assertEquals(listOf(DayKey.addDays(today, -89), DayKey.addDays(today, -4)), health.windows.map { it.from(SyncMetric.STEPS) })
+        assertEquals(DayKey.addDays(today, -89), health.windows.last().from(SyncMetric.HRV))
     }
 
     @Test

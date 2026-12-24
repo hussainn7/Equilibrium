@@ -26,7 +26,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
 class HealthConnectSourceTest {
-    private val window = SyncWindow(from = "2026-06-01", to = "2026-06-03", heartRateFrom = "2026-06-02")
+    private val window = SyncWindow(from = "2026-06-01", to = "2026-06-03")
 
     private fun permissions(vararg types: KClass<out Record>) =
         types.map { HealthPermission.getReadPermission(it) }.toSet()
@@ -56,7 +56,6 @@ class HealthConnectSourceTest {
         assertEquals(HRVKind.RMSSD, day.hrvKind)
         assertEquals(480.0, day.mainSleep?.minutesAsleep)
         assertEquals(3, day.hrSamples.size)
-        assertNotNull(day.hrSyncedAt)
         val outcomes = outcome.log.associate { it.metric to it.outcome }
         assertEquals(SyncMetric.entries.toSet(), outcomes.keys)
         assertEquals(
@@ -100,7 +99,7 @@ class HealthConnectSourceTest {
 
     @Test
     fun withoutTheHistoryPermissionNothingOlderThanThirtyDaysIsRead() = runTest {
-        val long = SyncWindow(from = "2026-04-02", to = "2026-06-30", heartRateFrom = "2026-04-02")
+        val long = SyncWindow(from = "2026-04-02", to = "2026-06-30")
         val sleep = permissions(SleepSessionRecord::class)
         suspend fun firstRead(granted: Set<String>): TimeRangeFilter {
             val client = FakeClient(emptyList())
@@ -120,7 +119,7 @@ class HealthConnectSourceTest {
     fun aHalfReadDayNeverReplacesAStoredOne() = runTest {
         val nap = sleepRecord("02T14:00:00", "02T14:30:00")
         val stored = DayRecord("2026-06-02", hrv = 60.0)
-        val late = SyncWindow(from = "2026-06-03", to = "2026-06-04", heartRateFrom = "2026-06-01")
+        val late = SyncWindow(from = "2026-06-03", to = "2026-06-04")
         val outcome = SyncEngine.run(
             source(FakeClient(listOf(nap)), permissions(SleepSessionRecord::class)), mapOf("2026-06-02" to stored), late,
         )

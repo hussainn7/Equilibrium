@@ -125,7 +125,6 @@ class DemoData private constructor(val days: Map<String, DayRecord>, val journal
                         emptyList()
                     },
                     syncedAt = now,
-                    hrSyncedAt = if (hasHeartRate) now else null,
                 )
 
                 val factors = buildSet {

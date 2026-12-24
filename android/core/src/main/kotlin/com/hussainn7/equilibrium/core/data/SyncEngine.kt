@@ -43,7 +43,7 @@ object SyncEngine {
         onProgress: (SyncProgress) -> Unit = {},
     ): SyncOutcome {
         val steps = source.steps(window)
-        val table = DayTable(existing, window, now)
+        val table = DayTable(existing, now)
         val log = mutableListOf<SyncLogEntry>()
         onProgress(SyncProgress(0, steps.size, null))
 

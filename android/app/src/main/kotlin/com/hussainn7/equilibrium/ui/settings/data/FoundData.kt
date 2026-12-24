@@ -32,28 +32,12 @@ data class FoundData(val kinds: List<Kind>) {
             val recent = days.values.filter { it.date >= from }
             return FoundData(
                 shownMetrics.map { metric ->
-                    val with = recent.filter { it.has(metric) }
+                    val with = recent.filter(metric::isIn)
                     Kind(metric, with.size, with.maxOfOrNull { it.date })
                 },
             )
         }
     }
-}
-
-private fun DayRecord.has(metric: SyncMetric): Boolean = when (metric) {
-    SyncMetric.SLEEP -> sleepSessions.isNotEmpty()
-    SyncMetric.HRV -> hrv != null
-    SyncMetric.RESTING_HR -> restingHR != null
-    SyncMetric.RESPIRATORY_RATE -> respiratoryRate != null
-    SyncMetric.SPO2 -> spo2 != null
-    SyncMetric.SKIN_TEMP -> skinTemp != null
-    SyncMetric.WORKOUTS -> workouts.isNotEmpty()
-    SyncMetric.STEPS -> steps != null
-    SyncMetric.DISTANCE -> distanceMeters != null
-    SyncMetric.CALORIES -> activeCalories != null
-    SyncMetric.VO2_MAX -> vo2Max != null
-    // Only recent days keep every value.
-    SyncMetric.HEART_RATE -> hrSamples.isNotEmpty() || zoneMinutes != null
 }
 
 /** Counted away from the main thread; null until the first count is done. */

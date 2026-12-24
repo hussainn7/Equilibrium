@@ -152,8 +152,9 @@ class AppRepository(
             _today.value = current
             lock.withLock { if (_settings.value.isDemo) showDemo() else writeSnapshot() }
         }
-        val last = _sync.value.lastSync
-        if (last == null || Duration.between(last, now()) > STALE_AFTER || accessChanged()) sync().join()
+        // A last sync in the future means that the clock was changed.
+        val age = _sync.value.lastSync?.let { Duration.between(it, now()) }
+        if (age == null || age.isNegative || age > STALE_AFTER || accessChanged()) sync().join()
     }
 
     fun saveJournal(entry: JournalEntry): Job = changeJournal { it + (entry.date to entry) }
@@ -356,8 +357,7 @@ class AppRepository(
             _problem.value = if (worked) null else AppProblem(outcome.failures.first().message ?: "Couldn’t sync right now.")
             show(outcome.days)
             store.saveDays(outcome.days, config = _settings.value.analysis.load)
-            // A metric that failed has to be asked for over the whole window again.
-            settingsStore.remember(SyncMemory(lastSync, if (outcome.failures.isEmpty()) granted else known))
+            settingsStore.remember(SyncMemory(lastSync, if (worked) granted else known))
         }
     }
 

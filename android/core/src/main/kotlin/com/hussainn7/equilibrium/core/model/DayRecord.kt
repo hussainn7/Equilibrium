@@ -2,8 +2,6 @@ package com.hussainn7.equilibrium.core.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import java.time.Duration
-import java.time.ZoneId
 
 /**
  * Two ways to express HRV. Their numbers differ, so they never share a baseline.
@@ -46,7 +44,6 @@ data class DayRecord(
     val zoneMinutes: List<Double>? = null,
 
     val syncedAt: IsoInstant? = null,
-    val hrSyncedAt: IsoInstant? = null,
 ) {
     /** The flagged main sleep, otherwise the longest session. */
     val mainSleep: SleepSession?
@@ -57,11 +54,4 @@ data class DayRecord(
             val main = mainSleep ?: return emptyList()
             return sleepSessions.filter { it.id != main.id }
         }
-
-    /** Heart rate for a day is final once it was fetched after that day ended. */
-    fun isHeartRateFinal(zone: ZoneId = ZoneId.systemDefault()): Boolean {
-        val fetched = hrSyncedAt ?: return false
-        val start = DayKey.startOfDay(date, zone) ?: return false
-        return fetched >= start + Duration.ofHours(24)
-    }
 }

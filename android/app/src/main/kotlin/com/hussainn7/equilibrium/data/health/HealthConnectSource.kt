@@ -25,12 +25,15 @@ import com.hussainn7.equilibrium.core.data.SyncStep
 import com.hussainn7.equilibrium.core.data.SyncWindow
 import com.hussainn7.equilibrium.core.model.DayKey
 import com.hussainn7.equilibrium.core.model.DayRecord
+import com.hussainn7.equilibrium.core.model.HRSample
 import com.hussainn7.equilibrium.core.model.HRVKind
+import com.hussainn7.equilibrium.core.model.SleepSession
 import com.hussainn7.equilibrium.core.model.Workout
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.reflect.KClass
 
 /** Fitbit, Pixel Watch and anything else that writes to Health Connect. */
@@ -44,65 +47,68 @@ class HealthConnectSource(
     private val reader = HealthConnectReader(client, zone)
 
     override fun steps(window: SyncWindow): List<SyncStep> {
-        val from = readable(window.from, window.to)
-        val query = Query(from, window.to)
+        // Without the history permission, Health Connect refuses anything older than 30 days.
+        // Two days less, because the first night began the evening before.
+        val hasHistory = HealthPermission.PERMISSION_READ_HEALTH_DATA_HISTORY in granted
+        val days = if (hasHistory) window else window.notBefore(DayKey.addDays(window.to, -28))
+
+        fun <T> daily(
+            metric: SyncMetric,
+            vararg types: KClass<out Record>,
+            fetch: suspend Query.() -> Map<String, T>,
+            apply: DayRecord.(T) -> DayRecord,
+        ) = SyncStep.daily(metric, days, { from, to -> ifShared(*types) { Query(from, to).fetch() } }, apply)
+
+        fun <T> lists(
+            metric: SyncMetric,
+            type: KClass<out Record>,
+            fetch: suspend Query.() -> Map<String, List<T>>,
+            apply: DayRecord.(List<T>) -> DayRecord,
+        ) = SyncStep.lists(metric, days, { from, to -> ifShared(type) { Query(from, to).fetch() } }, apply)
+
         return listOfNotNull(
-            step(SyncMetric.SLEEP, SleepSessionRecord::class, fetch = query::sleep) { copy(sleepSessions = it) },
-            step(
+            lists(SyncMetric.SLEEP, SleepSessionRecord::class, { sleep() }) { copy(sleepSessions = it) },
+            daily(
                 SyncMetric.HRV, HeartRateVariabilityRmssdRecord::class,
-                fetch = { query.overnight(HeartRateVariabilityRmssdRecord::class) { listOf(it.reading(zone)) } },
+                fetch = { overnight(HeartRateVariabilityRmssdRecord::class) { listOf(it.reading(zone)) } },
             ) { copy(hrv = it, hrvKind = HRVKind.RMSSD) },
-            step(
+            daily(
                 SyncMetric.RESTING_HR, RestingHeartRateRecord::class,
-                fetch = { query.latest(RestingHeartRateRecord::class) { it.reading(zone) } },
+                fetch = { latest(RestingHeartRateRecord::class) { it.reading(zone) } },
             ) { copy(restingHR = it) },
-            step(
+            daily(
                 SyncMetric.RESPIRATORY_RATE, RespiratoryRateRecord::class,
-                fetch = { query.overnight(RespiratoryRateRecord::class) { listOf(it.reading(zone)) } },
+                fetch = { overnight(RespiratoryRateRecord::class) { listOf(it.reading(zone)) } },
             ) { copy(respiratoryRate = it) },
-            step(
+            daily(
                 SyncMetric.SPO2, OxygenSaturationRecord::class,
-                fetch = { query.overnight(OxygenSaturationRecord::class) { listOf(it.reading(zone)) } },
+                fetch = { overnight(OxygenSaturationRecord::class) { listOf(it.reading(zone)) } },
             ) { copy(spo2 = it) },
             // Some phones cannot store it at all, which is not the same as not sharing it.
-            step(
+            daily(
                 SyncMetric.SKIN_TEMP, SkinTemperatureRecord::class,
-                fetch = { query.overnight(SkinTemperatureRecord::class) { it.readings(zone) } },
+                fetch = { overnight(SkinTemperatureRecord::class) { it.readings(zone) } },
             ) { copy(skinTemp = it) }.takeIf { hasSkinTemperature },
-            step(SyncMetric.WORKOUTS, ExerciseSessionRecord::class, fetch = query::workouts) { copy(workouts = it) },
-            step(
+            lists(SyncMetric.WORKOUTS, ExerciseSessionRecord::class, { workouts() }) { copy(workouts = it) },
+            daily(
                 SyncMetric.STEPS, StepsRecord::class,
-                fetch = { query.perDay(StepsRecord.COUNT_TOTAL) { it.toDouble() } },
+                fetch = { perDay(StepsRecord.COUNT_TOTAL) { it.toDouble() } },
             ) { copy(steps = it.toInt()) },
-            step(
+            daily(
                 SyncMetric.DISTANCE, DistanceRecord::class,
-                fetch = { query.perDay(DistanceRecord.DISTANCE_TOTAL) { it.inMeters } },
+                fetch = { perDay(DistanceRecord.DISTANCE_TOTAL) { it.inMeters } },
             ) { copy(distanceMeters = it) },
-            step(
+            daily(
                 SyncMetric.CALORIES, ActiveCaloriesBurnedRecord::class, TotalCaloriesBurnedRecord::class,
-                fetch = query::activeCalories,
+                fetch = { activeCalories() },
             ) { copy(activeCalories = it) },
-            step(
+            daily(
                 SyncMetric.VO2_MAX, Vo2MaxRecord::class,
-                fetch = { query.latest(Vo2MaxRecord::class) { it.reading(zone) } },
+                fetch = { latest(Vo2MaxRecord::class) { it.reading(zone) } },
             ) { copy(vo2Max = it) },
-            heartRate(readable(window.heartRateFrom, window.to), window.to),
+            daily(SyncMetric.HEART_RATE, HeartRateRecord::class, fetch = { heartRate() }) { copy(hrSamples = it) },
         )
     }
-
-    /**
-     * Without the history permission, Health Connect refuses anything older than 30 days.
-     * One day less, because the first night began the evening before.
-     */
-    private fun readable(from: String, to: String): String =
-        if (HealthPermission.PERMISSION_READ_HEALTH_DATA_HISTORY in granted) from else maxOf(from, DayKey.addDays(to, -28))
-
-    private fun <T> step(
-        metric: SyncMetric,
-        vararg types: KClass<out Record>,
-        fetch: suspend () -> Map<String, T>,
-        apply: DayRecord.(T) -> DayRecord,
-    ) = SyncStep.daily(metric, { ifShared(*types) { fetch() } }, apply)
 
     private suspend fun <T> ifShared(vararg types: KClass<out Record>, fetch: suspend () -> T): T {
         if (types.none(::isShared)) throw NotSharedException()
@@ -115,34 +121,27 @@ class HealthConnectSource(
 
     private fun isShared(type: KClass<out Record>) = HealthPermission.getReadPermission(type) in granted
 
-    private fun heartRate(from: String, to: String) = SyncStep(SyncMetric.HEART_RATE) {
-        val days = ifShared(HeartRateRecord::class) {
-            val minutes = MinuteAverages()
-            reader.forEachPage(HeartRateRecord::class, start(from), end(to)) { it.forEach(minutes::add) }
-            minutes.byDay(zone).filterKeys { it in from..to }
-        }
-        SyncStep.Patch(days.size) { table ->
-            table.merge(days) { copy(hrSamples = it) }
-            // Days without any samples are done too; don't ask for them again.
-            for (key in DayKey.keys(from, to)) {
-                if (key in table.days) table.update(key) { it.copy(hrSyncedAt = now) }
-            }
-        }
-    }
-
     /** Records are found by their start, so one that began the day before has to be asked for too. */
     private fun start(from: String): Instant = checkNotNull(DayKey.startOfDay(from, zone)) - Duration.ofDays(1)
 
     private fun end(to: String): Instant = checkNotNull(DayKey.startOfDay(DayKey.addDays(to, 1), zone))
 
-    /** The days of one sync. Nights are fetched once and shared by everything measured during sleep. */
-    private inner class Query(private val from: String, private val to: String) {
-        private val days = DayKey.keys(from, to)
-        private val nights = Once {
-            sleepByDay(reader.all(SleepSessionRecord::class, start(from), end(to)), zone).filterKeys { it in from..to }
-        }
+    /** By first day. Everything measured during sleep needs the nights, usually the same ones. */
+    private val nights = ConcurrentHashMap<String, Once<Map<String, List<SleepSession>>>>()
 
-        suspend fun sleep() = nights.get()
+    /** What one kind of data asks for. */
+    private inner class Query(private val from: String, private val to: String) {
+        suspend fun sleep(): Map<String, List<SleepSession>> = nights.getOrPut(from) {
+            Once {
+                sleepByDay(reader.all(SleepSessionRecord::class, start(from), end(to)), zone).filterKeys { it in from..to }
+            }
+        }.get()
+
+        suspend fun heartRate(): Map<String, List<HRSample>> {
+            val minutes = MinuteAverages()
+            reader.forEachPage(HeartRateRecord::class, start(from), end(to)) { it.forEach(minutes::add) }
+            return minutes.byDay(zone)
+        }
 
         suspend fun <T : Record> overnight(type: KClass<T>, readings: (T) -> List<Reading>): Map<String, Double> {
             val values = reader.all(type, start(from), end(to)).flatMap(readings).filter { it.value > 0 }
@@ -152,7 +151,7 @@ class HealthConnectSource(
             } else {
                 emptyMap()
             }
-            return overnight(values, main, days, zone)
+            return overnight(values, main, DayKey.keys(from, to), zone)
         }
 
         suspend fun <T : Record> latest(type: KClass<T>, reading: (T) -> Reading): Map<String, Double> =
