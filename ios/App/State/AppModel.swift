@@ -240,11 +240,12 @@ final class AppModel {
     private func use(_ source: DataSource) async {
         problem = nil
         if isDemo {
-            days = [:]
-            journal = [:]
+            // The demo was only ever in memory. Bring back what is really on this phone.
+            days = await store.loadDays()
+            journal = await store.loadJournal()
             summaries = [:]
-            try? await store.save(journal: [:])
-        } else if settings.source != source {
+        }
+        if settings.source != source {
             // A different source fills in different things, so look at the whole history again.
             for key in days.keys {
                 days[key]?.syncedAt = nil
@@ -268,6 +269,7 @@ final class AppModel {
         }
 
         let source: HealthSource
+        let startedWith = settings.source
         let config = GoogleOAuthConfig(clientID: settings.googleClientID)
         let client = GoogleHealthClient(base: endpoints.health) { [auth] in
             try await auth.accessToken(config: config, forceRefresh: $0)
@@ -283,6 +285,8 @@ final class AppModel {
             let outcome = try await SyncEngine.run(source, existing: days, window: .next(after: days)) { progress in
                 Task { @MainActor [weak self] in self?.progress = progress }
             }
+            // Disconnected, erased or switched to the demo in the meantime.
+            guard settings.source == startedWith else { return }
             if let error = outcome.authError {
                 problem = AppProblem(message: error.localizedDescription, fix: .reconnectGoogle)
                 return
