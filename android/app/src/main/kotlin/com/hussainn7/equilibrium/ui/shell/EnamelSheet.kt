@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -41,7 +42,8 @@ import com.hussainn7.equilibrium.ui.design.Role as Type
 fun EnamelSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
-    ModalBottomSheet(onDismiss, sheetState = state, containerColor = palette.enamel, shape = RectangleShape, dragHandle = null) {
+    val bars = ModalBottomSheetProperties(isAppearanceLightStatusBars = !palette.isDark, isAppearanceLightNavigationBars = !palette.isDark)
+    ModalBottomSheet(onDismiss, sheetState = state, containerColor = palette.enamel, shape = RectangleShape, dragHandle = null, properties = bars) {
         content { scope.launch { state.hide() }.invokeOnCompletion { if (!state.isVisible) onDismiss() } }
     }
 }
