@@ -20,6 +20,8 @@ data class Settings(
     val theme: Theme = Theme.SYSTEM,
     /** Show words instead of scores. */
     val hideScores: Boolean = false,
+    /** Which parts Today shows and in which order. Empty until someone changes it. */
+    val todayLayout: String = "",
 ) {
     val isDemo: Boolean get() = source == DataSource.DEMO
     val isConnected: Boolean get() = source == DataSource.HEALTH_CONNECT

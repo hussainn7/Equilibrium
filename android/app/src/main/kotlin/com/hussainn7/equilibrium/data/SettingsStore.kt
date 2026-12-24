@@ -39,6 +39,7 @@ class SettingsStore(file: File) {
             sleepNeedMinutes = saved[SLEEP_NEED] ?: defaults.sleepNeedMinutes,
             theme = saved.enum(THEME, defaults.theme),
             hideScores = saved[HIDE_SCORES] ?: defaults.hideScores,
+            todayLayout = saved[TODAY_LAYOUT] ?: defaults.todayLayout,
         )
     }
 
@@ -51,6 +52,7 @@ class SettingsStore(file: File) {
             it[SLEEP_NEED] = settings.sleepNeedMinutes
             it[THEME] = settings.theme.name
             it[HIDE_SCORES] = settings.hideScores
+            it[TODAY_LAYOUT] = settings.todayLayout
         }
     }
 
@@ -88,6 +90,7 @@ class SettingsStore(file: File) {
         val SLEEP_NEED = doublePreferencesKey("sleepNeedMinutes")
         val THEME = stringPreferencesKey("theme")
         val HIDE_SCORES = booleanPreferencesKey("hideScores")
+        val TODAY_LAYOUT = stringPreferencesKey("todayLayout")
         val LAST_SYNC = longPreferencesKey("lastSync")
         val SYNCED_PERMISSIONS = stringSetPreferencesKey("syncedPermissions")
     }
