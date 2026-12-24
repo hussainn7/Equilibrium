@@ -19,7 +19,7 @@ function words(recovery, load) {
   const [low, high] = rangeFor(recovery), z = zone(recovery);
   if (load > high) return [z === 'low' ? 'That was a lot' : 'A big day', 'You’re past today’s range. An early night will help most.'];
   if (load >= low) return ['In balance', 'You’re inside today’s range. You can stop here, or keep it easy.'];
-  return [{ high: 'Room to push', medium: 'A steady day', low: 'Ease off today' }[z], `A load of ${low}–${high} suits you today.`];
+  return [{ high: 'Room to push', medium: 'A steady day', low: 'Ease off today' }[z], `Aim for a load of ${low}–${high} today.`];
 }
 
 /* Load turned back into minutes at a hard pace, 5 points each. */
