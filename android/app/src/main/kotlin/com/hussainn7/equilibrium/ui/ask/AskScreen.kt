@@ -27,6 +27,7 @@ import com.hussainn7.equilibrium.data.AppClock
 import com.hussainn7.equilibrium.ui.design.EngravedRule
 import com.hussainn7.equilibrium.ui.design.LineRow
 import com.hussainn7.equilibrium.ui.design.enamel
+import com.hussainn7.equilibrium.ui.design.keepingLastWords
 import com.hussainn7.equilibrium.ui.design.margin
 import com.hussainn7.equilibrium.ui.settings.PageRow
 import com.hussainn7.equilibrium.ui.settings.SettingsPage
@@ -99,7 +100,7 @@ fun AskScreen(day: String, topic: Sheet.Topic, close: () -> Unit) {
                         RowSection(if (exchanges.isEmpty()) null else "Also answered by rules") {
                             questions.forEachIndexed { i, question ->
                                 if (i > 0) Hairline()
-                                LineRow(question.text, { ask(question) }, showsArrow = false)
+                                LineRow(question.text.keepingLastWords, { ask(question) }, showsArrow = false)
                             }
                         }
                     }

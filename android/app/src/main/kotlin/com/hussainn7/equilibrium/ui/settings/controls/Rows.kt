@@ -86,7 +86,7 @@ fun Opening(title: String, text: String, isNews: Boolean = false, extra: @Compos
 fun Directions(text: String, role: Role = Role.REASON) {
     val words = remember(text) {
         buildAnnotatedString {
-            text.split("**").forEachIndexed { i, part ->
+            text.keepingLastWords.split("**").forEachIndexed { i, part ->
                 if (i % 2 == 0) append(part) else withStyle(SpanStyle(fontWeight = FontWeight(650))) { append(part) }
             }
         }

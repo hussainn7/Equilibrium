@@ -40,6 +40,11 @@ import com.hussainn7.equilibrium.ui.shell.Route
 import com.hussainn7.equilibrium.ui.shell.copy
 import kotlinx.coroutines.delay
 
+/** A number stays on one line with its unit, as in 7 h 43 min. */
+internal val String.keepingUnits: String get() = replace(beforeUnit, "\u00A0")
+
+private val beforeUnit = Regex("""(?<=\d) (?=(h|min|bpm|ms|rpm)\b)|(?<=\d h) (?=\d+ min\b)""")
+
 /** One question and its answer, set like a paragraph with a heading. No bubbles. */
 @Composable
 internal fun ExchangeView(exchange: Exchange, onRetry: () -> Unit, modifier: Modifier = Modifier) {
@@ -54,7 +59,7 @@ internal fun ExchangeView(exchange: Exchange, onRetry: () -> Unit, modifier: Mod
                 SelectionContainer {
                     // TalkBack reads the answer once it is complete, not every sentence as it comes in.
                     Text(
-                        exchange.answer, Role.REASON,
+                        exchange.answer.keepingUnits, Role.REASON,
                         Modifier.semantics { if (state == Exchange.State.Done) liveRegion = LiveRegionMode.Polite },
                     )
                 }

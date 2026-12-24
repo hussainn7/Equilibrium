@@ -46,6 +46,7 @@ import com.hussainn7.equilibrium.ui.design.Segments
 import com.hussainn7.equilibrium.ui.design.Text
 import com.hussainn7.equilibrium.ui.design.inDp
 import com.hussainn7.equilibrium.ui.design.isLargeText
+import com.hussainn7.equilibrium.ui.design.keepingLastWords
 import com.hussainn7.equilibrium.ui.design.palette
 import com.hussainn7.equilibrium.ui.design.reducesMotion
 import kotlin.math.PI
@@ -108,14 +109,15 @@ fun Notice(text: String, modifier: Modifier = Modifier) {
 fun ConfirmButton(title: String, explanation: String, onConfirm: () -> Unit, modifier: Modifier = Modifier) {
     var isAsking by rememberSaveable { mutableStateOf(false) }
     AnimatedContent(
-        isAsking, modifier.fillMaxWidth().inViewOnceOpen(isAsking), transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(120)) }, label = "confirm",
+        isAsking, modifier.fillMaxWidth().inViewOnceOpen(isAsking), label = "confirm",
+        transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(120)) },
     ) { asks ->
         if (!asks) {
             Row { QuietButton(title, { isAsking = true }) }
             return@AnimatedContent
         }
         Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(explanation, Role.ROW, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            Text(explanation.keepingLastWords, Role.ROW, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             FlowRow(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
                 QuietButton(
                     title,

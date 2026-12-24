@@ -49,7 +49,7 @@ internal fun DemoButton(finish: () -> Unit) {
     val repository = LocalRepository.current
     var isStarting by remember { mutableStateOf(false) }
     QuietButton(
-        "Look around with demo data",
+        "Look around with demo\u00A0data",
         {
             isStarting = true
             repository.startDemo().invokeOnCompletion { finish() }
