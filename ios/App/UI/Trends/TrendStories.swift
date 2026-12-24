@@ -50,13 +50,13 @@ enum TrendStories {
     static func balance(_ period: TrendPeriod, _ history: TrendHistory, showsScores: Bool) -> TrendStory {
         // Today only counts once it is over the range; until then it isn't finished.
         let counted = history.last(period.length).filter {
-            $0.range != nil && $0.load != nil && ($0.day != history.today || $0.isOver)
+            $0.state != nil && ($0.day != history.today || $0.isOver)
         }
         guard !counted.isEmpty else {
             return TrendStory(headline: "No ranges yet", detail: "A day gets its range once the app knows what is usual for you.")
         }
         let over = counted.filter(\.isOver).count
-        let inside = counted.filter { day in day.load.map { day.range?.contains($0) ?? false } ?? false }.count
+        let inside = counted.filter { $0.state == .balanced }.count
         let below = counted.count - over - inside
         let headline: String, rest: String?
         if over > 0 {
@@ -75,34 +75,31 @@ enum TrendStories {
 
     private static func sentence(_ text: String) -> String { text.prefix(1).uppercased() + text.dropFirst() + "." }
 
-    /// Recovery on the mornings after days over the range, against all other mornings.
+    /// Recovery on the mornings after days over the range, against all other mornings. Only a drop
+    /// is worth a sentence: after a poor night the range is low and easily passed, and recovery
+    /// climbs back by itself, so a rise would make days over the range look good for you.
     private static func afterOver(_ period: TrendPeriod, _ history: TrendHistory, showsScores: Bool) -> String? {
-        func groups(_ length: Int) -> GroupPair? {
+        func drop(_ length: Int) -> (first: Double, second: Double)? {
             let window = history.last(length)
             var over: [Double] = [], others: [Double] = []
-            for (day, next) in zip(window, window.dropFirst()) where day.load != nil && day.range != nil {
+            for (day, next) in zip(window, window.dropFirst()) where day.state != nil {
                 guard let recovery = next.recovery else { continue }
                 if day.isOver { over.append(recovery) } else { others.append(recovery) }
             }
-            return GroupPair(over, others, least: 3)
+            guard let pair = GroupPair(over, others, least: 3), pair.difference <= -3 else { return nil }
+            return pair.averages
         }
-        if let pair = groups(period.length) {
-            let (after, other) = pair.averages
-            guard abs(after - other) >= 3 else {
-                return showsScores
-                    ? "The mornings after made no difference: recovery averaged \(Say.whole(Stats.mean(pair.first + pair.second)))."
-                    : "The mornings after made no difference to your recovery."
-            }
+        if let (after, other) = drop(period.length) {
             return showsScores
                 ? "After those days your recovery averaged \(Say.whole(after)). After the others it averaged \(Say.whole(other))."
-                : "After those days your recovery was \(after < other ? "lower" : "higher") than after the others."
+                : "After those days your recovery was lower than after the others."
         }
         // One week rarely has enough of both, so look further back and say so.
-        guard period == .week, let pair = groups(60), abs(pair.difference) >= 3 else { return nil }
-        let (after, other) = pair.averages, since = history.days.count >= 60 ? "Over the last two months" : "So far"
+        guard period == .week, let (after, other) = drop(60) else { return nil }
+        let since = history.days.count >= 60 ? "Over the last two months" : "So far"
         return showsScores
             ? "\(since), recovery averaged \(Say.whole(after)) after days over your range and \(Say.whole(other)) after the others."
-            : "\(since), your recovery was \(after < other ? "lower" : "higher") after days over your range."
+            : "\(since), your recovery was lower after days over your range."
     }
 
     // MARK: Recovery

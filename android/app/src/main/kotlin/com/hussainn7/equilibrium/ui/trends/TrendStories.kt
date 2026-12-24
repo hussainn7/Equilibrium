@@ -53,37 +53,33 @@ object TrendStories {
         return TrendStory(headline, afterOver(period, history, showsScores) ?: rest)
     }
 
-    /** Recovery on the mornings after days over the range, against all other mornings. */
+    /**
+     * Recovery on the mornings after days over the range, against all other mornings. Only a drop
+     * is worth a sentence: after a poor night the range is low and easily passed, and recovery
+     * climbs back by itself, so a rise would make days over the range look good for you.
+     */
     private fun afterOver(period: TrendPeriod, history: TrendHistory, showsScores: Boolean): String? {
-        fun groups(length: Int): GroupPair? {
+        fun drop(length: Int): GroupPair? {
             val (over, others) = history.last(length).zipWithNext()
                 .filter { (day, next) -> day.state != null && next.recovery != null }
                 .partition { (day, _) -> day.isOver }
             return GroupPair.of(over.map { it.second.recovery!! }, others.map { it.second.recovery!! }, least = 3)
+                ?.takeIf { it.difference <= -3 }
         }
-        groups(period.length)?.let { pair ->
-            val after = pair.average
-            val other = pair.otherAverage
-            if (abs(pair.difference) < 3) {
-                return if (showsScores) {
-                    "The mornings after made no difference: recovery averaged ${Say.whole(Stats.mean(pair.first + pair.second))}."
-                } else {
-                    "The mornings after made no difference to your recovery."
-                }
-            }
+        drop(period.length)?.let {
             return if (showsScores) {
-                "After those days your recovery averaged ${Say.whole(after)}. After the others it averaged ${Say.whole(other)}."
+                "After those days your recovery averaged ${Say.whole(it.average)}. After the others it averaged ${Say.whole(it.otherAverage)}."
             } else {
-                "After those days your recovery was ${if (after < other) "lower" else "higher"} than after the others."
+                "After those days your recovery was lower than after the others."
             }
         }
         // One week rarely has enough of both, so look further back and say so.
-        val pair = (if (period == TrendPeriod.WEEK) groups(60) else null)?.takeIf { abs(it.difference) >= 3 } ?: return null
+        val pair = (if (period == TrendPeriod.WEEK) drop(60) else null) ?: return null
         val since = if (history.days.size >= 60) "Over the last two months" else "So far"
         return if (showsScores) {
             "$since, recovery averaged ${Say.whole(pair.average)} after days over your range and ${Say.whole(pair.otherAverage)} after the others."
         } else {
-            "$since, your recovery was ${if (pair.difference < 0) "lower" else "higher"} after days over your range."
+            "$since, your recovery was lower after days over your range."
         }
     }
 

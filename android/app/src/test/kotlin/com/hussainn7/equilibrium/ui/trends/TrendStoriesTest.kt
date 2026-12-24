@@ -63,15 +63,17 @@ class TrendStoriesTest {
 
     @Test
     fun `mornings after days over the range`() {
-        // Every other day is over, and the morning after it is lower.
-        fun after(low: Double) = history(30) { ago, day ->
-            day.copy(load = if (ago % 2 == 0) 80.0 else 50.0, range = 40.0..60.0, recovery = if (ago % 2 == 1) low else 70.0)
+        // Every other day is over the range.
+        fun after(recovery: Double) = history(30) { ago, day ->
+            day.copy(load = if (ago % 2 == 0) 80.0 else 50.0, range = 40.0..60.0, recovery = if (ago % 2 == 1) recovery else 70.0)
         }
-        fun detail(low: Double, period: TrendPeriod, showsScores: Boolean = true) =
-            story(TrendMetric.BALANCE, after(low), period, showsScores).detail
+        fun detail(recovery: Double, period: TrendPeriod, showsScores: Boolean = true) =
+            story(TrendMetric.BALANCE, after(recovery), period, showsScores).detail
         assertEquals("After those days your recovery averaged 50. After the others it averaged 70.", detail(50.0, TrendPeriod.MONTH))
         assertEquals("After those days your recovery was lower than after the others.", detail(50.0, TrendPeriod.MONTH, showsScores = false))
-        assertEquals("The mornings after made no difference: recovery averaged 70.", detail(70.0, TrendPeriod.MONTH))
+        // Neither a rise nor no difference says anything: recovery climbs back by itself.
+        assertEquals("Inside it on 15.", detail(70.0, TrendPeriod.MONTH))
+        assertEquals("Inside it on 15.", detail(90.0, TrendPeriod.MONTH))
     }
 
     // Recovery
