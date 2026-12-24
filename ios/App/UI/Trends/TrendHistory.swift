@@ -77,8 +77,12 @@ struct TrendHistory: Hashable {
     var weeks: [TrendDay] {
         let count = min(52, max(13, (days.count + 6) / 7))
         var all = last(count * 7)
-        // Today isn't finished, so its load would pull this week down.
-        if let end = all.indices.last, !all[end].isOver { all[end].load = nil }
+        // Today isn't finished, so it would pull this week down.
+        if let end = all.indices.last {
+            if !all[end].isOver { all[end].load = nil }
+            all[end].steps = nil
+            all[end].meters = nil
+        }
         return (0..<count).map { Self.average(Array(all[$0 * 7..<$0 * 7 + 7])) }
     }
 
@@ -99,7 +103,9 @@ struct TrendHistory: Hashable {
         result.restingHR = mean(\.restingHR)
         result.steps = mean(\.steps)
         result.meters = mean(\.meters)
-        result.vo2Max = mean(\.vo2Max)
+        // Fitness only gets a new value now and then.
+        let fitness = week.compactMap(\.vo2Max)
+        if !fitness.isEmpty { result.vo2Max = Stats.mean(fitness) }
         return result
     }
 }
