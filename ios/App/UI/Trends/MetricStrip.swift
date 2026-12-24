@@ -25,6 +25,7 @@ struct MetricStrip: View {
         // Names run out at the edge, so it shows that there are more.
         .mask {
             HStack(spacing: 0) {
+                LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing).frame(width: margin - 4)
                 Color.black
                 LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: fade)
             }
