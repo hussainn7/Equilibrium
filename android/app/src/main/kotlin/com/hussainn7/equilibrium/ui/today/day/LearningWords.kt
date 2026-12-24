@@ -1,5 +1,6 @@
 package com.hussainn7.equilibrium.ui.today.day
 
+import com.hussainn7.equilibrium.core.engine.BalanceState
 import com.hussainn7.equilibrium.core.engine.DaySummary
 import com.hussainn7.equilibrium.core.engine.Words
 
@@ -14,11 +15,12 @@ internal fun DaySummary.rangeWord(isToday: Boolean): String = when {
     else -> "Learning"
 }
 
-/** The words under Load. */
-internal fun DaySummary.loadWord(isToday: Boolean): String = when {
-    !isLearning -> Words.load(balance, isToday)
-    isToday -> "so far"
-    else -> "learning"
+/** The words under Load. "Typical" above them already compares with the usual, so hidden scores leave only the range to name. */
+internal fun DaySummary.loadWord(isToday: Boolean, hidesScores: Boolean): String = when {
+    isLearning -> if (isToday) "so far" else "learning"
+    hidesScores && !isToday && balance.state == BalanceState.ROOM -> "under range"
+    hidesScores && !isToday && balance.state == BalanceState.UNKNOWN -> "no range"
+    else -> Words.load(balance, isToday)
 }
 
 /** "Over on 3 of 6 days", from the days whose range has settled. */

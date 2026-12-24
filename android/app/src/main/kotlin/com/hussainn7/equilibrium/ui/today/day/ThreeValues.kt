@@ -135,7 +135,7 @@ internal fun load(page: DayPage, hidesScores: Boolean): DayValue {
     val route = Route.Balance(page.key)
     val load = page.reading.load
     if (page.day == null || load == null) return DayValue("Load", if (page.isToday) "nothing yet" else "not recorded", route)
-    return DayValue("Load", page.day.loadWord(page.isToday), route, if (hidesScores) page.reading.loadWord else Say.whole(load))
+    return DayValue("Load", page.day.loadWord(page.isToday, hidesScores), route, if (hidesScores) page.reading.loadWord else Say.whole(load))
 }
 
 /** The words under the vial, for people who switched scores off. */
