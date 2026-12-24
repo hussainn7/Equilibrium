@@ -126,7 +126,7 @@ class MainActivity : ComponentActivity() {
         EquilibriumTheme(dark) {
             CompositionLocalProvider(
                 LocalRepository provides repository, LocalApp provides app, LocalNavigator provides navigator,
-                LocalDay provides remember { DaySelection() },
+                LocalDay provides rememberSaveable(saver = DaySelection.Saver) { DaySelection() },
             ) {
                 Box(Modifier.fillMaxSize().enamel()) {
                     if (isReady) {

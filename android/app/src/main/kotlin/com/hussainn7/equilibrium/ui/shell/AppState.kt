@@ -4,13 +4,18 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.staticCompositionLocalOf
+import com.hussainn7.equilibrium.core.ai.DailyContext
+import com.hussainn7.equilibrium.core.ai.DailyContextBuilder
 import com.hussainn7.equilibrium.core.engine.DaySummary
 import com.hussainn7.equilibrium.core.engine.FactorEffect
 import com.hussainn7.equilibrium.core.engine.JournalEngine
 import com.hussainn7.equilibrium.core.engine.Stats
 import com.hussainn7.equilibrium.core.model.DayKey
 import com.hussainn7.equilibrium.core.model.JournalEntry
+import com.hussainn7.equilibrium.data.AppClock
 import com.hussainn7.equilibrium.data.AppProblem
 import com.hussainn7.equilibrium.data.AppRepository
 import com.hussainn7.equilibrium.data.Settings
@@ -33,7 +38,7 @@ data class AppState(
     fun summary(key: String): DaySummary? = summaries[key]
 
     /** Old enough that Today says so. */
-    fun isStale(now: Instant = Instant.now()): Boolean =
+    fun isStale(now: Instant = AppClock.now()): Boolean =
         !settings.isDemo && hasData && (sync.lastSync == null || Duration.between(sync.lastSync, now) > Duration.ofHours(6))
 
     /** Days before [key], oldest first. */
@@ -51,20 +56,30 @@ data class AppState(
     val factorEffects: List<FactorEffect> by lazy {
         JournalEngine.effects(journal, summaries.mapNotNull { (key, day) -> day.recovery?.let { key to it.score } }.toMap())
     }
+
+    /** What a language model gets to know about a day. */
+    fun context(key: String): DailyContext? =
+        summary(key)?.let { DailyContextBuilder.build(it, history(key), journal[key]?.factors.orEmpty(), factorEffects) }
 }
 
 /** Which day Today shows. Null follows the calendar. */
 @Stable
-class DaySelection {
-    private var picked by mutableStateOf<String?>(null)
+class DaySelection(day: String? = null) {
+    private var picked by mutableStateOf(day)
 
     fun day(today: String): String = picked ?: today
 
     fun select(day: String, today: String) {
         picked = day.takeIf { it != today }
     }
+
+    companion object {
+        /** Keeps the day when the phone is turned. */
+        val Saver = Saver<DaySelection, String>(save = { it.picked.orEmpty() }, restore = { DaySelection(it.ifEmpty { null }) })
+    }
 }
 
-val LocalApp = staticCompositionLocalOf<AppState> { error("No app state") }
+/** Changes often while syncing, so only what reads it is worked out again. */
+val LocalApp = compositionLocalOf<AppState> { error("No app state") }
 val LocalRepository = staticCompositionLocalOf<AppRepository> { error("No repository") }
 val LocalDay = staticCompositionLocalOf { DaySelection() }

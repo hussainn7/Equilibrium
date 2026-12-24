@@ -11,6 +11,7 @@ import com.hussainn7.equilibrium.ai.GeminiNano
 import com.hussainn7.equilibrium.ai.SecretStore
 import com.hussainn7.equilibrium.ai.UrlConnectionHttp
 import com.hussainn7.equilibrium.ai.keystoreKey
+import com.hussainn7.equilibrium.data.AppClock
 import com.hussainn7.equilibrium.data.AppRepository
 import com.hussainn7.equilibrium.data.SettingsStore
 import com.hussainn7.equilibrium.data.SyncWorker
@@ -34,6 +35,7 @@ class EquilibriumApp : Application() {
             scheduleBackgroundSync = { SyncWorker.schedule(this, it) },
             onSnapshot = { WidgetUpdates.request(this) },
             onWipe = { assistant.erase() },
+            now = { AppClock.now() },
         )
     }
 
