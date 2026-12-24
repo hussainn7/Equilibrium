@@ -80,7 +80,7 @@ class AssistantTest {
         phone.status = OnDeviceStatus.NOT_SUPPORTED
         val assistant = assistant()
         assertEquals(AiChoice.OFF, assistant.until { it.onDevice != OnDeviceStatus.CHECKING }.writer)
-        for (question in RuleAnswers.Question.entries) assistant.ask(question, TestDay.summary, TestDay.history)
+        for (question in RuleAnswers.Question.entries) assistant.ask(question, TestDay.summary, TestDay.history, hour = 12, hidesScores = false)
         val exchanges = assistant.state.value.exchanges
         assertEquals(RuleAnswers.Question.entries.map { it.text }, exchanges.map { it.question })
         assertTrue(exchanges.all { it.state == Exchange.State.Done && it.answer.isNotEmpty() && it.source == null })

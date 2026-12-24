@@ -59,7 +59,9 @@ data class AppState(
 
     /** What a language model gets to know about a day. */
     fun context(key: String): DailyContext? =
-        summary(key)?.let { DailyContextBuilder.build(it, history(key), journal[key]?.factors.orEmpty(), factorEffects) }
+        summary(key)?.let {
+            DailyContextBuilder.build(it, history(key), journal[key]?.factors.orEmpty(), factorEffects, settings.hideScores)
+        }
 }
 
 /** Which day Today shows. Null follows the calendar. */

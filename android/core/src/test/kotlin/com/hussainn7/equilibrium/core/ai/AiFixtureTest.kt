@@ -21,6 +21,9 @@ class AiFixtureTest {
         val prompts: Map<String, String>,
         val contexts: Map<String, String>,
         val answers: Map<String, Map<String, String>>,
+        /** The same for people who chose words instead of scores. */
+        val contextsInWords: Map<String, String>,
+        val answersInWords: Map<String, Map<String, String>>,
     )
 
     private val want = Json.decodeFromString<Expected>(Fixtures.assistantText)
@@ -32,21 +35,25 @@ class AiFixtureTest {
 
     private fun history(day: DaySummary) = DayKey.last(35, DayKey.addDays(day.date, -1)).mapNotNull(all::get)
 
-    private fun context(day: DaySummary) =
-        DailyContextBuilder.build(day, history(day), journal[day.date]?.factors.orEmpty(), effects)
+    private fun context(day: DaySummary, hidesScores: Boolean = false) =
+        DailyContextBuilder.build(day, history(day), journal[day.date]?.factors.orEmpty(), effects, hidesScores)
 
     @Test
     fun contextsMatchTheSharedFixtures() {
         assertEquals(want.contexts.keys, all.keys)
         for ((key, text) in want.contexts) assertEquals(text, context(all.getValue(key)).rendered(includeDays = true))
+        for ((key, text) in want.contextsInWords) {
+            assertEquals(text, context(all.getValue(key), hidesScores = true).rendered(includeDays = true))
+        }
     }
 
     @Test
     fun ruleAnswersMatchTheSharedFixtures() {
-        for ((key, answers) in want.answers) {
-            val day = all.getValue(key)
-            assertEquals(answers, RuleAnswers.Question.entries.associate { it.text to RuleAnswers.answer(it, day, history(day)) })
+        fun answers(day: DaySummary, hidesScores: Boolean) = RuleAnswers.Question.entries.associate {
+            it.text to RuleAnswers.answer(it, day, history(day), hidesScores = hidesScores)
         }
+        for ((key, answers) in want.answers) assertEquals(answers, answers(all.getValue(key), hidesScores = false))
+        for ((key, answers) in want.answersInWords) assertEquals(answers, answers(all.getValue(key), hidesScores = true))
     }
 
     @Test

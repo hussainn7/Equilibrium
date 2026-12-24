@@ -145,7 +145,8 @@ class Assistant(
         val now = _state.value
         val recovery = day.recovery
         if (!now.settings.writesBrief || !now.isReady || recovery == null || recovery.isCalibrating) return null
-        val key = listOf(day.date, recovery.score, day.balance.state, now.settings.choice).joinToString("|")
+        val style = if (context.hidesScores) "words" else "scores"
+        val key = listOf(day.date, recovery.score, day.balance.state, now.settings.choice, style).joinToString("|")
         store.load().briefs[key]?.let { return it }
         val before = erasures
         val text = try {
@@ -164,8 +165,8 @@ class Assistant(
     // Questions
 
     /** The fixed questions. Answered by rules, so they work on every phone. */
-    fun ask(question: RuleAnswers.Question, day: DaySummary, history: List<DaySummary>) {
-        val answer = RuleAnswers.answer(question, day, history)
+    fun ask(question: RuleAnswers.Question, day: DaySummary, history: List<DaySummary>, hour: Int, hidesScores: Boolean) {
+        val answer = RuleAnswers.answer(question, day, history, hour, hidesScores)
         add(Exchange(day.date, question.text, answer, Exchange.State.Done))
     }
 

@@ -20,7 +20,8 @@ public struct Brief: Codable, Hashable, Sendable {
 public enum BriefEngine {
     static let eveningHour = 20
 
-    public static func brief(for day: DaySummary, isToday: Bool, hour: Int) -> Brief {
+    /// - Parameter hidesScores: names the range in words, for people who switched numbers off.
+    public static func brief(for day: DaySummary, isToday: Bool, hour: Int, hidesScores: Bool = false) -> Brief {
         guard let recovery = day.recovery else { return withoutRecovery(day, isToday: isToday) }
         let evening = isToday && hour >= eveningHour
 
@@ -28,7 +29,7 @@ public enum BriefEngine {
             return Brief(
                 headline: "Learning your usual",
                 detail: "Night \(recovery.nightsOfData) of \(Baseline.reliableCount). Scores settle once there’s enough to compare with.",
-                action: isToday ? range(day) : nil
+                action: isToday ? range(day.balance, hidesScores: hidesScores) : nil
             )
         }
 
@@ -44,7 +45,7 @@ public enum BriefEngine {
         return Brief(
             headline: headline(recovery.zone, day.balance, evening: evening, isToday: isToday),
             detail: reason(recovery, sleep: day.sleep),
-            action: isToday ? action(day, evening: evening) : nil
+            action: isToday ? action(day, evening: evening, hidesScores: hidesScores) : nil
         )
     }
 
@@ -92,7 +93,7 @@ public enum BriefEngine {
             guard let normal = c.normal, normal > 0 else { return nil }
             let percent = Int(((c.value / normal - 1) * 100).rounded())
             if abs(percent) < 4 { return "Your HRV is right where it usually is." }
-            return "Your HRV is \(abs(percent)) % \(percent > 0 ? "above" : "below") usual."
+            return "Your HRV is \(abs(percent))% \(percent > 0 ? "above" : "below") usual."
         case .restingHR:
             guard let normal = c.normal else { return nil }
             let delta = Int((c.value - normal).rounded())
@@ -108,17 +109,21 @@ public enum BriefEngine {
         }
     }
 
-    private static func action(_ day: DaySummary, evening: Bool) -> String {
+    private static func action(_ day: DaySummary, evening: Bool, hidesScores: Bool) -> String {
         if evening { return sleepGoal(day) }
         switch day.balance.state {
         case .over: return "You’re past today’s range. An early night will help most."
         case .balanced: return "You’re inside today’s range. You can stop here, or keep it easy."
-        case .room, .unknown: return range(day)
+        case .room, .unknown: return range(day.balance, hidesScores: hidesScores)
         }
     }
 
-    private static func range(_ day: DaySummary) -> String {
-        "A load of \(Int(day.balance.targetLow.rounded()))–\(Int(day.balance.targetHigh.rounded())) suits you today."
+    private static func range(_ balance: BalanceResult, hidesScores: Bool) -> String {
+        guard hidesScores else {
+            return "A load of \(Int(balance.targetLow.rounded()))–\(Int(balance.targetHigh.rounded())) suits you today."
+        }
+        if balance.isRangeAboveTypical { return "More than a typical day suits you today." }
+        return balance.isRangeBelowTypical ? "Less than a typical day suits you today." : "A typical day suits you today."
     }
 
     private static func sleepGoal(_ day: DaySummary) -> String {

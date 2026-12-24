@@ -63,6 +63,8 @@ final class AppModel {
         return Date()
     }
 
+    static var hour: Int { Calendar.current.component(.hour, from: now) }
+
     let assistant = Assistant()
 
     private let store: DayStore
@@ -102,7 +104,7 @@ final class AppModel {
 
     func brief(for key: String) -> Brief? {
         summaries[key].map {
-            BriefEngine.brief(for: $0, isToday: key == today, hour: Calendar.current.component(.hour, from: Self.now))
+            BriefEngine.brief(for: $0, isToday: key == today, hour: Self.hour, hidesScores: settings.hideScores)
         }
     }
 
@@ -132,7 +134,8 @@ final class AppModel {
     func context(for key: String) -> DailyContext? {
         summaries[key].map {
             DailyContextBuilder.build(
-                $0, history: history(before: key), journal: journal[key]?.factors ?? [], effects: factorEffects
+                $0, history: history(before: key), journal: journal[key]?.factors ?? [], effects: factorEffects,
+                hidesScores: settings.hideScores
             )
         }
     }

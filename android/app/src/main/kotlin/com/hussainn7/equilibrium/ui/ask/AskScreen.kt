@@ -22,6 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.hussainn7.equilibrium.core.ai.Exchange
+import com.hussainn7.equilibrium.core.ai.RuleAnswers
+import com.hussainn7.equilibrium.data.AppClock
 import com.hussainn7.equilibrium.ui.design.EngravedRule
 import com.hussainn7.equilibrium.ui.design.LineRow
 import com.hussainn7.equilibrium.ui.design.enamel
@@ -43,6 +45,7 @@ import com.hussainn7.equilibrium.ui.shell.Route
 import com.hussainn7.equilibrium.ui.shell.Sheet
 import com.hussainn7.equilibrium.ui.shell.SheetHeader
 import com.hussainn7.equilibrium.ui.shell.page
+import java.time.ZoneId
 
 /**
  * The fixed questions are answered by plain rules and always work. Questions of one's own
@@ -64,6 +67,11 @@ fun AskScreen(day: String, topic: Sheet.Topic, close: () -> Unit) {
 
     fun ask(question: String) {
         app.context(day)?.let { assistant.ask(question, it) }
+    }
+
+    fun ask(question: RuleAnswers.Question) {
+        val hour = AppClock.now().atZone(ZoneId.systemDefault()).hour
+        summary?.let { assistant.ask(question, it, app.history(day), hour, app.settings.hideScores) }
     }
 
     Column(Modifier.fillMaxSize().enamel().imePadding()) {
@@ -91,7 +99,7 @@ fun AskScreen(day: String, topic: Sheet.Topic, close: () -> Unit) {
                         RowSection(if (exchanges.isEmpty()) null else "Also answered by rules") {
                             questions.forEachIndexed { i, question ->
                                 if (i > 0) Hairline()
-                                LineRow(question.text, { assistant.ask(question, summary, app.history(day)) }, showsArrow = false)
+                                LineRow(question.text, { ask(question) }, showsArrow = false)
                             }
                         }
                     }

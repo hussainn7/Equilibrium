@@ -385,14 +385,14 @@
   "2026-04-25" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 6 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 6% above usual. You got the sleep you needed.",
       "headline" : "In balance"
     },
     "consistency" : 67.7083,
     "debtMinutes" : 6.7407,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Your HRV is 6 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 6% above usual. You got the sleep you needed.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -403,7 +403,7 @@
     "needMinutes" : 467.4684,
     "nextNeedMinutes" : 457.3481,
     "pastBrief" : {
-      "detail" : "Your HRV is 6 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 6% above usual. You got the sleep you needed.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -518,14 +518,14 @@
   "2026-04-27" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 22 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 22% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "In balance"
     },
     "consistency" : 76.25,
     "debtMinutes" : 49.8702,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
-      "detail" : "Your HRV is 22 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 22% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -536,7 +536,7 @@
     "needMinutes" : 461.1459,
     "nextNeedMinutes" : 465.974,
     "pastBrief" : {
-      "detail" : "Your HRV is 22 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 22% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -654,14 +654,14 @@
   "2026-04-29" : {
     "brief" : {
       "action" : "A load of 49–67 suits you today.",
-      "detail" : "Your HRV is 12 % below usual. You slept 6 h 49 min, 58 min short of your need.",
+      "detail" : "Your HRV is 12% below usual. You slept 6 h 49 min, 58 min short of your need.",
       "headline" : "A steady day"
     },
     "consistency" : 76.3194,
     "debtMinutes" : 92.3812,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
-      "detail" : "Your HRV is 12 % below usual. You slept 6 h 49 min, 58 min short of your need.",
+      "detail" : "Your HRV is 12% below usual. You slept 6 h 49 min, 58 min short of your need.",
       "headline" : "An easy day"
     },
     "flagged" : [
@@ -672,7 +672,7 @@
     "needMinutes" : 466.6779,
     "nextNeedMinutes" : 474.4762,
     "pastBrief" : {
-      "detail" : "Your HRV is 12 % below usual. You slept 6 h 49 min, 58 min short of your need.",
+      "detail" : "Your HRV is 12% below usual. You slept 6 h 49 min, 58 min short of your need.",
       "headline" : "An easy day"
     },
     "pulls" : {
@@ -722,14 +722,14 @@
   "2026-04-30" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 14 % above usual. Resting heart rate is at your usual 55.",
+      "detail" : "Your HRV is 14% above usual. Resting heart rate is at your usual 55.",
       "headline" : "In balance"
     },
     "consistency" : 70.4861,
     "debtMinutes" : 107.524,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 8 h.",
-      "detail" : "Your HRV is 14 % above usual. Resting heart rate is at your usual 55.",
+      "detail" : "Your HRV is 14% above usual. Resting heart rate is at your usual 55.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -740,7 +740,7 @@
     "needMinutes" : 474.4762,
     "nextNeedMinutes" : 477.5048,
     "pastBrief" : {
-      "detail" : "Your HRV is 14 % above usual. Resting heart rate is at your usual 55.",
+      "detail" : "Your HRV is 14% above usual. Resting heart rate is at your usual 55.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -996,14 +996,14 @@
   "2026-05-04" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 12 % above usual. You slept 7 h 30 min, 26 min short of your need.",
+      "detail" : "Your HRV is 12% above usual. You slept 7 h 30 min, 26 min short of your need.",
       "headline" : "In balance"
     },
     "consistency" : 74.5833,
     "debtMinutes" : 91.7422,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
-      "detail" : "Your HRV is 12 % above usual. You slept 7 h 30 min, 26 min short of your need.",
+      "detail" : "Your HRV is 12% above usual. You slept 7 h 30 min, 26 min short of your need.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -1014,7 +1014,7 @@
     "needMinutes" : 476.1746,
     "nextNeedMinutes" : 474.3484,
     "pastBrief" : {
-      "detail" : "Your HRV is 12 % above usual. You slept 7 h 30 min, 26 min short of your need.",
+      "detail" : "Your HRV is 12% above usual. You slept 7 h 30 min, 26 min short of your need.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -1066,14 +1066,14 @@
   "2026-05-05" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 12 % below usual. Resting heart rate is 2 bpm above usual.",
+      "detail" : "Your HRV is 12% below usual. Resting heart rate is 2 bpm above usual.",
       "headline" : "In balance"
     },
     "consistency" : 72.5694,
     "debtMinutes" : 92.9809,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
-      "detail" : "Your HRV is 12 % below usual. Resting heart rate is 2 bpm above usual.",
+      "detail" : "Your HRV is 12% below usual. Resting heart rate is 2 bpm above usual.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -1084,7 +1084,7 @@
     "needMinutes" : 474.3484,
     "nextNeedMinutes" : 474.5962,
     "pastBrief" : {
-      "detail" : "Your HRV is 12 % below usual. Resting heart rate is 2 bpm above usual.",
+      "detail" : "Your HRV is 12% below usual. Resting heart rate is 2 bpm above usual.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -1276,14 +1276,14 @@
   "2026-05-08" : {
     "brief" : {
       "action" : "A load of 42–60 suits you today.",
-      "detail" : "Your HRV is 14 % below usual. Resting heart rate is 3 bpm above usual.",
+      "detail" : "Your HRV is 14% below usual. Resting heart rate is 3 bpm above usual.",
       "headline" : "Ease off today"
     },
     "consistency" : 85.4861,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Your HRV is 14 % below usual. Resting heart rate is 3 bpm above usual.",
+      "detail" : "Your HRV is 14% below usual. Resting heart rate is 3 bpm above usual.",
       "headline" : "An easy day"
     },
     "flagged" : [
@@ -1294,7 +1294,7 @@
     "needMinutes" : 459.8157,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "Your HRV is 14 % below usual. Resting heart rate is 3 bpm above usual.",
+      "detail" : "Your HRV is 14% below usual. Resting heart rate is 3 bpm above usual.",
       "headline" : "An easy day"
     },
     "pulls" : {
@@ -1346,14 +1346,14 @@
   "2026-05-09" : {
     "brief" : {
       "action" : "A load of 35–53 suits you today.",
-      "detail" : "Your HRV is 16 % below usual. Resting heart rate is 6 bpm above usual.",
+      "detail" : "Your HRV is 16% below usual. Resting heart rate is 6 bpm above usual.",
       "headline" : "Ease off today"
     },
     "consistency" : 58.6806,
     "debtMinutes" : 3,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Your HRV is 16 % below usual. Resting heart rate is 6 bpm above usual.",
+      "detail" : "Your HRV is 16% below usual. Resting heart rate is 6 bpm above usual.",
       "headline" : "An easy day"
     },
     "flagged" : [
@@ -1364,7 +1364,7 @@
     "needMinutes" : 456,
     "nextNeedMinutes" : 456.6,
     "pastBrief" : {
-      "detail" : "Your HRV is 16 % below usual. Resting heart rate is 6 bpm above usual.",
+      "detail" : "Your HRV is 16% below usual. Resting heart rate is 6 bpm above usual.",
       "headline" : "An easy day"
     },
     "pulls" : {
@@ -1558,14 +1558,14 @@
   "2026-05-12" : {
     "brief" : {
       "action" : "A load of 43–61 suits you today.",
-      "detail" : "Your HRV is 7 % below usual. Resting heart rate is 1 bpm above usual.",
+      "detail" : "Your HRV is 7% below usual. Resting heart rate is 1 bpm above usual.",
       "headline" : "A steady day"
     },
     "consistency" : 80.2778,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Your HRV is 7 % below usual. Resting heart rate is 1 bpm above usual.",
+      "detail" : "Your HRV is 7% below usual. Resting heart rate is 1 bpm above usual.",
       "headline" : "An easy day"
     },
     "flagged" : [
@@ -1576,7 +1576,7 @@
     "needMinutes" : 458.1635,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "Your HRV is 7 % below usual. Resting heart rate is 1 bpm above usual.",
+      "detail" : "Your HRV is 7% below usual. Resting heart rate is 1 bpm above usual.",
       "headline" : "An easy day"
     },
     "pulls" : {
@@ -1768,14 +1768,14 @@
   "2026-05-15" : {
     "brief" : {
       "action" : "A load of 40–58 suits you today.",
-      "detail" : "Your HRV is 5 % below usual. Resting heart rate is 1 bpm above usual.",
+      "detail" : "Your HRV is 5% below usual. Resting heart rate is 1 bpm above usual.",
       "headline" : "A steady day"
     },
     "consistency" : 90.2778,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Your HRV is 5 % below usual. Resting heart rate is 1 bpm above usual.",
+      "detail" : "Your HRV is 5% below usual. Resting heart rate is 1 bpm above usual.",
       "headline" : "An easy day"
     },
     "flagged" : [
@@ -1786,7 +1786,7 @@
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "Your HRV is 5 % below usual. Resting heart rate is 1 bpm above usual.",
+      "detail" : "Your HRV is 5% below usual. Resting heart rate is 1 bpm above usual.",
       "headline" : "An easy day"
     },
     "pulls" : {
@@ -1838,14 +1838,14 @@
   "2026-05-16" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 12% above usual. You got the sleep you needed.",
       "headline" : "In balance"
     },
     "consistency" : 72.6389,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 12% above usual. You got the sleep you needed.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -1856,7 +1856,7 @@
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 12% above usual. You got the sleep you needed.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -1978,14 +1978,14 @@
   "2026-05-18" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 19 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 19% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "In balance"
     },
     "consistency" : 85.0694,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Your HRV is 19 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 19% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -1996,7 +1996,7 @@
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "Your HRV is 19 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 19% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -2048,14 +2048,14 @@
   "2026-05-19" : {
     "brief" : {
       "action" : "A load of 56–74 suits you today.",
-      "detail" : "Your HRV is 13 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 13% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "Room to push"
     },
     "consistency" : 86.9444,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Your HRV is 13 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 13% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "Nearly in balance"
     },
     "flagged" : [
@@ -2066,7 +2066,7 @@
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "Your HRV is 13 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 13% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "Nearly in balance"
     },
     "pulls" : {
@@ -2258,14 +2258,14 @@
   "2026-05-23" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 25 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 25% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "In balance"
     },
     "consistency" : 86.3194,
     "debtMinutes" : 14.7825,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
-      "detail" : "Your HRV is 25 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 25% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -2276,7 +2276,7 @@
     "needMinutes" : 464.89,
     "nextNeedMinutes" : 458.9565,
     "pastBrief" : {
-      "detail" : "Your HRV is 25 % above usual. Resting heart rate is 3 bpm below usual.",
+      "detail" : "Your HRV is 25% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -2391,14 +2391,14 @@
   "2026-05-25" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12 % above usual.",
+      "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12% above usual.",
       "headline" : "In balance"
     },
     "consistency" : 76.3889,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12 % above usual.",
+      "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12% above usual.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -2409,7 +2409,7 @@
     "needMinutes" : 458.9565,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12 % above usual.",
+      "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12% above usual.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -2531,14 +2531,14 @@
   "2026-05-27" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 18 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 18% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "consistency" : 81.8056,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Your HRV is 18 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 18% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -2549,7 +2549,7 @@
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "Your HRV is 18 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 18% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -2670,14 +2670,14 @@
   "2026-05-29" : {
     "brief" : {
       "action" : "A load of 58–76 suits you today.",
-      "detail" : "Your HRV is 16 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 16% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "Room to push"
     },
     "consistency" : 86.3889,
     "debtMinutes" : 22.55,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
-      "detail" : "Your HRV is 16 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 16% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "An easy day"
     },
     "flagged" : [
@@ -2688,7 +2688,7 @@
     "needMinutes" : 460.6,
     "nextNeedMinutes" : 460.51,
     "pastBrief" : {
-      "detail" : "Your HRV is 16 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 16% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "An easy day"
     },
     "pulls" : {
@@ -2740,14 +2740,14 @@
   "2026-05-30" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 15 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 15% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "consistency" : 52.1528,
     "debtMinutes" : 47.1675,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
-      "detail" : "Your HRV is 15 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 15% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -2758,7 +2758,7 @@
     "needMinutes" : 460.51,
     "nextNeedMinutes" : 465.4335,
     "pastBrief" : {
-      "detail" : "Your HRV is 15 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 15% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -2881,14 +2881,14 @@
   "2026-06-01" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 23 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 23% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "consistency" : 68.5417,
     "debtMinutes" : 84.0285,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
-      "detail" : "Your HRV is 23 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 23% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -2899,7 +2899,7 @@
     "needMinutes" : 473.4185,
     "nextNeedMinutes" : 472.8057,
     "pastBrief" : {
-      "detail" : "Your HRV is 23 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 23% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -3237,14 +3237,14 @@
   "2026-06-06" : {
     "brief" : {
       "action" : "You’re past today’s range. An early night will help most.",
-      "detail" : "Your HRV is 17 % below usual. Resting heart rate is 2 bpm above usual.",
+      "detail" : "Your HRV is 17% below usual. Resting heart rate is 2 bpm above usual.",
       "headline" : "A big day"
     },
     "consistency" : 45.0694,
     "debtMinutes" : 44.2514,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
-      "detail" : "Your HRV is 17 % below usual. Resting heart rate is 2 bpm above usual.",
+      "detail" : "Your HRV is 17% below usual. Resting heart rate is 2 bpm above usual.",
       "headline" : "A big day"
     },
     "flagged" : [
@@ -3255,7 +3255,7 @@
     "needMinutes" : 458.4121,
     "nextNeedMinutes" : 464.8503,
     "pastBrief" : {
-      "detail" : "Your HRV is 17 % below usual. Resting heart rate is 2 bpm above usual.",
+      "detail" : "Your HRV is 17% below usual. Resting heart rate is 2 bpm above usual.",
       "headline" : "A big day"
     },
     "pulls" : {
@@ -3307,14 +3307,14 @@
   "2026-06-07" : {
     "brief" : {
       "action" : "A load of 31–49 suits you today.",
-      "detail" : "Your HRV is 34 % below usual. Resting heart rate is 6 bpm above usual.",
+      "detail" : "Your HRV is 34% below usual. Resting heart rate is 6 bpm above usual.",
       "headline" : "Ease off today"
     },
     "consistency" : 63.0556,
     "debtMinutes" : 65.6136,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 50 min.",
-      "detail" : "Your HRV is 34 % below usual. Resting heart rate is 6 bpm above usual.",
+      "detail" : "Your HRV is 34% below usual. Resting heart rate is 6 bpm above usual.",
       "headline" : "An easy day"
     },
     "flagged" : [
@@ -3325,7 +3325,7 @@
     "needMinutes" : 464.8503,
     "nextNeedMinutes" : 469.1227,
     "pastBrief" : {
-      "detail" : "Your HRV is 34 % below usual. Resting heart rate is 6 bpm above usual.",
+      "detail" : "Your HRV is 34% below usual. Resting heart rate is 6 bpm above usual.",
       "headline" : "An easy day"
     },
     "pulls" : {
@@ -3517,14 +3517,14 @@
   "2026-06-10" : {
     "brief" : {
       "action" : "A load of 59–77 suits you today.",
-      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 12% above usual. You got the sleep you needed.",
       "headline" : "Room to push"
     },
     "consistency" : 71.0417,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 12% above usual. You got the sleep you needed.",
       "headline" : "Nearly in balance"
     },
     "flagged" : [
@@ -3535,7 +3535,7 @@
     "needMinutes" : 461.6712,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 12% above usual. You got the sleep you needed.",
       "headline" : "Nearly in balance"
     },
     "pulls" : {
@@ -3587,14 +3587,14 @@
   "2026-06-11" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 20 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 20% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "consistency" : 79.0972,
     "debtMinutes" : 28,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
-      "detail" : "Your HRV is 20 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 20% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -3605,7 +3605,7 @@
     "needMinutes" : 456,
     "nextNeedMinutes" : 461.6,
     "pastBrief" : {
-      "detail" : "Your HRV is 20 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 20% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -3657,14 +3657,14 @@
   "2026-06-12" : {
     "brief" : {
       "action" : "A load of 63–81 suits you today.",
-      "detail" : "Your HRV is 14 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 14% above usual. You got the sleep you needed.",
       "headline" : "Room to push"
     },
     "consistency" : 76.9444,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Your HRV is 14 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 14% above usual. You got the sleep you needed.",
       "headline" : "An easy day"
     },
     "flagged" : [
@@ -3675,7 +3675,7 @@
     "needMinutes" : 461.6,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "Your HRV is 14 % above usual. You got the sleep you needed.",
+      "detail" : "Your HRV is 14% above usual. You got the sleep you needed.",
       "headline" : "An easy day"
     },
     "pulls" : {
@@ -3727,14 +3727,14 @@
   "2026-06-13" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "You got the sleep you needed. Your HRV is 6 % above usual.",
+      "detail" : "You got the sleep you needed. Your HRV is 6% above usual.",
       "headline" : "In balance"
     },
     "consistency" : 60.5556,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "You got the sleep you needed. Your HRV is 6 % above usual.",
+      "detail" : "You got the sleep you needed. Your HRV is 6% above usual.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -3745,7 +3745,7 @@
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "You got the sleep you needed. Your HRV is 6 % above usual.",
+      "detail" : "You got the sleep you needed. Your HRV is 6% above usual.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -3797,14 +3797,14 @@
   "2026-06-14" : {
     "brief" : {
       "action" : "A load of 47–65 suits you today.",
-      "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14 % below usual.",
+      "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14% below usual.",
       "headline" : "A steady day"
     },
     "consistency" : 61.9444,
     "debtMinutes" : 40,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
-      "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14 % below usual.",
+      "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14% below usual.",
       "headline" : "An easy day"
     },
     "flagged" : [
@@ -3815,7 +3815,7 @@
     "needMinutes" : 456,
     "nextNeedMinutes" : 464,
     "pastBrief" : {
-      "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14 % below usual.",
+      "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14% below usual.",
       "headline" : "An easy day"
     },
     "pulls" : {
@@ -3867,14 +3867,14 @@
   "2026-06-15" : {
     "brief" : {
       "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
-      "detail" : "Your HRV is 11 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 11% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "consistency" : 69.375,
     "debtMinutes" : 66,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 50 min.",
-      "detail" : "Your HRV is 11 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 11% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "flagged" : [
@@ -3885,7 +3885,7 @@
     "needMinutes" : 464,
     "nextNeedMinutes" : 469.2,
     "pastBrief" : {
-      "detail" : "Your HRV is 11 % above usual. Resting heart rate is 2 bpm below usual.",
+      "detail" : "Your HRV is 11% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "In balance"
     },
     "pulls" : {
@@ -3937,14 +3937,14 @@
   "2026-06-16" : {
     "brief" : {
       "action" : "A load of 65–83 suits you today.",
-      "detail" : "Your HRV is 12 % above usual. You slept 7 h 4 min, 45 min short of your need.",
+      "detail" : "Your HRV is 12% above usual. You slept 7 h 4 min, 45 min short of your need.",
       "headline" : "Room to push"
     },
     "consistency" : 74.1667,
     "debtMinutes" : 88.1,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
-      "detail" : "Your HRV is 12 % above usual. You slept 7 h 4 min, 45 min short of your need.",
+      "detail" : "Your HRV is 12% above usual. You slept 7 h 4 min, 45 min short of your need.",
       "headline" : "An easy day"
     },
     "flagged" : [
@@ -3955,7 +3955,7 @@
     "needMinutes" : 469.2,
     "nextNeedMinutes" : 473.62,
     "pastBrief" : {
-      "detail" : "Your HRV is 12 % above usual. You slept 7 h 4 min, 45 min short of your need.",
+      "detail" : "Your HRV is 12% above usual. You slept 7 h 4 min, 45 min short of your need.",
       "headline" : "An easy day"
     },
     "pulls" : {

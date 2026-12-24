@@ -78,6 +78,9 @@ final class FixtureTests: XCTestCase {
         var prompts: [String: String]
         var contexts: [String: String]
         var answers: [String: [String: String]]
+        /// The same for people who chose words instead of scores.
+        var contextsInWords: [String: String]
+        var answersInWords: [String: [String: String]]
     }
 
     struct AnswerCheck: Decodable {
@@ -111,8 +114,15 @@ final class FixtureTests: XCTestCase {
         func history(_ day: DaySummary) -> [DaySummary] {
             DayKey.last(35, endingAt: DayKey.addDays(day.date, -1)).compactMap { all[$0] }
         }
-        func context(_ day: DaySummary) -> DailyContext {
-            DailyContextBuilder.build(day, history: history(day), journal: journal[day.date]?.factors ?? [], effects: effects)
+        func context(_ day: DaySummary, hidesScores: Bool = false) -> DailyContext {
+            DailyContextBuilder.build(
+                day, history: history(day), journal: journal[day.date]?.factors ?? [], effects: effects, hidesScores: hidesScores
+            )
+        }
+        func answers(_ day: DaySummary, hidesScores: Bool = false) -> [String: String] {
+            Dictionary(uniqueKeysWithValues: RuleAnswers.Question.allCases.map {
+                ($0.text, RuleAnswers.answer($0, day: day, history: history(day), hidesScores: hidesScores))
+            })
         }
         let last = context(all[all.keys.max()!]!)
         return ExpectedWords(
@@ -125,11 +135,9 @@ final class FixtureTests: XCTestCase {
                 "handoff": Prompts.handoff(last, question: "What stands out?"),
             ],
             contexts: all.mapValues { context($0).rendered(includeDays: true) },
-            answers: all.mapValues { day in
-                Dictionary(uniqueKeysWithValues: RuleAnswers.Question.allCases.map {
-                    ($0.text, RuleAnswers.answer($0, day: day, history: history(day)))
-                })
-            }
+            answers: all.mapValues { answers($0) },
+            contextsInWords: all.mapValues { context($0, hidesScores: true).rendered(includeDays: true) },
+            answersInWords: all.mapValues { answers($0, hidesScores: true) }
         )
     }
 
@@ -140,6 +148,8 @@ final class FixtureTests: XCTestCase {
         XCTAssertEqual(got.contexts.count, want.contexts.count)
         for (key, value) in want.contexts { XCTAssertEqual(got.contexts[key], value) }
         for (key, value) in want.answers { XCTAssertEqual(got.answers[key], value) }
+        for (key, value) in want.contextsInWords { XCTAssertEqual(got.contextsInWords[key], value) }
+        for (key, value) in want.answersInWords { XCTAssertEqual(got.answersInWords[key], value) }
         let everything = want.contexts.values.joined()
         for part in ["raises", "lowers", "otherVitals", "sleepDebt", "bedtime", "loadTrend", "outside the usual", "journalEffect", "still learning"] {
             XCTAssertTrue(everything.contains(part), "fixtures should cover \(part)")

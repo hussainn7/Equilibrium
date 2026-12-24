@@ -42,7 +42,11 @@ data class BalanceResult(
     val trend: LoadTrend?,
 ) {
     val target: ClosedFloatingPointRange<Double> get() = targetLow..targetHigh
-    val isAboveTypical: Boolean get() = load >= (typicalLoad ?: BalanceEngine.DEFAULT_TYPICAL_LOAD)
+    val isAboveTypical: Boolean get() = load >= typical
+    val isRangeAboveTypical: Boolean get() = targetLow > typical
+    val isRangeBelowTypical: Boolean get() = targetHigh < typical
+
+    private val typical: Double get() = typicalLoad ?: BalanceEngine.DEFAULT_TYPICAL_LOAD
 }
 
 /**

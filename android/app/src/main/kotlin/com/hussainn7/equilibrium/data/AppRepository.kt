@@ -96,7 +96,7 @@ class AppRepository(
     /** The words for any day, or null when nothing is known about it. */
     fun brief(key: String): Brief? = summaries.value[key]?.let {
         val time = now().atZone(ZoneId.systemDefault())
-        BriefEngine.brief(it, isToday = key == time.toLocalDate().toString(), hour = time.hour)
+        BriefEngine.brief(it, isToday = key == time.toLocalDate().toString(), time.hour, _settings.value.hideScores)
     }
 
     // Actions

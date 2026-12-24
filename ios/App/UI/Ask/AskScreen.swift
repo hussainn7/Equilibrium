@@ -65,7 +65,12 @@ struct AskScreen: View {
                 if exchanges.isEmpty { EngravedRule() }
                 ForEach(questions, id: \.self) { question in
                     if question != questions.first { Hairline() }
-                    Button { assistant.ask(question, day: summary, history: model.history(before: day)) } label: {
+                    Button {
+                        assistant.ask(
+                            question, day: summary, history: model.history(before: day),
+                            hour: AppModel.hour, hidesScores: model.settings.hideScores
+                        )
+                    } label: {
                         LineLabel(question.text, showsArrow: false)
                     }
                     .buttonStyle(RowButtonStyle())

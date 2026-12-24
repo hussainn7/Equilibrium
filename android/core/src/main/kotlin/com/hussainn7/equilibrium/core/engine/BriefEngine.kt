@@ -20,7 +20,8 @@ object BriefEngine {
     /** From here on Today talks about the night ahead. */
     const val EVENING_HOUR = 20
 
-    fun brief(day: DaySummary, isToday: Boolean, hour: Int): Brief {
+    /** @param hidesScores names the range in words, for people who switched numbers off. */
+    fun brief(day: DaySummary, isToday: Boolean, hour: Int, hidesScores: Boolean = false): Brief {
         val recovery = day.recovery ?: return withoutRecovery(day, isToday)
         val evening = isToday && hour >= EVENING_HOUR
 
@@ -29,7 +30,7 @@ object BriefEngine {
                 headline = "Learning your usual",
                 detail = "Night ${recovery.nightsOfData} of ${Baseline.RELIABLE_COUNT}. " +
                     "Scores settle once there’s enough to compare with.",
-                action = if (isToday) range(day) else null,
+                action = if (isToday) range(day.balance, hidesScores) else null,
             )
         }
 
@@ -50,7 +51,7 @@ object BriefEngine {
         return Brief(
             headline = headline(recovery.zone, day.balance, evening, isToday),
             detail = reason(recovery, day.sleep),
-            action = if (isToday) action(day, evening) else null,
+            action = if (isToday) action(day, evening, hidesScores) else null,
         )
     }
 
@@ -94,7 +95,7 @@ object BriefEngine {
             if (abs(percent) < 4) {
                 "Your HRV is right where it usually is."
             } else {
-                "Your HRV is ${abs(percent)} % ${if (percent > 0) "above" else "below"} usual."
+                "Your HRV is ${abs(percent)}% ${if (percent > 0) "above" else "below"} usual."
             }
         }
         RecoveryFactor.RESTING_HR -> component.normal?.let { normal ->
@@ -118,18 +119,20 @@ object BriefEngine {
         }
     }
 
-    private fun action(day: DaySummary, evening: Boolean): String = when {
+    private fun action(day: DaySummary, evening: Boolean, hidesScores: Boolean): String = when {
         evening -> sleepGoal(day)
         day.balance.state == BalanceState.OVER -> "You’re past today’s range. An early night will help most."
         day.balance.state == BalanceState.BALANCED ->
             "You’re inside today’s range. You can stop here, or keep it easy."
-        else -> range(day)
+        else -> range(day.balance, hidesScores)
     }
 
-    private fun range(day: DaySummary): String {
-        val low = day.balance.targetLow.rounded().toInt()
-        val high = day.balance.targetHigh.rounded().toInt()
-        return "A load of $low–$high suits you today."
+    private fun range(balance: BalanceResult, hidesScores: Boolean): String = when {
+        !hidesScores ->
+            "A load of ${balance.targetLow.rounded().toInt()}–${balance.targetHigh.rounded().toInt()} suits you today."
+        balance.isRangeAboveTypical -> "More than a typical day suits you today."
+        balance.isRangeBelowTypical -> "Less than a typical day suits you today."
+        else -> "A typical day suits you today."
     }
 
     private fun sleepGoal(day: DaySummary): String {

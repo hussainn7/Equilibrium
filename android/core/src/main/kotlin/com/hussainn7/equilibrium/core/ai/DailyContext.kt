@@ -8,6 +8,8 @@ data class DailyContext(
     val facts: List<Fact>,
     /** One short row per day, oldest first. */
     val days: List<String>,
+    /** Words stand where the scores would be, so a model can't repeat a score. */
+    val hidesScores: Boolean = false,
 ) {
     /** Plain lines, because the keys and quotes of JSON cost tokens. */
     fun rendered(includeDays: Boolean = false): String = buildList {

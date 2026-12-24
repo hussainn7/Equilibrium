@@ -307,7 +307,8 @@ final class Assistant {
     /// Written once per day and state, so opening the app again costs nothing.
     func explanation(for day: DaySummary, context: DailyContext) async -> String? {
         guard settings.writesBrief, isReady, let recovery = day.recovery, !recovery.isCalibrating else { return nil }
-        let key = [day.date, "\(recovery.score)", day.balance.state.rawValue, settings.choice.rawValue].joined(separator: "|")
+        let key = [day.date, "\(recovery.score)", day.balance.state.rawValue, settings.choice.rawValue, context.hidesScores ? "words" : "scores"]
+            .joined(separator: "|")
         if let text = written[key] { return text }
         let before = erasures
         guard let text = try? await generate([ChatMessage(.user, Prompts.brief(context))], sources: [context.rendered()], onText: { _ in }),
@@ -321,10 +322,9 @@ final class Assistant {
     // MARK: Questions
 
     /// The fixed questions. Answered by rules, so they work on every phone.
-    func ask(_ question: RuleAnswers.Question, day: DaySummary, history: [DaySummary]) {
-        exchanges.append(Exchange(
-            day: day.date, question: question.text, answer: RuleAnswers.answer(question, day: day, history: history), state: .done
-        ))
+    func ask(_ question: RuleAnswers.Question, day: DaySummary, history: [DaySummary], hour: Int, hidesScores: Bool) {
+        let answer = RuleAnswers.answer(question, day: day, history: history, hour: hour, hidesScores: hidesScores)
+        exchanges.append(Exchange(day: day.date, question: question.text, answer: answer, state: .done))
     }
 
     func ask(_ question: String, context: DailyContext) {
