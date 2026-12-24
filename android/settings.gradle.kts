@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Equilibrium"
-include(":core")
+include(":core", ":app")
