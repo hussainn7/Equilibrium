@@ -17,7 +17,8 @@ data class Brief(
 
 /** Written for the bad days first: calm, specific, and never alarming. */
 object BriefEngine {
-    private const val EVENING_HOUR = 20
+    /** From here on Today talks about the night ahead. */
+    const val EVENING_HOUR = 20
 
     fun brief(day: DaySummary, isToday: Boolean, hour: Int): Brief {
         val recovery = day.recovery ?: return withoutRecovery(day, isToday)
