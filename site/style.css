@@ -232,7 +232,7 @@ input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--
 .wall { background: var(--wall); color: #fff; padding-block: clamp(56px, 7vw, 96px); }
 .wall .wrap { display: grid; gap: 52px 64px; justify-items: center; }
 .wall .head { justify-self: start; }
-.wall figure { width: min(390px, 100%); }
+.wall figure { width: min(390px, 100%); align-self: start; }
 .wall .is-shot { border-radius: 28px; overflow: hidden; }
 @media (min-width: 760px) { .wall figure { width: 338px; } .wall .wrap { grid-template-columns: 338px 338px; justify-content: center; } .wall .head { grid-column: 1 / -1; } }
 @media (min-width: 1200px) { .wall .wrap { grid-template-columns: 1fr 338px 338px; } .wall .head { grid-column: auto; max-width: 300px; } }
