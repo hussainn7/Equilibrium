@@ -38,8 +38,23 @@ final class AppModel {
     var problem: AppProblem?
 
     /// Changes at midnight and when the app comes back to the front.
-    private(set) var today = DayKey.today()
-    var selectedDay = DayKey.today()
+    private(set) var today = DayKey.string(from: AppModel.now)
+    /// The day Today shows.
+    var selectedDay = DayKey.string(from: AppModel.now)
+
+    /// `-demoTime 2026-12-24T21:40` fixes the clock of a debug build in demo mode, for
+    /// screenshots and for looking at an evening in the morning.
+    static var now: Date {
+        #if DEBUG
+        if let text = UserDefaults.standard.string(forKey: "demoTime") {
+            let format = DateFormatter()
+            format.locale = Locale(identifier: "en_US_POSIX")
+            format.dateFormat = "yyyy-MM-dd'T'HH:mm"
+            if let date = format.date(from: text) { return date }
+        }
+        #endif
+        return Date()
+    }
 
     let assistant = Assistant()
 
@@ -76,8 +91,18 @@ final class AppModel {
 
     func brief(for key: String) -> Brief? {
         summaries[key].map {
-            BriefEngine.brief(for: $0, isToday: key == today, hour: Calendar.current.component(.hour, from: Date()))
+            BriefEngine.brief(for: $0, isToday: key == today, hour: Calendar.current.component(.hour, from: Self.now))
         }
+    }
+
+    /// "Data from 07:10".
+    var dataTime: Date { isDemo ? Self.now : lastSync ?? Self.now }
+    /// Old enough that Today says so.
+    var isStale: Bool { !isDemo && hasData && Date().timeIntervalSince(lastSync ?? .distantPast) > 6 * 3600 }
+
+    /// Where this value fell on most of the 30 days before `key`.
+    func usual(before key: String, _ value: (DaySummary) -> Double?) -> ClosedRange<Double>? {
+        Stats.usualRange(history(before: key, 30).compactMap(value))
     }
 
     /// One value per day, oldest first; days without a value are skipped.
@@ -117,7 +142,7 @@ final class AppModel {
     }
 
     func becameActive() async {
-        let now = DayKey.today()
+        let now = DayKey.string(from: Self.now)
         if now != today {
             if selectedDay == today { selectedDay = now }
             today = now
@@ -142,7 +167,7 @@ final class AppModel {
         // Keep showing the last good day until today has something to show.
         let key = summaries[today] != nil ? today : summaries.keys.max()
         guard let key, let brief = brief(for: key),
-              let snapshot = Snapshot(summaries: summaries, today: key, brief: brief, isDemo: isDemo, now: lastSync ?? Date()) else {
+              let snapshot = Snapshot(summaries: summaries, today: key, brief: brief, isDemo: isDemo, now: dataTime) else {
             try? FileManager.default.removeItem(at: AppGroup.directory.appending(path: Snapshot.fileName))
             WidgetCenter.shared.reloadAllTimelines()
             return
@@ -154,7 +179,7 @@ final class AppModel {
     // MARK: Connecting
 
     func startDemo() async {
-        let demo = await Task.detached { DemoData.generate() }.value
+        let demo = await Task.detached { [now = Self.now] in DemoData.generate(now: now) }.value
         days = demo.days
         journal = demo.journal
         settings.source = .demo
