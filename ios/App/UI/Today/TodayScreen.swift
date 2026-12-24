@@ -22,7 +22,8 @@ struct TodayScreen: View {
                 .background { ScrollMark(isScrolled: $isScrolled) }
             }
             .coordinateSpace(.named(ScrollMark.space))
-            .refreshable { await model.sync() }
+            // On its own, because SwiftUI cancels this task once the syncing screen redraws.
+            .refreshable { await Task { await model.sync() }.value }
             .onChange(of: router.reselected) {
                 // The open tab was tapped again: up first, then back to today.
                 if isScrolled { withAnimation { scroll.scrollTo(Self.top, anchor: .top) } } else { model.selectedDay = model.today }
