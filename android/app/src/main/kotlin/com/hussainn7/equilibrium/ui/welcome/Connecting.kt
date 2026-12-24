@@ -8,6 +8,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -26,7 +27,11 @@ import com.hussainn7.equilibrium.ui.settings.data.rememberPermissionRequest
 import com.hussainn7.equilibrium.ui.shell.LocalApp
 import com.hussainn7.equilibrium.ui.shell.LocalRepository
 import com.hussainn7.equilibrium.ui.shell.open
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** What the screen shows on the way to real data. */
@@ -67,6 +72,7 @@ internal fun stage(
 internal class Connecting(
     private val repository: AppRepository,
     private val context: Context,
+    private val scope: CoroutineScope,
     kept: Kept,
 ) {
     /** Outlives the app being rebuilt behind a question of Android. */
@@ -125,15 +131,21 @@ internal class Connecting(
     fun read() {
         before = repository.sync.value.lastSync?.toEpochMilli()
         refusal = null
-        isWorking = true
         hasTried = true
-        repository.connect().invokeOnCompletion { isWorking = false }
+        follow(repository.connect())
     }
 
     /** The permission is fine and only the data was missing. */
-    fun lookAgain() {
+    fun lookAgain() = follow(repository.sync())
+
+    /** Looking takes a moment even when there is nothing, or it would seem that nobody looked. */
+    private fun follow(job: Job) {
         isWorking = true
-        repository.sync().invokeOnCompletion { isWorking = false }
+        scope.launch {
+            delay(SHORTEST_LOOK)
+            job.join()
+            isWorking = false
+        }
     }
 }
 
@@ -146,7 +158,8 @@ internal fun rememberConnecting(isUnderWay: Boolean): Connecting {
         rememberSaveable { mutableStateOf(isUnderWay) }, rememberSaveable { mutableStateOf<Long?>(null) },
         rememberSaveable { mutableStateOf<Refusal?>(null) },
     )
-    val connecting = remember(repository, context) { Connecting(repository, context, kept) }
+    val scope = rememberCoroutineScope()
+    val connecting = remember(repository, context) { Connecting(repository, context, scope, kept) }
     val access by rememberAccess()
     connecting.askForData = rememberPermissionRequest(connecting::answered)
     connecting.askForExtras = rememberPermissionRequest { _, _ -> connecting.read() }
@@ -171,3 +184,6 @@ internal fun Connecting.currentStage(): Stage {
     LifecycleEventEffect(Lifecycle.Event.ON_START) { if (current == Stage.Nothing) lookAgain() }
     return stage
 }
+
+/** In milliseconds. */
+private const val SHORTEST_LOOK = 700L
