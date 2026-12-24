@@ -6,20 +6,23 @@ struct MainView: View {
     @State private var router = Router()
 
     var body: some View {
-        ZStack {
-            // Tabs stay alive, so each keeps its place.
-            ForEach(Tab.allCases) { tab in
-                NavigationStack(path: Binding(get: { router.paths[tab] ?? [] }, set: { router.paths[tab] = $0 })) {
-                    root(tab)
-                        .toolbar(.hidden, for: .navigationBar)
-                        .navigationDestination(for: Route.self) { screen($0).toolbar(.hidden, for: .navigationBar) }
+        // Below the tabs, not as a safe area inset: screens on a stack don't scroll clear of that.
+        VStack(spacing: 0) {
+            ZStack {
+                // Tabs stay alive, so each keeps its place.
+                ForEach(Tab.allCases) { tab in
+                    NavigationStack(path: Binding(get: { router.paths[tab] ?? [] }, set: { router.paths[tab] = $0 })) {
+                        root(tab)
+                            .toolbar(.hidden, for: .navigationBar)
+                            .navigationDestination(for: Route.self) { screen($0).toolbar(.hidden, for: .navigationBar) }
+                    }
+                    .opacity(router.tab == tab ? 1 : 0)
+                    .allowsHitTesting(router.tab == tab)
+                    .accessibilityHidden(router.tab != tab)
                 }
-                .opacity(router.tab == tab ? 1 : 0)
-                .allowsHitTesting(router.tab == tab)
-                .accessibilityHidden(router.tab != tab)
             }
+            TabBar()
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { TabBar() }
         .ignoresSafeArea(.keyboard)
         .background { EnamelBackground() }
         .sheet(item: $router.sheet) { sheet in
