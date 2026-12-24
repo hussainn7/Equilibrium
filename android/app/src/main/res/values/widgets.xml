@@ -22,4 +22,12 @@
     <style name="Widget.Equilibrium.Night" parent="Widget.Equilibrium.Picture">
         <item name="android:visibility">gone</item>
     </style>
+
+    <!-- In the widget picker, as large as fits. -->
+    <style name="WidgetPreview" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:adjustViewBounds">true</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
 </resources>

@@ -6,6 +6,8 @@
     android:minHeight="50dp"
     android:minResizeWidth="180dp"
     android:minResizeHeight="50dp"
+    android:previewImage="@drawable/preview_balance_strip"
+    android:previewLayout="@layout/preview_balance_strip"
     android:resizeMode="horizontal|vertical"
     android:targetCellWidth="4"
     android:targetCellHeight="1"
