@@ -45,4 +45,12 @@ class ConnectingTest {
         assertContains(foundWords(4), "can already compare")
         assertContains(foundWords(5), "Enough to know your usual")
     }
+
+    @Test
+    fun `sleep that isn't shared is no lack of nights`() {
+        assertEquals("No nights yet", foundTitle(0))
+        assertEquals("Your sleep is missing", foundTitle(0, sharesSleep = false))
+        assertContains(foundWords(0, sharesSleep = false), "Sleep is the one thing")
+        assertEquals("12 nights found", foundTitle(12, sharesSleep = false))
+    }
 }

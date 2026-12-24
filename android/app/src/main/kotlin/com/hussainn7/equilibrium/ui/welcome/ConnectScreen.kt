@@ -30,6 +30,8 @@ fun ConnectScreen(isFirstRun: Boolean, finish: () -> Unit) {
     val connecting = rememberConnecting(isUnderWay = isFirstRun && app.settings.isConnected)
     StepScreen(
         "Connect", connecting.currentStage(), stageKey = { it::class },
+        // A phone that can't have Health Connect still offers the demo during the first run.
+        leadsOn = { isFirstRun || it != Stage.Steps || connecting.access?.status != HealthStatus.MISSING },
         actions = { stage ->
             when (stage) {
                 Stage.Steps -> StepsActions(connecting)

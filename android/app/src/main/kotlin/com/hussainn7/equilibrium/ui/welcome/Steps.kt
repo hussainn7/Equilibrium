@@ -62,7 +62,7 @@ internal fun Steps(status: HealthStatus?, isFirstRun: Boolean, finish: () -> Uni
 private fun Here() = Part("2. Here") {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Directions(
-            "Tap **Allow reading** below. Android asks twice: first for the kinds of data, then for older days and for reading while " +
+            "Tap **Allow reading** below and turn on **Allow all**. Android then asks once more, for older days and for reading while " +
                 "the app is closed.",
         )
         SmallPrint(

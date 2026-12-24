@@ -16,6 +16,7 @@ import com.hussainn7.equilibrium.core.data.SyncLogEntry
 import com.hussainn7.equilibrium.data.AppProblem
 import com.hussainn7.equilibrium.data.DataSource
 import com.hussainn7.equilibrium.data.health.HealthConnectAccess
+import com.hussainn7.equilibrium.data.health.HealthStatus
 import com.hussainn7.equilibrium.ui.design.EngravedRule
 import com.hussainn7.equilibrium.ui.design.LineRow
 import com.hussainn7.equilibrium.ui.design.Part
@@ -97,7 +98,10 @@ private fun Connected(app: AppState) {
         if (!app.sync.isSyncing) QuietButton("Sync now", { repository.sync() })
     }
     EngravedRule()
-    access?.let { AccessParts(it) }
+    access?.let {
+        RefusedPart(it)
+        ExtrasPart(it)
+    }
     found?.takeIf { !it.isEmpty }?.let {
         Part("What is there", trailing = "Last 90 days") { FoundList(it, access) }
     }
@@ -106,8 +110,13 @@ private fun Connected(app: AppState) {
             LastSync(app.sync.log)
             Hairline()
         }
-        LineRow("Change what is shared", { context.open(HealthConnectAccess.manageIntent()) }, showsArrow = false) { OutMark() }
-        Hairline()
+        if (access?.status == HealthStatus.AVAILABLE) {
+            LineRow(
+                "Change what is shared", { context.open(HealthConnectAccess.manageIntent()) }, detail = "in App permissions",
+                showsArrow = false,
+            ) { OutMark() }
+            Hairline()
+        }
         ConfirmButton(
             "Disconnect",
             "Syncing stops. The days already on this phone stay until you erase them. You can take back the permission in Health Connect.",
@@ -119,7 +128,7 @@ private fun Connected(app: AppState) {
 private fun state(app: AppState, access: Access?): String {
     if (app.sync.isSyncing) return "Reading what is new."
     val lastSync = app.sync.lastSync ?: return "Not synced yet."
-    val whileClosed = if (access == null || access.lacksBackground) "" else " Now and then the app also syncs while it’s closed."
+    val whileClosed = if (access?.syncsWhileClosed != true) "" else " Now and then the app also syncs while it’s closed."
     return "Last synced ${moment(lastSync, app.today)}.$whileClosed"
 }
 

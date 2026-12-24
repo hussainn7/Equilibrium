@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.hussainn7.equilibrium.core.data.SyncMetric
 import com.hussainn7.equilibrium.core.engine.Baseline
 import com.hussainn7.equilibrium.data.health.HealthConnectAccess
 import com.hussainn7.equilibrium.ui.design.EngravedRule
@@ -19,16 +20,19 @@ import com.hussainn7.equilibrium.ui.settings.controls.Opening
 import com.hussainn7.equilibrium.ui.settings.controls.RowSection
 import com.hussainn7.equilibrium.ui.settings.controls.SmallPrint
 import com.hussainn7.equilibrium.ui.settings.data.Access
-import com.hussainn7.equilibrium.ui.settings.data.AccessParts
+import com.hussainn7.equilibrium.ui.settings.data.ExtrasPart
 import com.hussainn7.equilibrium.ui.settings.data.FoundData
 import com.hussainn7.equilibrium.ui.settings.data.FoundList
+import com.hussainn7.equilibrium.ui.settings.data.RefusedPart
 import com.hussainn7.equilibrium.ui.shell.open
 
 /** What the first sync brought, and the one question the app has. */
 @Composable
 internal fun FoundParts(found: FoundData, access: Access?, asksAge: Boolean) {
-    Opening(foundTitle(found.nights), foundWords(found.nights), isNews = true)
+    val sharesSleep = access?.shares(SyncMetric.SLEEP) ?: true
+    Opening(foundTitle(found.nights, sharesSleep), foundWords(found.nights, sharesSleep), isNews = true)
     EngravedRule()
+    access?.let { RefusedPart(it) }
     if (asksAge) {
         RowSection(
             "How old are you?",
@@ -37,7 +41,7 @@ internal fun FoundParts(found: FoundData, access: Access?, asksAge: Boolean) {
             Column(Modifier.padding(top = 14.dp, bottom = 20.dp)) { AgeDial(isAssumed = true) }
         }
     }
-    access?.let { AccessParts(it) }
+    access?.let { ExtrasPart(it) }
     Part("What was found", trailing = "Last 90 days") { FoundList(found, access) }
     SmallPrint(
         "Something missing that should be there? In Google Health, open Connections, then Partner apps, and check that everything is allowed.",
@@ -45,14 +49,16 @@ internal fun FoundParts(found: FoundData, access: Access?, asksAge: Boolean) {
     )
 }
 
-internal fun foundTitle(nights: Int): String = when (nights) {
-    0 -> "No nights yet"
-    1 -> "One night found"
-    else -> "$nights nights found"
+internal fun foundTitle(nights: Int, sharesSleep: Boolean = true): String = when {
+    nights == 1 -> "One night found"
+    nights > 1 -> "$nights nights found"
+    sharesSleep -> "No nights yet"
+    else -> "Your sleep is missing"
 }
 
 /** Comparing starts at three nights, as in `Stats.baseline`. */
-internal fun foundWords(nights: Int): String = when {
+internal fun foundWords(nights: Int, sharesSleep: Boolean = true): String = when {
+    nights == 0 && !sharesSleep -> "The rest of your data is there. Sleep is the one thing the app can’t do without."
     nights == 0 -> "The rest of your data is there. Recovery starts after the first night with your band on."
     nights < 3 -> "After three nights the app starts to compare, and after five it knows your usual."
     nights < Baseline.RELIABLE_COUNT -> "The app can already compare. After five nights it knows your usual."

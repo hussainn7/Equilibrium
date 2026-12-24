@@ -51,6 +51,9 @@ data class Access(
     val lacksHistory: Boolean get() = wanted.history.any { it !in granted }
     val lacksBackground: Boolean get() = wanted.background.any { it !in granted }
 
+    /** Not every phone can do this, even when nothing was refused. */
+    val syncsWhileClosed: Boolean get() = wanted.background.isNotEmpty() && !lacksBackground
+
     /** Everything beyond the data itself that hasn't been allowed yet. */
     val extras: Set<String> get() = wanted.history + wanted.background - granted
 
