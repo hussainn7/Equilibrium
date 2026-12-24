@@ -132,6 +132,8 @@ class ProviderTest {
             listOf(AiModel("b", "B")),
             models("""{"models":[{"slug":"a","visibility":"hide"},{"slug":"b","display_name":"B","visibility":"list"}]}"""),
         )
+        val effort = """{"data":[{"id":"a","capabilities":{"effort":{"supported":false}}},{"id":"b","capabilities":{"effort":{"supported":true}}}]}"""
+        assertEquals(listOf(AiModel("b", "b")), models(effort))
         assertEquals(listOf(AiModel("gemini-helium", "gemini-helium")), models("""{"data":[{"id":"models/gemini-helium"}]}"""))
         val llamaCpp = """{"models":[{"name":"qwen","model":"qwen"}],"object":"list","data":[{"id":"qwen"}]}"""
         assertEquals(listOf(AiModel("qwen", "qwen")), models(llamaCpp))

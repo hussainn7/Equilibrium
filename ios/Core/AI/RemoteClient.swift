@@ -239,6 +239,9 @@ public struct RemoteClient: Sendable {
 
     private static func model(from item: [String: Any]) -> Model? {
         if let visibility = item["visibility"] as? String, visibility != "list" { return nil }
+        // Every request to Claude sets an effort, which its oldest models reject.
+        let effort = (item["capabilities"] as? [String: Any])?["effort"] as? [String: Any]
+        if effort?["supported"] as? Bool == false { return nil }
         guard var id = item["slug"] as? String ?? item["id"] as? String else { return nil }
         if id.hasPrefix("models/") { id.removeFirst("models/".count) } // Gemini
         return Model(id: id, name: item["display_name"] as? String ?? item["name"] as? String ?? id)

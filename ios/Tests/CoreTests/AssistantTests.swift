@@ -94,6 +94,7 @@ final class AssistantTests: XCTestCase {
     func testModelListsAreRead() {
         func models(_ reply: String) -> [String] { RemoteClient.models(from: Data(reply.utf8)).map { "\($0.id) \($0.name)" } }
         XCTAssertEqual(models(#"{"models":[{"slug":"a","visibility":"hide"},{"slug":"b","display_name":"B","visibility":"list"}]}"#), ["b B"])
+        XCTAssertEqual(models(#"{"data":[{"id":"a","capabilities":{"effort":{"supported":false}}},{"id":"b","capabilities":{"effort":{"supported":true}}}]}"#), ["b b"])
         XCTAssertEqual(models(#"{"data":[{"id":"models/gemini-helium","display_name":null}]}"#), ["gemini-helium gemini-helium"])
         // llama.cpp
         XCTAssertEqual(models(#"{"models":[{"name":"qwen","model":"qwen"}],"object":"list","data":[{"id":"qwen"}]}"#), ["qwen qwen"])

@@ -86,7 +86,7 @@ const modelLists = {
   openrouter: { data: [{ id: '~openai/gpt-luna-latest', name: 'GPT Luna' }, { id: '~anthropic/claude-haiku-latest', name: 'Claude Haiku' }] },
   openai: { data: [{ id: 'gpt-6-luna' }, { id: 'gpt-6.2-sol' }] },
   chatgpt: { models: [{ slug: 'hidden', display_name: 'Hidden', visibility: 'hide' }, { slug: 'gpt-6-luna', display_name: 'GPT-6 Luna', visibility: 'list' }] },
-  anthropic: { data: [{ id: 'claude-opus-5-5', display_name: 'Claude Opus 5.5' }, { id: 'claude-haiku-5-5', display_name: 'Claude Haiku 5.5' }] },
+  anthropic: { data: [{ id: 'claude-opus-5-5', display_name: 'Claude Opus 5.5' }, { id: 'claude-haiku-5-5', display_name: 'Claude Haiku 5.5' }, { id: 'claude-haiku-4-5', display_name: 'Claude Haiku 4.5', capabilities: { effort: { supported: false } } }] },
   gemini: { data: [{ id: 'models/gemini-3.5-flash-lite' }, { id: 'models/gemini-helium' }] },
 };
 
@@ -176,6 +176,7 @@ createServer(async (req, res) => {
   let turns;
   if (path === 'messages') {
     if (!body.max_tokens || !body.system) return fail(res, 400, 'max_tokens and system are needed');
+    if (body.output_config?.effort && body.model === 'claude-haiku-4-5') return fail(res, 400, 'This model does not support the effort parameter.');
     if (body.fallbacks && req.headers['anthropic-beta'] !== 'server-side-fallback-2026-07-01') return fail(res, 400, 'fallbacks needs its beta header');
     turns = body.messages;
   } else if (path === 'responses') {

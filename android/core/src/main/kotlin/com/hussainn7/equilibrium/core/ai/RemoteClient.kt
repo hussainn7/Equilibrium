@@ -129,6 +129,8 @@ class RemoteClient(val provider: Provider, private val credential: String?, priv
         private fun model(item: JsonElement): AiModel? {
             val visibility = item["visibility"].string
             if (visibility != null && visibility != "list") return null
+            // Every request to Claude sets an effort, which its oldest models reject.
+            if (item["capabilities"]["effort"]["supported"].boolean == false) return null
             val id = (item["slug"] ?: item["id"]).string?.removePrefix("models/") ?: return null // Gemini adds the prefix.
             return AiModel(id, (item["display_name"] ?: item["name"]).string ?: id)
         }
