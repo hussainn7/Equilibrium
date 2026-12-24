@@ -2,13 +2,31 @@ package com.hussainn7.equilibrium.ui.welcome
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.drawable.toBitmap
 import androidx.core.net.toUri
+import com.hussainn7.equilibrium.R
 import com.hussainn7.equilibrium.data.health.FITBIT
 import com.hussainn7.equilibrium.data.health.HealthConnectAccess
 import com.hussainn7.equilibrium.data.health.HealthStatus
@@ -17,11 +35,13 @@ import com.hussainn7.equilibrium.ui.design.Part
 import com.hussainn7.equilibrium.ui.design.QuietButton
 import com.hussainn7.equilibrium.ui.design.Role
 import com.hussainn7.equilibrium.ui.design.Text
+import com.hussainn7.equilibrium.ui.design.margin
+import com.hussainn7.equilibrium.ui.design.palette
 import com.hussainn7.equilibrium.ui.settings.controls.Directions
+import com.hussainn7.equilibrium.ui.settings.controls.FoldingRow
 import com.hussainn7.equilibrium.ui.settings.controls.Notice
 import com.hussainn7.equilibrium.ui.settings.controls.Opening
 import com.hussainn7.equilibrium.ui.settings.controls.SmallPrint
-import com.hussainn7.equilibrium.ui.settings.controls.Statements
 import com.hussainn7.equilibrium.ui.settings.files.rememberFileImport
 import com.hussainn7.equilibrium.ui.shell.open
 
@@ -37,37 +57,48 @@ internal fun Steps(status: HealthStatus?, isFirstRun: Boolean, finish: () -> Uni
         )
         EngravedRule()
     } else {
-        Opening(
-            "Two steps to your data",
-            "Your band keeps syncing with the Google Health app, as it does now. That app passes a copy to Health Connect on this " +
-                "phone, and Equilibrium reads it there.",
-        )
+        HealthConnectMark(Modifier.padding(start = margin, top = 18.dp))
+        Opening("Two quick steps", "Google Health hands your data to Health Connect. Equilibrium reads it there.")
         EngravedRule()
-        Part("1. In the Google Health app") { InGoogleHealth("Allow everything it asks for.") }
+        Part("1. In Google Health") { InGoogleHealth("Allow everything.") }
         if (status == HealthStatus.NEEDS_UPDATE) NewerHealthConnect() else Here()
+        More("What’s missing this way") {
+            SmallPrint("Blood oxygen. Google Health doesn’t pass it on, so that one stays empty.")
+        }
     }
     if (isFirstRun) OtherPhone(finish)
-    Part("What stays on this phone") {
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Statements("Your data and every score made from it", "Your notes")
-            SmallPrint(
-                "There is no account and no server, no ads and no tracking. Nobody else sees your numbers, unless you connect an " +
-                    "online AI yourself. The app then asks first and shows you the exact text.",
-            )
-        }
+    More("Your data stays on this phone") {
+        SmallPrint(
+            "No account, no server, no ads, no tracking. If you connect an online AI yourself, the app asks first and shows you " +
+                "exactly what it sends.",
+        )
     }
 }
 
 @Composable
 private fun Here() = Part("2. Here") {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Directions(
-            "Tap **Allow reading** below and turn on **Allow all**. Android then asks once more, for older days and for reading while " +
-                "the app is closed.",
-        )
-        SmallPrint(
-            "Equilibrium only reads and never changes anything there. Google Health doesn’t pass on blood oxygen, so that one stays empty.",
-        )
+    Directions("Tap **Allow reading** below, then **Allow all**. Android asks a second time, for older days. Allow that too.")
+}
+
+/** The logo Health Connect is known by. It belongs on white. */
+@Composable
+private fun HealthConnectMark(modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(11.dp)
+    Image(
+        painterResource(R.drawable.health_connect), contentDescription = null,
+        modifier.size(48.dp).background(Color.White, shape).border(1.dp, palette.line, shape).padding(7.dp),
+    )
+}
+
+/** For what only some people want to read. */
+@Composable
+private fun More(title: String, content: @Composable () -> Unit) {
+    var isOpen by rememberSaveable(title) { mutableStateOf(false) }
+    Column {
+        FoldingRow(title, detail = null, isOpen, { isOpen = !isOpen }) {
+            Column(Modifier.padding(start = margin, end = margin, top = 2.dp, bottom = 24.dp)) { content() }
+        }
+        EngravedRule()
     }
 }
 
@@ -92,10 +123,15 @@ private fun NewerHealthConnect() {
 internal fun InGoogleHealth(end: String) {
     val context = LocalContext.current
     val isInstalled = remember(context) { context.packageManager.getLaunchIntentForPackage(FITBIT) != null }
+    // The icon as it is on this phone, so that it's the one to look for.
+    val icon = remember(context) { if (isInstalled) context.packageManager.getApplicationIcon(FITBIT).toBitmap().asImageBitmap() else null }
     Column {
-        Directions(
-            "Open **Connections**, then **Partner apps**. Under **Sync your favorite health apps**, tap **Set up**. $end",
-        )
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            icon?.let { Image(it, contentDescription = null, Modifier.size(48.dp)) }
+            Column(Modifier.weight(1f)) {
+                Directions("**Connections**, then **Partner apps**. Under **Sync your favorite health apps**, tap **Set up**. $end")
+            }
+        }
         QuietButton(if (isInstalled) "Open Google Health" else "Get Google Health", { context.openGoogleHealth() })
     }
 }
@@ -109,7 +145,7 @@ private fun Context.openGoogleHealth() = open(
 @Composable
 private fun OtherPhone(finish: () -> Unit) {
     val import = rememberFileImport(onAdded = finish)
-    Part("Coming from another phone?") {
+    More("Coming from another phone?") {
         Column {
             Text("Add the file you exported there. You can still connect later.", Role.REASON)
             QuietButton(if (import.isWorking) "Adding the file" else "Add a file", { import.choose() }, enabled = !import.isWorking)

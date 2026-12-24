@@ -36,7 +36,7 @@ private fun SourceSummary() {
         PageRow(app.settings.source.label, SettingsPage.Source, app.syncWords())
         if (!app.settings.isConnected) {
             Hairline()
-            PageRow("Use my own data", SettingsPage.Connect)
+            PageRow("Connect my data", SettingsPage.Connect)
         }
     }
 }
