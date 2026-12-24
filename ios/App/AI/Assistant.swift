@@ -79,6 +79,8 @@ struct Exchange: Identifiable, Equatable {
     enum State: Equatable { case writing, done, failed(String) }
 
     let id = UUID()
+    /// The day the question is about.
+    let day: String
     let question: String
     var answer = ""
     var state = State.writing
@@ -108,6 +110,8 @@ final class Assistant {
         didSet {
             guard settings != oldValue else { return }
             defaults.set(try? JSONEncoder().encode(settings), forKey: Self.settingsKey)
+            // Another provider has other models.
+            if settings.choice != oldValue.choice { models = [] }
         }
     }
 
@@ -213,16 +217,18 @@ final class Assistant {
         try await connecting {
             guard let url = Self.localURL(address) else { throw AssistantError.badAddress }
             let client = RemoteClient(provider: .local(url), credential: nil)
+            let found: [RemoteClient.Model]
             do {
-                models = try await client.models()
+                found = try await client.models()
             } catch is URLError {
                 // The first request fails while iOS asks for local network access.
                 try await Task.sleep(for: .seconds(2))
-                models = try await client.models()
+                found = try await client.models()
             }
             settings.localAddress = address
             connected.insert(.local)
             settings.choice = .local
+            models = found
         }
     }
 
@@ -278,8 +284,10 @@ final class Assistant {
     // MARK: Models
 
     func loadModels() async {
-        guard connected.contains(settings.choice), let client = try? await client() else { return }
-        models = (try? await client.models()) ?? models
+        let choice = settings.choice
+        guard connected.contains(choice), let client = try? await client(),
+              let found = try? await client.models(), choice == settings.choice else { return }
+        models = found
     }
 
     private func model(_ client: RemoteClient) async throws -> String {
@@ -310,7 +318,7 @@ final class Assistant {
     /// The fixed questions. Answered by rules, so they work on every phone.
     func ask(_ question: RuleAnswers.Question, day: DaySummary, history: [DaySummary]) {
         exchanges.append(Exchange(
-            question: question.text, answer: RuleAnswers.answer(question, day: day, history: history), state: .done
+            day: day.date, question: question.text, answer: RuleAnswers.answer(question, day: day, history: history), state: .done
         ))
     }
 
@@ -318,8 +326,8 @@ final class Assistant {
         let question = question.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !question.isEmpty else { return }
         answerTask?.cancel()
-        let last = exchanges.last { $0.state == .done }
-        var exchange = Exchange(question: question)
+        let last = exchanges.last { $0.state == .done && $0.day == context.date }
+        var exchange = Exchange(day: context.date, question: question)
         exchange.source = settings.choice.name
         exchanges.append(exchange)
 
