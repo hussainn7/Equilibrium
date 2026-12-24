@@ -36,7 +36,7 @@ struct DetailScreen<Content: View>: View {
         .foregroundStyle(Palette.ink)
         .padding(.horizontal, margin)
         .frame(minHeight: 48)
-        .background { Palette.lit.ignoresSafeArea() }
+        .background { HeaderBackground() }
     }
 }
 

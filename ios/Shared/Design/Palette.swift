@@ -84,6 +84,17 @@ struct EnamelBackground: View {
     }
 }
 
+/// Behind a pinned header: the top of the same gradient, so no edge shows below it.
+struct HeaderBackground: View {
+    var body: some View {
+        GeometryReader { proxy in
+            let height = max(proxy.size.height + proxy.safeAreaInsets.top, 1)
+            LinearGradient(colors: [Palette.lit, Palette.enamel], startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 360 / height))
+                .ignoresSafeArea()
+        }
+    }
+}
+
 /// Separates sections. Use it instead of a card.
 struct EngravedRule: View {
     var body: some View {
