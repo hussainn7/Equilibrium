@@ -209,15 +209,8 @@ fun StaticVial(reading: VialReading, size: VialSize, modifier: Modifier = Modifi
     Canvas(modifier.fillMaxWidth().height(height.dp)) { inDp { width, _ -> staticVial(reading, size, colors, width, showsScale) } }
 }
 
-/**
- * Also draws the vial in widgets, where there is no composition.
- *
- * @param step units of load between two lines of the scale.
- */
-fun DrawScope.staticVial(
-    reading: VialReading, size: VialSize, palette: Palette, width: Float, showsScale: Boolean = true,
-    step: Int = if (size == VialSize.SMALL) 10 else 5,
-) {
+/** Also draws the vial in widgets, where there is no composition. */
+fun DrawScope.staticVial(reading: VialReading, size: VialSize, palette: Palette, width: Float, showsScale: Boolean = true) {
     val spec = when (size) {
         VialSize.MEDIUM -> VialSpec.medium(width)
         VialSize.SMALL -> VialSpec.small(width)
@@ -225,7 +218,7 @@ fun DrawScope.staticVial(
     }
     val scale = BalanceScale(reading.typical)
     if (showsScale && size != VialSize.ROW) {
-        graduations(spec, scale, palette, spec.rect.bottom + spec.wall + 3.5f, step)
+        graduations(spec, scale, palette, spec.rect.bottom + spec.wall + 3.5f, if (size == VialSize.SMALL) 10 else 5)
     }
     with(VialDrawing(spec, reading, palette)) { draw(frame(scale)) }
 }

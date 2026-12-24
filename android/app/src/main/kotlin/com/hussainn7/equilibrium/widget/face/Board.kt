@@ -58,7 +58,7 @@ class Board(val scope: DrawScope, val width: Float, val height: Float, val color
         if (reading.isStale) faded { vial(reading.vial, size, left, top, width, zoom) } else vial(reading.vial, size, left, top, width, zoom)
 
     fun vial(vial: VialReading, size: VialSize, left: Float, top: Float, width: Float, zoom: Float) =
-        scope.scale(zoom, Offset(left, top)) { translate(left, top) { staticVial(vial, size, colors, width / zoom, step = 10) } }
+        scope.scale(zoom, Offset(left, top)) { translate(left, top) { staticVial(vial, size, colors, width / zoom) } }
 
     private fun faded(drawing: () -> Unit) = scope.drawIntoCanvas {
         it.saveLayer(Rect(0f, 0f, width, height), Paint().apply { alpha = 0.6f })
