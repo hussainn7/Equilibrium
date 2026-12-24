@@ -38,6 +38,7 @@ class AppRepositoryTest {
     private val today = "2026-06-17"
     private var now: Instant = LocalDate.parse(today).atTime(15, 0).atZone(ZoneId.systemDefault()).toInstant()
     private val background = mutableListOf<Boolean>()
+    private var snapshots = 0
 
     private class Health : HealthAccess {
         override var status = HealthStatus.AVAILABLE
@@ -66,6 +67,7 @@ class AppRepositoryTest {
         health = health,
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
         scheduleBackgroundSync = { background += it },
+        onSnapshot = { snapshots++ },
         now = { now },
     )
 
@@ -87,6 +89,18 @@ class AppRepositoryTest {
         val restarted = repository()
         restarted.isLoading.first { !it }
         assertEquals(repository.summaries.value, restarted.summaries.value)
+    }
+
+    @Test
+    fun widgetsHearOfWordsInsteadOfScores() = runBlocking<Unit> {
+        val repository = repository()
+        repository.startDemo().join()
+        val before = snapshots
+        repository.updateSettings { it.copy(hideScores = true) }.join()
+        assertEquals(before + 1, snapshots)
+        assertTrue(assertNotNull(Snapshot.read(folder.root)).hidesScores)
+        repository.updateSettings { it.copy(theme = Theme.DARK) }.join()
+        assertEquals(before + 1, snapshots)
     }
 
     @Test

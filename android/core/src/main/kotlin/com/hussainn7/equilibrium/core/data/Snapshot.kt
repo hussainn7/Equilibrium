@@ -46,6 +46,8 @@ data class Snapshot(
     /** The last seven days, oldest first. */
     val week: List<Point>,
     val isDemo: Boolean,
+    /** The person prefers words to scores. */
+    val hidesScores: Boolean = false,
 ) {
     @Serializable
     data class Point(
@@ -73,6 +75,7 @@ data class Snapshot(
             brief: Brief,
             isDemo: Boolean,
             now: Instant,
+            hidesScores: Boolean = false,
         ): Snapshot? {
             val day = summaries[today] ?: return null
             val night = day.sleep?.takeIf { it.hasData }
@@ -97,6 +100,7 @@ data class Snapshot(
                 nextNeedMinutes = day.sleep?.nextNeedMinutes,
                 week = DayKey.last(7, today).map { key -> point(key, summaries[key]) },
                 isDemo = isDemo,
+                hidesScores = hidesScores,
             )
         }
 

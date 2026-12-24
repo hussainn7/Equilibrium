@@ -51,6 +51,8 @@ class AppRepository(
     /** Needs a supervisor job and a background dispatcher. */
     private val scope: CoroutineScope,
     private val scheduleBackgroundSync: (Boolean) -> Unit,
+    /** Called after every change to the snapshot, for the widgets. */
+    private val onSnapshot: () -> Unit = {},
     private val now: () -> Instant = Instant::now,
 ) {
     private val store = DayStore(File(directory, "health"))
@@ -170,7 +172,7 @@ class AppRepository(
                 val new = change(old).copy(source = old.source)
                 settingsStore.save(new)
                 _settings.value = new
-                if (new.analysis != old.analysis) analyze()
+                if (new.analysis != old.analysis) analyze() else if (new.hideScores != old.hideScores) writeSnapshot()
             }
         }
     }
@@ -264,9 +266,10 @@ class AppRepository(
         val summaries = _summaries.value
         val key = DayKey.of(now()).takeIf { it in summaries } ?: summaries.keys.maxOrNull()
         val snapshot = key?.let { brief(it) }?.let { brief ->
-            Snapshot.of(summaries, key, brief, _settings.value.isDemo, _sync.value.lastSync ?: now())
+            Snapshot.of(summaries, key, brief, _settings.value.isDemo, _sync.value.lastSync ?: now(), _settings.value.hideScores)
         }
         if (snapshot != null) snapshot.write(directory) else File(directory, Snapshot.FILE_NAME).delete()
+        onSnapshot()
     }
 
     // Syncing
