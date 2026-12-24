@@ -6,11 +6,14 @@ struct ChartDays: Equatable {
     /// 7 when each point is a week.
     let span: Int
     let today: String
+    /// What the last label says when it is today.
+    let todayWord: String
 
-    init(_ days: [String], span: Int = 1, today: String) {
+    init(_ days: [String], span: Int = 1, today: String, todayWord: String = "Today") {
         self.days = days
         self.span = span
         self.today = today
+        self.todayWord = todayWord
     }
 
     private var isWeek: Bool { days.count <= 8 && span == 1 }
@@ -78,7 +81,7 @@ struct ChartDays: Equatable {
 
     private var dates: [Label] {
         func date(_ i: Int) -> String {
-            days[i] == today ? "Today" : DayKey.date(from: days[i])?.formatted(.dateTime.day().month(.abbreviated)) ?? ""
+            days[i] == today ? todayWord : DayKey.date(from: days[i])?.formatted(.dateTime.day().month(.abbreviated)) ?? ""
         }
         let end = days.count - 1
         return [Label(index: end, text: date(end), rank: 0), Label(index: 0, text: date(0), rank: 1), Label(index: end / 2, text: date(end / 2), rank: 2)]

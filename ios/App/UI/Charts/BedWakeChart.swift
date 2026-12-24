@@ -35,7 +35,7 @@ struct BedWakeChart: View {
 
     var body: some View {
         let scale = Self.scale(hours.compactMap { $0 }, usual), labels = scale.ticks.map(ClockHours.axis)
-        let footer = ChartDays.height(text: text), axis = ChartDays(days, span: span, today: model.today)
+        let footer = ChartDays.height(text: text), axis = ChartDays(days, span: span, today: model.today, todayWord: "Last night")
 
         GrowsIn { growth in
             Canvas { ctx, canvas in

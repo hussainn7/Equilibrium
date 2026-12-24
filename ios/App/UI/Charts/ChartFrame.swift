@@ -33,18 +33,20 @@ struct ChartFrame {
     var bottom: CGFloat { size.height - footer }
     var width: CGFloat { max(1, size.width - gutter) }
 
-    /// A week has a column per day. Longer stretches run from edge to edge.
+    /// A week has a column per day. Longer stretches run from edge to edge, with room for
+    /// the first and the last block.
     var isWeek: Bool { count <= 8 }
-    var column: CGFloat { isWeek ? width / CGFloat(max(count, 1)) : (width - 10) / CGFloat(max(count - 1, 1)) }
+    var column: CGFloat { isWeek ? width / CGFloat(max(count, 1)) : (width - lead - max(7, lead)) / CGFloat(max(count - 1, 1)) }
+    private var lead: CGFloat { max(3, width / CGFloat(max(count, 1)) / 2) }
 
     func x(_ index: Int) -> CGFloat {
-        isWeek ? (CGFloat(index) + 0.5) * column : 3 + CGFloat(index) * column
+        isWeek ? (CGFloat(index) + 0.5) * column : lead + CGFloat(index) * column
     }
 
     func y(_ position: Double) -> CGFloat { bottom - CGFloat(position) * (bottom - top) }
 
     func index(at x: CGFloat) -> Int {
-        let raw = isWeek ? (x / column).rounded(.down) : ((x - 3) / column).rounded()
+        let raw = isWeek ? (x / column).rounded(.down) : ((x - lead) / column).rounded()
         return min(max(Int(raw), 0), max(count - 1, 0))
     }
 }
