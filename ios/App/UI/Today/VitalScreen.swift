@@ -22,7 +22,7 @@ struct VitalScreen: View {
                 Prose(vital.whatMovesIt)
             }
             Part("How this is worked out") {
-                Prose("Your usual is your average of the last 30 nights, wide enough to hold nearly all of them. It needs \(Baseline.reliableCount) nights to start with.")
+                Prose("Your usual is your average of the last 30 nights, wide enough to hold nearly all of them. It needs \(Words.number(Baseline.reliableCount)) nights to start with.")
                 Prose(Say.source(model.settings.source))
             }
             MedicalNote()

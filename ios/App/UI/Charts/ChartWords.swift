@@ -23,9 +23,17 @@ struct ChartTitle: View {
                 Spacer(minLength: 0)
                 side(.trailing)
             }
-            VStack(alignment: .leading, spacing: 4) {
-                heading
-                side(.leading)
+            // Without words on the right, the reading borrows the line of the title.
+            if idle.isEmpty {
+                ZStack(alignment: .leading) {
+                    heading.opacity(reading == nil ? 1 : 0)
+                    if let reading { line(reading).type(.label).lineLimit(1).minimumScaleFactor(0.5) }
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 4) {
+                    heading
+                    side(.leading)
+                }
             }
         }
     }

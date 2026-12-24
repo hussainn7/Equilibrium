@@ -88,6 +88,10 @@ struct BedWakeChart: View {
     }
 
     private var spoken: String {
+        guard span == 1 else {
+            let known = UsualHours(hours.compactMap { $0 })
+            return known.map { "On average to bed at \(ClockHours.time($0.averageBed)) and up at \(ClockHours.time($0.averageWake))." } ?? "Not enough weeks yet."
+        }
         guard let last = hours.last, let last else { return "No sleep recorded last night." }
         var parts = ["Last night \(ClockHours.time(last.bed)) to \(ClockHours.time(last.wake))."]
         if let usual {
