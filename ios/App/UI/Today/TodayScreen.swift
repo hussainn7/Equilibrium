@@ -32,6 +32,7 @@ struct TodayScreen: View {
         .background { EnamelBackground() }
         .safeAreaInset(edge: .top, spacing: 0) {
             DayHeader(day: model.selectedDay, isScrolled: isScrolled) { isPicking = true }
+                .accessibilityHidden(router.tab != .today)
         }
         // `phase` is read so that an evening starts as an evening when the app comes back.
         .onChange(of: PageTrigger(source: DayPage.source(model), isActive: phase == .active), initial: true) { page = DayPage(model) }
