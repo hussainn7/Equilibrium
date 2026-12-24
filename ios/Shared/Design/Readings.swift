@@ -12,7 +12,13 @@ extension VialReading {
     }
 
     /// "Balance. Load 12 so far. Today's range 40 to 58. A typical day is 36."
-    func spoken(isToday: Bool = true) -> String {
+    func spoken(isToday: Bool = true, showsNumbers: Bool = true) -> String {
+        guard showsNumbers else {
+            guard state != .unknown else { return "No range\(isToday ? " today" : "")." }
+            guard let load else { return "No load yet." }
+            let place = load < low ? "below" : (load > high ? "above" : "inside")
+            return "Load is \(place) \(isToday ? "today’s range" : "that day’s range")."
+        }
         var parts: [String] = []
         if let load { parts.append("Load \(Int(load.rounded()))\(isToday ? " so far" : "").") }
         switch state {

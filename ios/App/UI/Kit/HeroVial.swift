@@ -10,6 +10,8 @@ struct HeroVial: View {
     var isToday = true
     /// Data is hours old: the vial steps back and the header says from when it is.
     var isStale = false
+    /// Off for people who chose words instead of scores.
+    var showsNumbers = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .subheadline) private var labelSize = 15.0
@@ -46,7 +48,7 @@ struct HeroVial: View {
         .onDisappear { tilt.stop() }
         .accessibilityElement()
         .accessibilityLabel("Balance")
-        .accessibilityValue(reading.spoken(isToday: isToday))
+        .accessibilityValue(reading.spoken(isToday: isToday, showsNumbers: showsNumbers))
     }
 
     private var shine: some View {
@@ -80,7 +82,7 @@ struct HeroVial: View {
         case .known: words = isToday ? "Today’s range" : "That day’s range"
         }
         var text = Text(words).font(Typeface.fixed(label)).foregroundColor(Palette.ink2)
-        if reading.state != .unknown {
+        if reading.state != .unknown, showsNumbers {
             text = text + Text(" \(Int(reading.low.rounded()))–\(Int(reading.high.rounded()))")
                 .font(Typeface.fixed(label, weight: 650)).foregroundColor(Palette.ink)
         }
