@@ -15,8 +15,10 @@ public actor DayStore {
         journalURL = directory.appendingPathComponent("journal.json")
     }
 
-    public func loadDays() -> [String: DayRecord] { read(daysURL) ?? [:] }
-    public func loadJournal() -> [String: JournalEntry] { read(journalURL) ?? [:] }
+    /// Throws when there is a file that can't be opened, for example before the phone was
+    /// unlocked for the first time. Saving over it then would lose everything in it.
+    public func loadDays() throws -> [String: DayRecord] { try read(daysURL) }
+    public func loadJournal() throws -> [String: JournalEntry] { try read(journalURL) }
 
     public func save(days: [String: DayRecord], today: String = DayKey.today(), config: LoadConfig = LoadConfig()) throws {
         let cutoff = DayKey.addDays(today, -Self.heartRateDays)
@@ -36,13 +38,33 @@ public actor DayStore {
     }
 
     public func wipe() {
-        try? FileManager.default.removeItem(at: daysURL)
-        try? FileManager.default.removeItem(at: journalURL)
+        for url in [daysURL, journalURL] {
+            try? FileManager.default.removeItem(at: url)
+            try? FileManager.default.removeItem(at: damaged(url))
+        }
     }
 
-    private func read<T: Decodable>(_ url: URL) -> T? {
-        guard let data = try? Data(contentsOf: url) else { return nil }
-        return try? Self.decoder.decode(T.self, from: data)
+    /// An entry that can't be read never takes the others with it. The file it was in is
+    /// kept next to the new one.
+    private func read<T: Decodable>(_ url: URL) throws -> [String: T] {
+        let data: Data
+        do {
+            data = try Data(contentsOf: url)
+        } catch CocoaError.fileReadNoSuchFile {
+            return [:]
+        }
+        if let all = try? Self.decoder.decode([String: T].self, from: data) { return all }
+        try? data.write(to: damaged(url), options: .atomic)
+        return (try? Self.decoder.decode([String: Readable<T>].self, from: data))?.compactMapValues(\.value) ?? [:]
+    }
+
+    private func damaged(_ url: URL) -> URL {
+        url.deletingPathExtension().appendingPathExtension("damaged.json")
+    }
+
+    private struct Readable<T: Decodable>: Decodable {
+        let value: T?
+        init(from decoder: Decoder) throws { value = try? T(from: decoder) }
     }
 
     private func write<T: Encodable>(_ value: T, to url: URL, inBackups: Bool) throws {

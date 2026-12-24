@@ -43,7 +43,7 @@ targets:
         NSLocalNetworkUsageDescription: Lets Equilibrium talk to an AI model you run on your own network.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
-        UIBackgroundModes: [fetch, processing]
+        UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: ["$(APP_ID).refresh"]
         CFBundleURLTypes:
           - CFBundleURLName: $(APP_ID)

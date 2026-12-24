@@ -2,16 +2,22 @@ import Foundation
 
 // MARK: - Window
 
-/// Which days to fetch. Heart rate is heavy, so it usually covers fewer days.
+/// Which days to fetch, up to today. Each kind of data has its own first day.
 public struct SyncWindow: Sendable, Hashable {
-    public let from: String
     public let to: String
-    public let heartRateFrom: String
+    private let starts: [SyncMetric: String]
+    /// Kinds without any synced data so far.
+    private let new: Set<SyncMetric>
 
-    public init(from: String, to: String, heartRateFrom: String) {
-        self.from = from
+    /// The same days for everything, all of them new.
+    public init(from: String, to: String) {
+        self.init(to: to, starts: Dictionary(uniqueKeysWithValues: SyncMetric.allCases.map { ($0, from) }), new: Set(SyncMetric.allCases))
+    }
+
+    private init(to: String, starts: [SyncMetric: String], new: Set<SyncMetric>) {
         self.to = to
-        self.heartRateFrom = heartRateFrom
+        self.starts = starts
+        self.new = new
     }
 
     public static let historyDays = 90
@@ -19,14 +25,29 @@ public struct SyncWindow: Sendable, Hashable {
     /// Bands upload late and sleep gets re-scored, so recent days are always fetched again.
     static let overlapDays = 4
 
-    /// The first sync looks back 90 days. Later ones only fetch what can have changed.
+    public func from(_ metric: SyncMetric) -> String { starts[metric] ?? to }
+
+    /// Nothing of this kind has been synced yet, so an empty reply says nothing about what is stored.
+    public func isNew(_ metric: SyncMetric) -> Bool { new.contains(metric) }
+
+    /// The first sync looks back 90 days. Later ones begin a few days before the last value
+    /// that arrived, for each kind on its own. So a request that failed, or a band that was
+    /// away for a week, gets everything it missed.
     public static func next(after days: [String: DayRecord], today: String = DayKey.today()) -> SyncWindow {
-        let oldest = DayKey.addDays(today, -(historyDays - 1))
-        let from = days.values.filter { $0.syncedAt != nil }.map(\.date).max()
-            .map { max(oldest, DayKey.addDays($0, -overlapDays)) } ?? oldest
-        let heartRate = DayKey.last(heartRateDays, endingAt: today)
-            .first { !(days[$0]?.isHeartRateFinal ?? false) } ?? today
-        return SyncWindow(from: min(from, today), to: today, heartRateFrom: heartRate)
+        let synced = days.values.filter { $0.syncedAt != nil }
+        let recent = DayKey.addDays(today, -overlapDays)
+        var starts: [SyncMetric: String] = [:], new: Set<SyncMetric> = []
+        for metric in SyncMetric.allCases {
+            // Heart rate is heavy, and only the last four weeks count for the load.
+            let oldest = DayKey.addDays(today, 1 - (metric == .heartRate ? heartRateDays : historyDays))
+            if let last = synced.filter(metric.isPresent(in:)).map(\.date).max() {
+                starts[metric] = min(max(oldest, DayKey.addDays(last, -overlapDays)), recent)
+            } else {
+                starts[metric] = oldest
+                new.insert(metric)
+            }
+        }
+        return SyncWindow(to: today, starts: starts, new: new)
     }
 }
 
@@ -51,36 +72,40 @@ public enum SyncMetric: String, Codable, Sendable, CaseIterable {
         case .heartRate: return "Heart rate"
         }
     }
+
+    func isPresent(in day: DayRecord) -> Bool {
+        switch self {
+        case .sleep: return !day.sleepSessions.isEmpty
+        case .hrv: return day.hrv != nil
+        case .restingHR: return day.restingHR != nil
+        case .respiratoryRate: return day.respiratoryRate != nil
+        case .spo2: return day.spo2 != nil
+        case .skinTemp: return day.skinTemp != nil
+        case .workouts: return !day.workouts.isEmpty
+        case .steps: return day.steps != nil
+        case .distance: return day.distanceMeters != nil
+        case .calories: return day.activeCalories != nil
+        case .vo2Max: return day.vo2Max != nil
+        case .heartRate: return !day.hrSamples.isEmpty
+        }
+    }
 }
 
-/// The days being synced. Updates outside the window are dropped.
+/// The days being synced.
 public struct DayTable: Sendable {
     public private(set) var days: [String: DayRecord]
-    private let window: SyncWindow
     private let stamp: Date
 
-    init(days: [String: DayRecord], window: SyncWindow, stamp: Date) {
+    init(days: [String: DayRecord], stamp: Date) {
         self.days = days
-        self.window = window
         self.stamp = stamp
     }
 
-    public mutating func update(_ key: String, _ change: (inout DayRecord) -> Void) {
-        guard key >= window.from || key >= window.heartRateFrom, key <= window.to else { return }
+    mutating func update(_ key: String, _ change: (inout DayRecord) -> Void) {
         var record = days[key] ?? DayRecord(date: key)
         change(&record)
         record.syncedAt = stamp
         days[key] = record
-    }
-
-    public mutating func merge<T>(_ values: [String: T], _ change: (inout DayRecord, T) -> Void) {
-        for (key, value) in values { update(key) { change(&$0, value) } }
-    }
-
-    /// To catch the first night, sources start reading the evening before. What they see of
-    /// that earlier day is incomplete and must not replace what is stored.
-    mutating func mergeComplete<T>(_ values: [String: T], _ change: (inout DayRecord, T) -> Void) {
-        merge(values.filter { $0.key >= window.from }, change)
     }
 }
 
@@ -104,16 +129,45 @@ public struct SyncStep: Sendable {
         self.run = run
     }
 
-    /// The common case: one value per day.
+    /// The common case: one value per day. `fetch` gets the first and the last day.
     public init<T: Sendable>(
-        _ metric: SyncMetric,
-        fetch: @escaping @Sendable () async throws -> [String: T],
+        _ metric: SyncMetric, _ window: SyncWindow,
+        fetch: @escaping @Sendable (String, String) async throws -> [String: T],
         apply: @escaping @Sendable (inout DayRecord, T) -> Void
     ) {
         self.init(metric) {
-            let values = try await fetch()
-            return Patch(days: values.count) { $0.mergeComplete(values, apply) }
+            let values = try await Self.complete(metric, window, fetch)
+            return Patch(days: values.count) { table in
+                for (key, value) in values { table.update(key) { apply(&$0, value) } }
+            }
         }
+    }
+
+    /// For what people can delete: a day whose last workout is gone gets an empty list.
+    public init<T: Sendable>(
+        _ metric: SyncMetric, _ window: SyncWindow, into list: WritableKeyPath<DayRecord, [T]>,
+        fetch: @escaping @Sendable (String, String) async throws -> [String: [T]]
+    ) {
+        self.init(metric) {
+            let values = try await Self.complete(metric, window, fetch)
+            return Patch(days: values.count) { table in
+                for (key, value) in values { table.update(key) { $0[keyPath: list] = value } }
+                guard !window.isNew(metric) else { return }
+                for key in DayKey.keys(from: window.from(metric), to: window.to)
+                where values[key] == nil && table.days[key]?[keyPath: list].isEmpty == false {
+                    table.update(key) { $0[keyPath: list] = [] }
+                }
+            }
+        }
+    }
+
+    /// To catch the first night, sources start reading the evening before. What they see of
+    /// that earlier day is incomplete and must not replace what is stored.
+    private static func complete<T>(
+        _ metric: SyncMetric, _ window: SyncWindow, _ fetch: (String, String) async throws -> [String: T]
+    ) async throws -> [String: T] {
+        let from = window.from(metric), to = window.to
+        return try await fetch(from, to).filter { $0.key >= from && $0.key <= to }
     }
 }
 
@@ -164,7 +218,7 @@ public enum SyncEngine {
         progress: (@Sendable (SyncProgress) -> Void)? = nil
     ) async throws -> SyncOutcome {
         let steps = source.steps(for: window)
-        var table = DayTable(days: existing, window: window, stamp: now)
+        var table = DayTable(days: existing, stamp: now)
         var log: [SyncLogEntry] = []
         var authError: AuthError?
         progress?(SyncProgress(done: 0, total: steps.count, latest: nil))
@@ -186,7 +240,7 @@ public enum SyncEngine {
                     log.append(.init(metric: metric, outcome: patch.days > 0 ? .loaded : .empty, days: patch.days, message: nil))
                 case .failure(HealthAPIError.notShared):
                     log.append(.init(metric: metric, outcome: .notShared, days: 0, message: nil))
-                case .failure(let error as AuthError):
+                case .failure(let error as AuthError) where error.needsSignIn:
                     authError = error
                     group.cancelAll()
                 case .failure(let error):

@@ -57,6 +57,8 @@ struct Settings: Codable, Equatable, Sendable {
         defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(Settings.self, from: $0) } ?? Settings()
     }
 
+    static func wereSaved(_ defaults: UserDefaults = .standard) -> Bool { defaults.object(forKey: key) != nil }
+
     func save(_ defaults: UserDefaults = .standard) {
         defaults.set(try? JSONEncoder().encode(self), forKey: Self.key)
     }

@@ -14,6 +14,12 @@ enum BackgroundRefresh {
         try? BGTaskScheduler.shared.submit(request)
     }
 
+    /// Call at launch and after connecting.
+    static func followAppleHealth(_ model: AppModel) {
+        guard model.settings.source == .appleHealth else { return }
+        AppleHealthSource.observe { [model] in await run(model) }
+    }
+
     static func run(_ model: AppModel) async {
         schedule()
         await model.load()

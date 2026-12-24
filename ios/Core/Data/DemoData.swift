@@ -98,7 +98,6 @@ public struct DemoData: Sendable {
 
             if offset < 28 {
                 record.hrSamples = heartRate(midnight: midnight, night: night, workout: workout, rhr: rhr, until: now, &rng)
-                record.hrSyncedAt = now
             }
             record.syncedAt = now
             demo.days[key] = record

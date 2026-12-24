@@ -7,13 +7,19 @@ final class SyncTests: XCTestCase {
         func steps(for window: SyncWindow) -> [SyncStep] { list }
     }
 
-    private let window = SyncWindow(from: "2026-06-01", to: "2026-06-03", heartRateFrom: "2026-06-02")
+    private let window = SyncWindow(from: "2026-06-01", to: "2026-06-03")
+
+    /// Days with every kind of data, synced on this phone.
+    private func synced(_ keys: [String]) -> [String: DayRecord] {
+        let demo = DemoData.generate(now: DayKey.date(from: "2026-06-30")!.addingTimeInterval(15 * 3600)).days
+        return demo.filter { keys.contains($0.key) }
+    }
 
     func testOneBrokenMetricDoesNotStopTheRest() async throws {
         let source = Source(list: [
-            SyncStep(.hrv, fetch: { ["2026-06-02": 61.0, "2020-01-01": 5.0] }) { $0.hrv = $1 },
-            SyncStep(.steps, fetch: { throw HealthAPIError.http(400, "Bad") }) { (r: inout DayRecord, v: Double) in r.steps = Int(v) },
-            SyncStep(.spo2, fetch: { throw HealthAPIError.notShared }) { (r: inout DayRecord, v: Double) in r.spo2 = v },
+            SyncStep(.hrv, window, fetch: { _, _ in ["2026-06-02": 61.0, "2020-01-01": 5.0] }) { $0.hrv = $1 },
+            SyncStep(.steps, window, fetch: { _, _ in throw HealthAPIError.http(400, "Bad") }) { (r: inout DayRecord, v: Double) in r.steps = Int(v) },
+            SyncStep(.spo2, window, fetch: { _, _ in throw HealthAPIError.notShared }) { (r: inout DayRecord, v: Double) in r.spo2 = v },
         ])
         var old = DayRecord(date: "2026-06-02")
         old.steps = 900
@@ -25,9 +31,9 @@ final class SyncTests: XCTestCase {
     }
 
     func testHalfReadDayBeforeTheWindowIsIgnored() async throws {
-        let window = SyncWindow(from: "2026-06-02", to: "2026-06-03", heartRateFrom: "2026-05-30")
+        let window = SyncWindow(from: "2026-06-02", to: "2026-06-03")
         let source = Source(list: [
-            SyncStep(.steps, fetch: { ["2026-06-01": 40.0, "2026-06-02": 8000.0] }) { $0.steps = Int($1) },
+            SyncStep(.steps, window, fetch: { _, _ in ["2026-06-01": 40.0, "2026-06-02": 8000.0] }) { $0.steps = Int($1) },
         ])
         var old = DayRecord(date: "2026-06-01")
         old.steps = 9000
@@ -36,26 +42,75 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(outcome.days["2026-06-02"]?.steps, 8000)
     }
 
+    func testADeletedWorkoutGoesAwayAndAnEmptyFirstReplyDeletesNothing() async throws {
+        func run(_ days: [String: DayRecord]) async throws -> [String: DayRecord] {
+            let window = SyncWindow.next(after: days, today: "2026-06-30")
+            let source = Source(list: [SyncStep(.workouts, window, into: \.workouts) { _, _ in [:] }])
+            return try await SyncEngine.run(source, existing: days, window: window).days
+        }
+        let start = DayKey.date(from: "2026-06-29")!.addingTimeInterval(18 * 3600)
+        var day = DayRecord(date: "2026-06-29")
+        day.steps = 4000
+        day.workouts = [Workout(id: "a", name: "Run", start: start, end: start.addingTimeInterval(1800))]
+        day.syncedAt = start
+        let after = try await run(["2026-06-29": day])
+        XCTAssertEqual(after["2026-06-29"]?.workouts, [])
+        XCTAssertEqual(after["2026-06-29"]?.steps, 4000)
+        XCTAssertEqual(after.count, 1, "no empty days are made up")
+
+        // From an imported file, or from the source used before.
+        day.syncedAt = nil
+        let kept = try await run(["2026-06-29": day])
+        XCTAssertEqual(kept["2026-06-29"]?.workouts.count, 1)
+    }
+
     func testExpiredSignInIsReported() async throws {
-        let source = Source(list: [SyncStep(.hrv, fetch: { throw AuthError.expired }) { (r: inout DayRecord, v: Double) in r.hrv = v }])
+        let source = Source(list: [SyncStep(.hrv, window, fetch: { _, _ in throw AuthError.expired }) { (r: inout DayRecord, v: Double) in r.hrv = v }])
         let outcome = try await SyncEngine.run(source, existing: [:], window: window)
         XCTAssertEqual(outcome.authError, .expired)
     }
 
+    func testBeingOfflineIsNotALostSignIn() async throws {
+        let source = Source(list: [
+            SyncStep(.hrv, window, fetch: { _, _ in throw AuthError.network("offline") }) { (r: inout DayRecord, v: Double) in r.hrv = v },
+        ])
+        let outcome = try await SyncEngine.run(source, existing: [:], window: window)
+        XCTAssertNil(outcome.authError)
+        XCTAssertEqual(outcome.failures.count, 1)
+    }
+
     func testWindowShrinksAfterTheFirstSync() {
         let first = SyncWindow.next(after: [:], today: "2026-06-30")
-        XCTAssertEqual(first.from, "2026-04-02")
-        XCTAssertEqual(first.heartRateFrom, "2026-06-03")
+        XCTAssertEqual(first.from(.sleep), "2026-04-02")
+        XCTAssertEqual(first.from(.heartRate), "2026-06-03")
+        XCTAssertTrue(first.isNew(.sleep))
 
-        var days: [String: DayRecord] = [:]
-        for key in DayKey.last(60, endingAt: "2026-06-29") {
+        let next = SyncWindow.next(after: synced(DayKey.last(60, endingAt: "2026-06-29")), today: "2026-06-30")
+        XCTAssertEqual(next.from(.sleep), "2026-06-25")
+        XCTAssertEqual(next.from(.heartRate), "2026-06-25", "an evening may arrive days later")
+        XCTAssertFalse(next.isNew(.sleep))
+    }
+
+    func testEveryMetricCatchesUpOnItsOwn() {
+        // The band was in a drawer for ten days while the phone counted steps.
+        var days = synced(DayKey.last(60, endingAt: "2026-06-30"))
+        for key in DayKey.last(10, endingAt: "2026-06-30") {
+            let steps = days[key]?.steps
             days[key] = DayRecord(date: key)
-            days[key]!.syncedAt = DayKey.date(from: "2026-06-29")!.addingTimeInterval(12 * 3600)
-            days[key]!.hrSyncedAt = days[key]!.syncedAt
+            days[key]?.steps = steps
+            days[key]?.syncedAt = Date()
         }
+        // And blood oxygen failed on the very first sync.
+        for key in days.keys { days[key]?.spo2 = nil }
         let next = SyncWindow.next(after: days, today: "2026-06-30")
-        XCTAssertEqual(next.from, "2026-06-25")
-        XCTAssertEqual(next.heartRateFrom, "2026-06-29", "yesterday was fetched before it ended")
+        XCTAssertEqual(next.from(.steps), "2026-06-26")
+        XCTAssertEqual(next.from(.sleep), "2026-06-16")
+        XCTAssertEqual(next.from(.heartRate), "2026-06-16")
+        XCTAssertEqual(next.from(.spo2), "2026-04-02")
+
+        // The clock was ahead for a while.
+        let ahead = SyncWindow.next(after: synced(["2026-06-30"]), today: "2026-06-20")
+        XCTAssertEqual(ahead.from(.sleep), "2026-06-16")
     }
 
     func testStoreRoundTrip() async throws {
@@ -65,8 +120,8 @@ final class SyncTests: XCTestCase {
         let store = DayStore(directory: dir)
         try await store.save(days: demo.days, today: "2026-06-17")
         try await store.save(journal: demo.journal)
-        let days = await DayStore(directory: dir).loadDays()
-        let journal = await DayStore(directory: dir).loadJournal()
+        let days = try await DayStore(directory: dir).loadDays()
+        let journal = try await DayStore(directory: dir).loadJournal()
         XCTAssertEqual(days.count, 120)
         XCTAssertEqual(days["2026-06-16"]?.hrSamples, demo.days["2026-06-16"]?.hrSamples)
         XCTAssertEqual(days["2026-06-16"]?.sleepSessions.first?.stages.count, demo.days["2026-06-16"]?.sleepSessions.first?.stages.count)
@@ -74,7 +129,7 @@ final class SyncTests: XCTestCase {
 
         // Old samples go, the load they gave stays.
         try await store.save(days: demo.days, today: "2026-12-24")
-        let later = await DayStore(directory: dir).loadDays()
+        let later = try await DayStore(directory: dir).loadDays()
         XCTAssertEqual(later["2026-06-16"]?.hrSamples, [])
         XCTAssertEqual(LoadEngine.day(later["2026-06-16"]!).score, LoadEngine.day(demo.days["2026-06-16"]!).score, accuracy: 0.001)
         XCTAssertFalse(LoadEngine.day(later["2026-06-16"]!).isEstimate)
@@ -85,6 +140,58 @@ final class SyncTests: XCTestCase {
         try snapshot.write(to: dir)
         XCTAssertEqual(Snapshot.read(from: dir), snapshot)
         XCTAssertEqual(snapshot.week.count, 7)
+    }
+
+    func testADamagedFileLosesAsLittleAsPossible() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = DayStore(directory: dir), file = dir.appendingPathComponent("journal.json")
+        let none = try await store.loadJournal()
+        XCTAssertEqual(none, [:])
+
+        // From a newer version, which knows more factors.
+        let newer = #"{"2026-06-01":{"date":"2026-06-01","factors":["sauna","moonlight"],"note":"late"},"2026-06-02":{"day":"?"}}"#
+        try Data(newer.utf8).write(to: file)
+        let journal = try await store.loadJournal()
+        XCTAssertEqual(journal, ["2026-06-01": JournalEntry(date: "2026-06-01", factors: [.sauna], note: "late")])
+        let copy = dir.appendingPathComponent("journal.damaged.json")
+        XCTAssertEqual(try Data(contentsOf: copy), Data(newer.utf8))
+
+        try Data("{\"2026".utf8).write(to: file)
+        let cut = try await store.loadJournal()
+        XCTAssertEqual(cut, [:])
+        await store.wipe()
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: dir.path), [])
+
+        // There, but closed: that is not an empty journal.
+        try FileManager.default.createDirectory(at: file, withIntermediateDirectories: false)
+        do {
+            _ = try await store.loadJournal()
+            XCTFail("expected an error")
+        } catch {}
+    }
+
+    /// In these places a clock change skips midnight.
+    func testDaysAreCountedWhereMidnightIsSkipped() {
+        for (zone, day) in [
+            ("America/Santiago", "2026-09-06"), ("Africa/Cairo", "2026-04-24"), ("Asia/Beirut", "2026-03-29"),
+            ("America/Havana", "2026-03-08"), ("Atlantic/Azores", "2026-03-29"),
+        ] {
+            setenv("TZ", zone, 1)
+            NSTimeZone.resetSystemTimeZone()
+            defer {
+                unsetenv("TZ")
+                NSTimeZone.resetSystemTimeZone()
+            }
+            let end = DayKey.addDays(day, 3)
+            XCTAssertEqual(DayKey.keys(from: day, to: end).count, 4, zone)
+            XCTAssertEqual(DayKey.last(10, endingAt: end).last, end, zone)
+            XCTAssertEqual(DayKey.distance(from: DayKey.addDays(day, -1), to: DayKey.addDays(day, 1)), 2, zone)
+            XCTAssertEqual(DayKey.date(from: day).map(DayKey.string(from:)), day, zone)
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = TimeZone(identifier: zone)!
+            XCTAssertEqual(DayKey.date(from: day).map { calendar.component(.hour, from: $0) }, 1, "\(zone) starts this day at 1")
+        }
     }
 
     func testImportKeepsTheDaySyncedLast() throws {

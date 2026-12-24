@@ -27,27 +27,10 @@ struct FoundData: Equatable, Sendable {
             let from = DayKey.addDays(today, -(SyncWindow.historyDays - 1))
             let recent = days.values.filter { $0.date >= from }
             return FoundData(kinds: shown.map { metric in
-                let with = recent.filter { has(metric, $0) }.map(\.date)
+                let with = recent.filter(metric.isPresent(in:)).map(\.date)
                 return Kind(metric: metric, days: with.count, latest: with.max(), outcome: log.first { $0.metric == metric }?.outcome)
             })
         }.value
-    }
-
-    private static func has(_ metric: SyncMetric, _ day: DayRecord) -> Bool {
-        switch metric {
-        case .sleep: return !day.sleepSessions.isEmpty
-        case .hrv: return day.hrv != nil
-        case .restingHR: return day.restingHR != nil
-        case .respiratoryRate: return day.respiratoryRate != nil
-        case .spo2: return day.spo2 != nil
-        case .skinTemp: return day.skinTemp != nil
-        case .workouts: return !day.workouts.isEmpty
-        case .steps: return day.steps != nil
-        case .distance: return day.distanceMeters != nil
-        case .calories: return day.activeCalories != nil
-        case .vo2Max: return day.vo2Max != nil
-        case .heartRate: return !day.hrSamples.isEmpty
-        }
     }
 }
 

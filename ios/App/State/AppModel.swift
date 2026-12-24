@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 import WidgetKit
 
 /// What went wrong, in words for the person using the app.
@@ -31,6 +32,7 @@ final class AppModel {
     }
 
     private(set) var isLoading = true
+    @ObservationIgnored private var loading: Task<Void, Never>?
     private(set) var days: [String: DayRecord] = [:]
     private(set) var summaries: [String: DaySummary] = [:]
     private(set) var journal: [String: JournalEntry] = [:]
@@ -146,29 +148,58 @@ final class AppModel {
 
     // MARK: Lifecycle
 
+    /// Reads what is stored on this phone. Several callers at launch share one reading.
     func load() async {
         guard isLoading else { return }
-        days = await store.loadDays()
-        journal = await store.loadJournal()
+        let task = loading ?? Task { await readEverything() }
+        loading = task
+        await task.value
+        loading = nil
+    }
+
+    private func readEverything() async {
+        do {
+            if !isDemo {
+                days = try await store.loadDays()
+                journal = try await store.loadJournal()
+            }
+        } catch {
+            // The phone was restarted and not unlocked yet. Tried again when the app comes to the front.
+            return
+        }
+        // They were as unreadable as the files if the app was started before the first unlock.
+        let stored = Settings.load()
+        if settings != stored { settings = stored }
+        lastSync = defaults.object(forKey: Self.lastSyncKey) as? Date
         if isDemo { await startDemo() } else { await analyze() }
         isLoading = false
-        await refreshIfStale()
     }
 
     func becameActive() async {
-        let now = DayKey.string(from: Self.now)
-        if now != today {
-            if selectedDay == today { selectedDay = now }
-            today = now
-            if isDemo { await startDemo() } else { await analyze() }
+        if UIApplication.shared.isProtectedDataAvailable, !Settings.wereSaved() {
+            // A new install. iOS keeps the sign-ins and keys of an app that was deleted.
+            auth.disconnect()
+            assistant.eraseEverything()
         }
-        await refreshIfStale()
+        await load()
+        await followTheDate()
+        guard !isLoading, isConnected else { return }
+        if settings.source == .appleHealth {
+            // A phone set up from a backup has the settings, but was never asked.
+            try? await AppleHealthSource.requestAccess()
+            BackgroundRefresh.followAppleHealth(self)
+        }
+        // A last sync in the future means that the clock was changed.
+        if let lastSync, (0..<15 * 60).contains(Date().timeIntervalSince(lastSync)) { return }
+        await sync()
     }
 
-    private func refreshIfStale() async {
-        guard !isLoading, isConnected else { return }
-        if let lastSync, Date().timeIntervalSince(lastSync) < 15 * 60 { return }
-        await sync()
+    private func followTheDate() async {
+        let now = DayKey.string(from: Self.now)
+        guard now != today, !isLoading else { return }
+        if selectedDay == today { selectedDay = now }
+        today = now
+        if isDemo { await startDemo() } else { await analyze() }
     }
 
     private func analyze() async {
@@ -223,6 +254,7 @@ final class AppModel {
             return
         }
         await use(.appleHealth)
+        BackgroundRefresh.followAppleHealth(self)
         if problem == nil, !hasData {
             // HealthKit never says whether reading was refused; it just returns nothing.
             problem = AppProblem(
@@ -257,10 +289,8 @@ final class AppModel {
         await leaveDemo()
         if settings.source != source {
             // A different source fills in different things, so look at the whole history again.
-            for key in days.keys {
-                days[key]?.syncedAt = nil
-                days[key]?.hrSyncedAt = nil
-            }
+            for key in days.keys { days[key]?.syncedAt = nil }
+            if settings.source == .appleHealth { AppleHealthSource.stopObserving() }
         }
         settings.source = source
         selectedDay = today
@@ -270,8 +300,8 @@ final class AppModel {
     /// The demo was only ever in memory. Brings back what is really on this phone.
     private func leaveDemo() async {
         guard isDemo else { return }
-        days = await store.loadDays()
-        journal = await store.loadJournal()
+        days = (try? await store.loadDays()) ?? [:]
+        journal = (try? await store.loadJournal()) ?? [:]
         summaries = [:]
         settings.source = .none
     }
@@ -279,7 +309,9 @@ final class AppModel {
     // MARK: Syncing
 
     func sync() async {
-        guard !isSyncing, isConnected else { return }
+        // Also in the background, where a new day may have begun since anyone looked.
+        await followTheDate()
+        guard !isLoading, !isSyncing, isConnected else { return }
         let source: HealthSource
         let startedWith = settings.source, importsBefore = imports
         syncs += 1
@@ -300,7 +332,7 @@ final class AppModel {
             source = GoogleHealthSource(client: client)
             if !settings.ageIsManual, let age = try? await client.age() { settings.age = age }
         } else {
-            source = AppleHealthSource()
+            source = AppleHealthSource(known: days)
         }
 
         do {
@@ -324,13 +356,19 @@ final class AppModel {
             } else {
                 problem = AppProblem(message: outcome.failures.first?.message ?? "Couldn’t sync right now.")
             }
+            // Begun before anything else gets a turn, so that the demo or an erased phone can't end up in the file.
+            let saving = save(outcome.days)
             await analyze()
-            try await store.save(days: days, config: settings.analysis.load)
+            try await saving.value
         } catch is CancellationError {
             return
         } catch {
             problem = AppProblem(message: "Couldn’t save your data: \(error.localizedDescription)")
         }
+    }
+
+    private func save(_ days: [String: DayRecord]) -> Task<Void, Error> {
+        Task { [store, config = settings.analysis.load] in try await store.save(days: days, config: config) }
     }
 
     // MARK: Journal
@@ -362,8 +400,15 @@ final class AppModel {
 
     private func saveJournal() {
         guard !isDemo else { return }
-        let journal = journal
-        Task { try? await store.save(journal: journal) }
+        Task {
+            guard !isDemo else { return }
+            do {
+                // What it is by then: taps can come faster than files are written.
+                try await store.save(journal: journal)
+            } catch {
+                problem = AppProblem(message: "Couldn’t save your note: \(error.localizedDescription)")
+            }
+        }
     }
 
     // MARK: Data ownership
@@ -385,23 +430,25 @@ final class AppModel {
         imports += 1
         days = merged.days
         journal = merged.journal
+        let saving = save(merged.days)
+        saveJournal()
         await analyze()
-        try await store.save(days: days, config: settings.analysis.load)
-        try await store.save(journal: journal)
+        try await saving.value
         return file
     }
 
     func disconnect() {
         if settings.source == .google { auth.disconnect() }
+        if settings.source == .appleHealth { AppleHealthSource.stopObserving() }
         settings.source = .none
     }
 
     /// Removes everything the app has stored on this phone.
     func eraseEverything() async {
+        disconnect()
         auth.disconnect()
         assistant.eraseEverything()
         running = nil
-        await store.wipe()
         analyses += 1
         days = [:]
         journal = [:]
@@ -411,5 +458,6 @@ final class AppModel {
         defaults.removeObject(forKey: Self.lastSyncKey)
         settings = Settings()
         publishSnapshot()
+        await store.wipe()
     }
 }

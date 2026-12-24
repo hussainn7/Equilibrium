@@ -29,11 +29,14 @@ Fitbit band
 4. The **analyzer** walks through all days in order and turns them into summaries.
 5. A small **snapshot** is written for the widgets, which never read the full history.
 
-The first sync loads 90 days, with minute-by-minute heart rate for 28. Later syncs only fetch what may have changed.
+The first sync loads 90 days, with minute-by-minute heart rate for 28. Later syncs start four days before the last value that arrived, for each metric on its own. So a request that failed, or a band that spent two weeks in a drawer, still gets everything it missed.
+
+When a night or a workout is deleted at the source, it goes away here as well. An empty first reply deletes nothing.
 
 ## Decisions worth knowing
 
 - **Never mix HRV types.** Fitbit reports RMSSD, Apple Watch reports SDNN. They are different measurements, so each has its own baseline.
 - **A Fitbit wins over other devices** when both wrote the same metric to Apple Health. Mixing sensors would blur your usual range.
-- **Days belong to the morning.** A night counts for the day you wake up.
+- **Days belong to the morning.** A night counts for the day you wake up, and stays there when you travel.
+- **Notes are never lost to one bad entry.** What can't be read is skipped, and the original file is kept next to the new one.
 - **Two native apps, one set of numbers.** The scoring exists twice, in Swift and Kotlin. The shared fixtures keep them the same.

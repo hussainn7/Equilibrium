@@ -179,7 +179,6 @@ public struct DayRecord: Codable, Hashable, Sendable {
     public var zoneMinutes: [Double]?
 
     public var syncedAt: Date?
-    public var hrSyncedAt: Date?
 
     public init(date: String) {
         self.date = date
@@ -207,7 +206,6 @@ public struct DayRecord: Codable, Hashable, Sendable {
         hrSamples = try c.decodeIfPresent([HRSample].self, forKey: .hrSamples) ?? []
         zoneMinutes = try c.decodeIfPresent([Double].self, forKey: .zoneMinutes)
         syncedAt = try c.decodeIfPresent(Date.self, forKey: .syncedAt)
-        hrSyncedAt = try c.decodeIfPresent(Date.self, forKey: .hrSyncedAt)
     }
 
     /// The flagged main sleep, otherwise the longest session.
@@ -219,12 +217,6 @@ public struct DayRecord: Codable, Hashable, Sendable {
     public var naps: [SleepSession] {
         guard let main = mainSleep else { return [] }
         return sleepSessions.filter { $0.id != main.id }
-    }
-
-    /// Heart rate for a day is final once it was fetched after that day ended.
-    public var isHeartRateFinal: Bool {
-        guard let hrSyncedAt, let start = DayKey.date(from: date) else { return false }
-        return hrSyncedAt >= start.addingTimeInterval(24 * 3600)
     }
 }
 
@@ -263,6 +255,14 @@ public struct JournalEntry: Codable, Hashable, Sendable {
         self.date = date
         self.factors = factors
         self.note = note
+    }
+
+    /// Skips factors that only a newer version knows, and keeps the rest of the entry.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        date = try c.decode(String.self, forKey: .date)
+        factors = Set(try c.decodeIfPresent([String].self, forKey: .factors)?.compactMap(JournalFactor.init) ?? [])
+        note = try c.decodeIfPresent(String.self, forKey: .note)
     }
 
     /// Answered, and nothing was different.

@@ -2,8 +2,14 @@ import SwiftUI
 
 @main
 struct EquilibriumApp: App {
-    @State private var model = AppModel()
+    @State private var model: AppModel
     @Environment(\.scenePhase) private var phase
+
+    init() {
+        let model = AppModel()
+        _model = State(initialValue: model)
+        BackgroundRefresh.followAppleHealth(model)
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -13,10 +19,7 @@ struct EquilibriumApp: App {
                     #if DEBUG
                     await HealthSeeder.runIfAsked()
                     #endif
-                    await model.load()
-                    if model.settings.source == .appleHealth {
-                        AppleHealthSource.observe { [model] in await BackgroundRefresh.run(model) }
-                    }
+                    await model.becameActive()
                 }
         }
         .onChange(of: phase) { _, phase in

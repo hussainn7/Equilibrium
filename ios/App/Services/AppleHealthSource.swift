@@ -16,45 +16,66 @@ struct AppleHealthSource: HealthSource {
         HKQuantityType(.vo2Max), HKWorkoutType.workoutType(),
     ]
 
+    /// Shows Apple's page only for kinds of data it hasn't asked about before.
     static func requestAccess() async throws {
         try await store.requestAuthorization(toShare: [], read: readTypes)
     }
 
-    func steps(for window: SyncWindow) -> [SyncStep] {
-        guard let start = DayKey.date(from: window.from),
-              let end = DayKey.date(from: DayKey.addDays(window.to, 1)),
-              let heartStart = DayKey.date(from: window.heartRateFrom) else { return [] }
-        let bpm = HKUnit.count().unitDivided(by: .minute())
+    /// What is stored already, so that nights stay on their day.
+    let known: [String: DayRecord]
 
+    func steps(for window: SyncWindow) -> [SyncStep] {
+        let bpm = HKUnit.count().unitDivided(by: .minute())
+        let known = known
         return [
-            SyncStep(.sleep, fetch: { try await Self.nights(start, end) }) { $0.sleepSessions = $1 },
-            SyncStep(.hrv, fetch: { try await Self.overnight(.heartRateVariabilitySDNN, .secondUnit(with: .milli), start, end) }) {
+            SyncStep(.sleep, window, into: \.sleepSessions) { from, to in
+                let nights = try await Self.nights(Days(from, to), known)
+                if nights.isEmpty, !window.isNew(.sleep) { try await Self.checkReadable(Self.sleep) }
+                return nights
+            },
+            SyncStep(.hrv, window, fetch: { try await Self.overnight(.heartRateVariabilitySDNN, .secondUnit(with: .milli), Days($0, $1), known) }) {
                 $0.hrv = $1
                 $0.hrvKind = .sdnn
             },
-            SyncStep(.restingHR, fetch: { try await Self.daily(.restingHeartRate, bpm, .discreteAverage, start, end) }) { $0.restingHR = $1.rounded() },
-            SyncStep(.respiratoryRate, fetch: { try await Self.overnight(.respiratoryRate, bpm, start, end) }) { $0.respiratoryRate = $1 },
-            SyncStep(.spo2, fetch: { try await Self.overnight(.oxygenSaturation, .percent(), start, end) }) { $0.spo2 = $1 * 100 },
-            SyncStep(.skinTemp, fetch: { try await Self.overnight(.appleSleepingWristTemperature, .degreeCelsius(), start, end) }) { $0.skinTemp = $1 },
-            SyncStep(.workouts, fetch: { try await Self.workouts(start, end) }) { $0.workouts = $1 },
-            SyncStep(.steps, fetch: { try await Self.daily(.stepCount, .count(), .cumulativeSum, start, end) }) { $0.steps = Int($1) },
-            SyncStep(.distance, fetch: { try await Self.daily(.distanceWalkingRunning, .meter(), .cumulativeSum, start, end) }) { $0.distanceMeters = $1 },
-            SyncStep(.calories, fetch: { try await Self.daily(.activeEnergyBurned, .kilocalorie(), .cumulativeSum, start, end) }) { $0.activeCalories = $1 },
-            SyncStep(.vo2Max, fetch: { try await Self.daily(.vo2Max, HKUnit(from: "ml/kg*min"), .discreteAverage, start, end) }) { $0.vo2Max = $1 },
-            SyncStep(.heartRate) {
-                let now = Date()
-                let samples = try await Self.heartRate(heartStart, min(now, end), bpm)
-                return SyncStep.Patch(days: samples.count) { table in
-                    table.merge(samples) {
-                        $0.hrSamples = $1
-                        $0.hrSyncedAt = now
-                    }
-                }
+            SyncStep(.restingHR, window, fetch: { try await Self.daily(.restingHeartRate, bpm, .discreteAverage, Days($0, $1)) }) { $0.restingHR = $1.rounded() },
+            SyncStep(.respiratoryRate, window, fetch: { try await Self.overnight(.respiratoryRate, bpm, Days($0, $1), known) }) { $0.respiratoryRate = $1 },
+            SyncStep(.spo2, window, fetch: { try await Self.overnight(.oxygenSaturation, .percent(), Days($0, $1), known) }) { $0.spo2 = $1 * 100 },
+            SyncStep(.skinTemp, window, fetch: { try await Self.overnight(.appleSleepingWristTemperature, .degreeCelsius(), Days($0, $1), known) }) { $0.skinTemp = $1 },
+            SyncStep(.workouts, window, into: \.workouts) { from, to in
+                let workouts = try await Self.workouts(Days(from, to))
+                if workouts.isEmpty, !window.isNew(.workouts) { try await Self.checkReadable(HKWorkoutType.workoutType()) }
+                return workouts
             },
+            SyncStep(.steps, window, fetch: { try await Self.daily(.stepCount, .count(), .cumulativeSum, Days($0, $1)) }) { $0.steps = Int($1) },
+            SyncStep(.distance, window, fetch: { try await Self.daily(.distanceWalkingRunning, .meter(), .cumulativeSum, Days($0, $1)) }) { $0.distanceMeters = $1 },
+            SyncStep(.calories, window, fetch: { try await Self.daily(.activeEnergyBurned, .kilocalorie(), .cumulativeSum, Days($0, $1)) }) { $0.activeCalories = $1 },
+            SyncStep(.vo2Max, window, fetch: { try await Self.daily(.vo2Max, HKUnit(from: "ml/kg*min"), .discreteAverage, Days($0, $1)) }) { $0.vo2Max = $1 },
+            SyncStep(.heartRate, window, fetch: { try await Self.heartRate(Days($0, $1), bpm) }) { $0.hrSamples = $1 },
         ]
     }
 
+    /// From the start of the first day to the end of the last.
+    private struct Days: Sendable {
+        let start: Date
+        let end: Date
+
+        init(_ from: String, _ to: String) {
+            start = DayKey.date(from: from) ?? .now
+            end = DayKey.date(from: DayKey.addDays(to, 1)) ?? .now
+        }
+    }
+
     // MARK: Queries
+
+    /// Apple Health never says that reading is not allowed; there is just nothing. If there
+    /// isn't a single sample of any age, that is the likely reason, and nothing was deleted.
+    private static func checkReadable(_ type: HKSampleType) async throws {
+        let any = HKQuery.predicateForSamples(withStart: .distantPast, end: nil)
+        let found = try await HKSampleQueryDescriptor(
+            predicates: [.sample(type: type, predicate: any)], sortDescriptors: [], limit: 1
+        ).result(for: store)
+        if found.isEmpty { throw HealthAPIError.notShared }
+    }
 
     /// Someone may wear a band and a watch. Mixing them would double nights and blur
     /// baselines, so the Fitbit wins whenever it has written this type.
@@ -67,8 +88,9 @@ struct AppleHealthSource: HealthSource {
     }
 
     private static func daily(
-        _ id: HKQuantityTypeIdentifier, _ unit: HKUnit, _ options: HKStatisticsOptions, _ start: Date, _ end: Date
+        _ id: HKQuantityTypeIdentifier, _ unit: HKUnit, _ options: HKStatisticsOptions, _ days: Days
     ) async throws -> [String: Double] {
+        let start = days.start, end = days.end
         let type = HKQuantityType(id)
         // Sums are merged across devices by HealthKit itself; averages are not.
         let filter = options == .cumulativeSum
@@ -88,7 +110,8 @@ struct AppleHealthSource: HealthSource {
         return result
     }
 
-    private static func heartRate(_ start: Date, _ end: Date, _ unit: HKUnit) async throws -> [String: [HRSample]] {
+    private static func heartRate(_ days: Days, _ unit: HKUnit) async throws -> [String: [HRSample]] {
+        let start = days.start, end = min(.now, days.end)
         guard start < end else { return [:] }
         let type = HKQuantityType(.heartRate)
         let collection = try await HKStatisticsCollectionQueryDescriptor(
@@ -101,29 +124,24 @@ struct AppleHealthSource: HealthSource {
         return Dictionary(grouping: samples) { DayKey.string(from: $0.t) }
     }
 
-    /// The average of a metric while asleep, dated by the morning.
     private static func overnight(
-        _ id: HKQuantityTypeIdentifier, _ unit: HKUnit, _ start: Date, _ end: Date
+        _ id: HKQuantityTypeIdentifier, _ unit: HKUnit, _ days: Days, _ known: [String: DayRecord]
     ) async throws -> [String: Double] {
         let type = HKQuantityType(id)
-        let from = start.addingTimeInterval(-12 * 3600)
+        let from = days.start.addingTimeInterval(-12 * 3600)
         let samples = try await HKSampleQueryDescriptor(
-            predicates: [.quantitySample(type: type, predicate: try await predicate(type, from, end))],
+            predicates: [.quantitySample(type: type, predicate: try await predicate(type, from, days.end))],
             sortDescriptors: [SortDescriptor(\.startDate)]
         ).result(for: store)
         guard !samples.isEmpty else { return [:] }
-        let nights = try await nights(start, end).compactMapValues { sessions in sessions.first(where: \.isMainSleep) }
-        let readings = samples.map { (start: $0.startDate, end: $0.endDate, value: $0.quantity.doubleValue(for: unit)) }
-        return nights.compactMapValues { night in
-            let values = readings.filter { $0.end >= night.start && $0.start <= night.end }.map(\.value)
-            return values.isEmpty ? nil : Stats.mean(values)
-        }
+        let readings = samples.map { NightReading(start: $0.startDate, end: $0.endDate, value: $0.quantity.doubleValue(for: unit)) }
+        return Overnight.values(readings, nights: try await nights(days, known))
     }
 
-    private static func nights(_ start: Date, _ end: Date) async throws -> [String: [SleepSession]] {
-        let from = start.addingTimeInterval(-18 * 3600)
+    private static func nights(_ days: Days, _ known: [String: DayRecord]) async throws -> [String: [SleepSession]] {
+        let from = days.start.addingTimeInterval(-18 * 3600)
         let samples = try await HKSampleQueryDescriptor(
-            predicates: [.categorySample(type: sleep, predicate: try await predicate(sleep, from, end))],
+            predicates: [.categorySample(type: sleep, predicate: try await predicate(sleep, from, days.end))],
             sortDescriptors: [SortDescriptor(\.startDate)]
         ).result(for: store)
         let pieces = samples.compactMap { sample -> SleepPiece? in
@@ -138,15 +156,18 @@ struct AppleHealthSource: HealthSource {
             case .asleepUnspecified: kind = .stage(.unknown)
             @unknown default: return nil
             }
-            return SleepPiece(kind: kind, start: sample.startDate, end: sample.endDate, source: sample.sourceRevision.source.bundleIdentifier)
+            return SleepPiece(
+                kind: kind, start: sample.startDate, end: sample.endDate, source: sample.sourceRevision.source.bundleIdentifier,
+                zone: (sample.metadata?[HKMetadataKeyTimeZone] as? String).flatMap(TimeZone.init(identifier:))
+            )
         }
-        return SleepAssembler.nights(from: pieces)
+        return SleepAssembler.nights(from: pieces, known: known)
     }
 
-    private static func workouts(_ start: Date, _ end: Date) async throws -> [String: [Workout]] {
+    private static func workouts(_ days: Days) async throws -> [String: [Workout]] {
         let type = HKWorkoutType.workoutType()
         let found = try await HKSampleQueryDescriptor(
-            predicates: [.workout(try await predicate(type, start, end))], sortDescriptors: [SortDescriptor(\.startDate)]
+            predicates: [.workout(try await predicate(type, days.start, days.end))], sortDescriptors: [SortDescriptor(\.startDate)]
         ).result(for: store)
         let bpm = HKUnit.count().unitDivided(by: .minute())
         let workouts = found.map { w in
@@ -164,19 +185,32 @@ struct AppleHealthSource: HealthSource {
     // MARK: Background
 
     /// Wakes the app when a night or a new resting heart rate arrives, so widgets are
-    /// up to date before anyone looks.
+    /// up to date before anyone looks. iOS wants this set up again on every launch, also
+    /// when it starts the app in the background.
+    @MainActor
     static func observe(_ onChange: @escaping @Sendable () async -> Void) {
-        for type in [sleep, HKQuantityType(.restingHeartRate)] as [HKSampleType] {
-            let query = HKObserverQuery(sampleType: type, predicate: nil) { _, done, error in
-                guard error == nil else { return done() }
+        let types: [HKSampleType] = [sleep, HKQuantityType(.restingHeartRate)]
+        for type in types where !isObserving {
+            store.execute(HKObserverQuery(sampleType: type, predicate: nil) { _, done, error in
+                guard error == nil else {
+                    // Access wasn't given yet. The query is over; the next call starts a new one.
+                    Task { @MainActor in isObserving = false }
+                    return done()
+                }
                 Task {
                     await onChange()
                     done()
                 }
-            }
-            store.execute(query)
-            store.enableBackgroundDelivery(for: type, frequency: .hourly) { _, _ in }
+            })
         }
+        isObserving = true
+        for type in types { store.enableBackgroundDelivery(for: type, frequency: .immediate) { _, _ in } }
+    }
+
+    @MainActor private static var isObserving = false
+
+    static func stopObserving() {
+        store.disableAllBackgroundDelivery { _, _ in }
     }
 }
 
