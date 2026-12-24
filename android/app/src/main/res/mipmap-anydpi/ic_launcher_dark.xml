@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only for the launch screen. Launchers keep the first icon they load, so it can't follow dark mode. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/icon_glass_dark" />
+    <foreground android:drawable="@drawable/icon_bubble" />
+</adaptive-icon>

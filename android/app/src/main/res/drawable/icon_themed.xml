@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon in one colour, for themed icons. The launcher shows the middle 1024 of 1536 units, which is shared/brand/icon-tinted.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1536"
+    android:viewportHeight="1536">
+    <group
+        android:translateX="256"
+        android:translateY="256">
+        <path
+            android:pathData="M257.75,-271Q136.25,512 257.75,1295H766.25Q887.75,512 766.25,-271Z"
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.29" />
+        <path
+            android:pathData="M257.75,-271Q136.25,512 257.75,1295M766.25,-271Q887.75,512 766.25,1295"
+            android:strokeWidth="34"
+            android:strokeColor="#FFFFFF"
+            android:strokeAlpha="0.91" />
+        <group
+            android:scaleX="1.1"
+            android:scaleY="1.1"
+            android:translateX="512"
+            android:translateY="512">
+            <path
+                android:pathData="M-224,0C-224,-118 -134,-148 0,-148C134,-148 224,-118 224,0C224,118 134,148 0,148C-134,148 -224,118 -224,0Z"
+                android:fillColor="#FFFFFF" />
+        </group>
+    </group>
+</vector>

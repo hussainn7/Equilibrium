@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Liquid, veil and marks of the icon in the dark. The launcher shows the middle 1024 of 1536 units, which is shared/brand/icon-dark.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1536"
+    android:viewportHeight="1536">
+    <group
+        android:translateX="256"
+        android:translateY="256">
+        <path
+            android:pathData="M-256,-256H1280V1280H-256Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="0"
+                    android:endY="1024"
+                    android:startX="0"
+                    android:startY="0"
+                    android:type="linear">
+                    <item android:color="#8D850E" android:offset="0" />
+                    <item android:color="#CFC72A" android:offset="0.1" />
+                    <item android:color="#EBE450" android:offset="0.48" />
+                    <item android:color="#D2CA2C" android:offset="0.88" />
+                    <item android:color="#857D0C" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M257.75,-271Q136.25,512 257.75,1295H-256V-271ZM766.25,-271Q887.75,512 766.25,1295H1280V-271Z"
+            android:fillColor="#18363F"
+            android:fillAlpha="0.94" />
+        <path
+            android:pathData="M-256,803H1280V923H-256Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="0"
+                    android:endY="923"
+                    android:startX="0"
+                    android:startY="803"
+                    android:type="linear">
+                    <item android:color="#00FFFDD0" android:offset="0" />
+                    <item android:color="#08FFFDD0" android:offset="0.167" />
+                    <item android:color="#2CFFFDD0" android:offset="0.333" />
+                    <item android:color="#43FFFDD0" android:offset="0.417" />
+                    <item android:color="#4CFFFDD0" android:offset="0.5" />
+                    <item android:color="#43FFFDD0" android:offset="0.583" />
+                    <item android:color="#2CFFFDD0" android:offset="0.667" />
+                    <item android:color="#08FFFDD0" android:offset="0.833" />
+                    <item android:color="#00FFFDD0" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M257.75,-271Q136.25,512 257.75,1295M766.25,-271Q887.75,512 766.25,1295"
+            android:strokeWidth="34"
+            android:strokeColor="#0D1512" />
+    </group>
+</vector>
