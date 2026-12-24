@@ -18,8 +18,10 @@ import com.hussainn7.equilibrium.data.health.HealthAccess
 import com.hussainn7.equilibrium.data.health.HealthStatus
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -159,6 +161,11 @@ class AppRepository(
     /** Back to "not answered". A day marked "nothing" counts in comparisons, this one doesn't. */
     fun clearJournal(date: String): Job = changeJournal { it - date }
 
+    /** For changes in quick succession, such as taps while typing: each one builds on the last. Null clears the day. */
+    fun editJournal(date: String, change: (JournalEntry?) -> JournalEntry?): Job = changeJournal { journal ->
+        change(journal[date])?.let { journal + (date to it) } ?: (journal - date)
+    }
+
     private fun changeJournal(change: (Map<String, JournalEntry>) -> Map<String, JournalEntry>): Job = scope.launch {
         loading.join()
         guarded {
@@ -191,13 +198,19 @@ class AppRepository(
         EquilibriumJson.encodeToString(Export(days = _days.value, journal = _journal.value))
     }
 
-    /** Adds an exported file to what is on the phone. */
-    fun importJson(text: String): Job = change {
+    /** Adds an exported file to what is on the phone. The result is what was in it, or null when nothing could be added. */
+    fun importJson(text: String): Deferred<Export?> = scope.async {
+        var added: Export? = null
+        change { added = add(text) }.join()
+        added
+    }
+
+    private suspend fun add(text: String): Export? {
         val file = try {
-            EquilibriumJson.decodeFromString<Export>(text)
+            EquilibriumJson.decodeFromString<Export>(text).checked()
         } catch (_: IllegalArgumentException) { // Includes SerializationException.
             _problem.value = AppProblem("This file isn’t an Equilibrium export.")
-            return@change
+            return null
         }
         if (_settings.value.isDemo) {
             use(DataSource.NONE)
@@ -208,6 +221,7 @@ class AppRepository(
         store.saveJournal(merged.journal)
         _journal.value = merged.journal
         show(merged.days)
+        return file
     }
 
     /** Removes everything the app has stored on this phone. */

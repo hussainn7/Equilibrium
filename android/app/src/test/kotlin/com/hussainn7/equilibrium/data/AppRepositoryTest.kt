@@ -16,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -213,12 +214,30 @@ class AppRepositoryTest {
         val days = repository.days.value
         val file = repository.exportJson()
         repository.wipe().join()
-        repository.importJson("{}").join()
+        assertNull(repository.importJson("{}").await())
         assertEquals("This file isn’t an Equilibrium export.", repository.problem.value?.message)
-        repository.importJson(file).join()
+        val added = assertNotNull(repository.importJson(file).await())
         assertNull(repository.problem.value)
+        assertEquals(days, added.days)
+        assertEquals(1, added.journal.size)
         assertEquals(days, repository.days.value)
         assertEquals(setOf("2026-06-16"), repository.journal.value.keys)
+    }
+
+    @Test
+    fun quickChangesToADayBuildOnEachOther() = runBlocking<Unit> {
+        val repository = repository()
+        repository.connect().join()
+        listOf(
+            repository.editJournal(today) { (it ?: JournalEntry(today)).toggled(JournalFactor.STRESS) },
+            repository.editJournal(today) { (it ?: JournalEntry(today)).copy(note = "late flight") },
+            repository.editJournal(today) { (it ?: JournalEntry(today)).toggled(JournalFactor.SAUNA) },
+        ).joinAll()
+        val entry = assertNotNull(repository.journal.value[today])
+        assertEquals(setOf(JournalFactor.STRESS, JournalFactor.SAUNA), entry.factors)
+        assertEquals("late flight", entry.note)
+        repository.editJournal(today) { null }.join()
+        assertNull(repository.journal.value[today])
     }
 
     @Test
