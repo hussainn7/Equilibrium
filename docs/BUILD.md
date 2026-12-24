@@ -52,7 +52,7 @@ cd android
 
 **Demo data** is built into both apps.
 
-**Apple Health in the simulator:** run a debug build with the launch argument `-seedHealth YES`. It fills the Health app with a made-up month.
+**Apple Health in the simulator:** run a debug build with the launch argument `-seedHealth YES`. It fills the Health app with a made-up month, and `-seedHealth NO` takes it out again.
 
 **Google Health:** `tools/mock-google-health` is a local server that answers like Google and refuses anything the real API would refuse.
 

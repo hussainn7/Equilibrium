@@ -3,10 +3,11 @@ import Foundation
 import HealthKit
 
 /// Fills the simulator's Health app with a made-up month, so the Apple Health route can
-/// be tested without a band. Run a debug build with `-seedHealth YES`.
+/// be tested without a band. Run a debug build with `-seedHealth YES`. `-seedHealth NO`
+/// takes everything out again.
 enum HealthSeeder {
     static func runIfAsked() async {
-        guard UserDefaults.standard.bool(forKey: "seedHealth") else { return }
+        guard UserDefaults.standard.object(forKey: "seedHealth") != nil else { return }
         let store = AppleHealthSource.store
         let bpm = HKUnit.count().unitDivided(by: .minute())
         let quantities: [HKQuantityTypeIdentifier] = [.heartRate, .restingHeartRate, .respiratoryRate, .oxygenSaturation, .stepCount, .distanceWalkingRunning, .activeEnergyBurned]
@@ -14,6 +15,14 @@ enum HealthSeeder {
         let share = Set<HKSampleType>(quantities.map { HKQuantityType($0) } + [sleepType])
         do {
             try await store.requestAuthorization(toShare: share, read: AppleHealthSource.readTypes)
+            guard UserDefaults.standard.bool(forKey: "seedHealth") else {
+                // Reaches only what this app wrote.
+                let all = HKQuery.predicateForSamples(withStart: .distantPast, end: nil)
+                var count = 0
+                for type in share { count += try await store.deleteObjects(of: type, predicate: all) }
+                print("Removed \(count) samples")
+                return
+            }
             var samples: [HKSample] = []
             func add(_ id: HKQuantityTypeIdentifier, _ unit: HKUnit, _ value: Double, _ start: Date, _ end: Date? = nil) {
                 samples.append(HKQuantitySample(type: HKQuantityType(id), quantity: .init(unit: unit, doubleValue: value), start: start, end: end ?? start))
