@@ -120,6 +120,11 @@ class ChartGeometryTest {
             trendWords(points, { it }, 49.0..55.0, Say::whole),
         )
         assertEquals("No values yet.", trendWords(listOf("a" to null), { it }, null, Say::whole))
+        assertEquals("c: 52.", trendWords(listOf("a" to null, "b" to null, "c" to 52.0), { it }, null, Say::whole))
+        assertEquals(
+            "Since b. c: 52. Lowest 50, b. Highest 52, c.",
+            trendWords(listOf("a" to null, "b" to 50.0, "c" to 52.0), { it }, null, Say::whole),
+        )
     }
 
     @Test

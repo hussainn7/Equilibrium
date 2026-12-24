@@ -110,8 +110,9 @@ internal fun trendWords(
     val known = points.mapNotNull { (key, value) -> value?.let { key to it } }
     if (known.isEmpty()) return "No values yet."
     val (lastDay, last) = known.last()
-    val parts = mutableListOf("Since ${day(points.first().first)}.", "${day(lastDay)}: ${write(last)}.")
+    val parts = mutableListOf("${day(lastDay)}: ${write(last)}.")
     if (known.size > 1) {
+        parts.add(0, "Since ${day(known.first().first)}.")
         val (lowDay, low) = known.minBy { it.second }
         val (highDay, high) = known.maxBy { it.second }
         parts += "Lowest ${write(low)}, ${day(lowDay)}. Highest ${write(high)}, ${day(highDay)}."
