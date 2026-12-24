@@ -1,12 +1,19 @@
 import SwiftUI
 
 private struct IsOpenTabKey: EnvironmentKey { static let defaultValue = true }
+private struct HasGrownKey: EnvironmentKey { static let defaultValue = false }
 
 extension EnvironmentValues {
     /// Tabs stay alive behind the open one; their charts wait until they are looked at.
     var isOpenTab: Bool {
         get { self[IsOpenTabKey.self] }
         set { self[IsOpenTabKey.self] = newValue }
+    }
+
+    /// A chart that was here before doesn't grow in again.
+    var hasGrown: Bool {
+        get { self[HasGrownKey.self] }
+        set { self[HasGrownKey.self] = newValue }
     }
 }
 
@@ -16,12 +23,13 @@ struct GrowsIn<Content: View>: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.isOpenTab) private var isOpenTab
+    @Environment(\.hasGrown) private var hasGrown
     @State private var isOnScreen = false
     @State private var growth: CGFloat = 0
 
     var body: some View {
-        Growing(growth: reduceMotion ? 1 : growth, content: content)
-            .opacity(reduceMotion ? growth : 1)
+        Growing(growth: reduceMotion || hasGrown ? 1 : growth, content: content)
+            .opacity(reduceMotion && !hasGrown ? growth : 1)
             .onGeometryChange(for: Bool.self) { proxy in
                 guard let screen = proxy.bounds(of: .scrollView) else { return true }
                 return screen.intersection(CGRect(origin: .zero, size: proxy.size)).height > proxy.size.height * 0.35

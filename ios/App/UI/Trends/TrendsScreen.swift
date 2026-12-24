@@ -11,6 +11,8 @@ struct TrendsScreen: View {
     @State private var history: TrendHistory?
     @State private var effects: [FactorEffect] = []
     @State private var page: TrendPage?
+    /// Values looked at before; their charts have grown in already.
+    @State private var seen: Set<TrendMetric> = []
 
     private struct Input: Equatable {
         let metric: TrendMetric
@@ -39,7 +41,8 @@ struct TrendsScreen: View {
                 guard router.tab == .trends else { return }
                 withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { screen.scrollTo("top", anchor: .top) }
             }
-            .onChange(of: metric) {
+            .onChange(of: metric) { last, _ in
+                seen.insert(last)
                 comparison = nil
                 // Another value is another page, so it starts with its sentence.
                 screen.scrollTo("top", anchor: .top)
@@ -79,7 +82,9 @@ struct TrendsScreen: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 24)
-            if page.hasChart { TrendCharts(page: page).id(page.metric).padding(.top, 32) }
+            if page.hasChart {
+                TrendCharts(page: page).id(page.metric).environment(\.hasGrown, seen.contains(page.metric)).padding(.top, 32)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, margin)

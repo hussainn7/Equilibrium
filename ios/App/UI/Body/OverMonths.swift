@@ -6,6 +6,8 @@ struct OverMonths: View {
 
     @State private var chosen: BodyValue?
     @State private var selection: String?
+    /// Values drawn before; their lines have grown in already.
+    @State private var seen: Set<BodyValue> = []
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -45,7 +47,13 @@ struct OverMonths: View {
                 style: value.isAmount ? .amounts : .line, span: story.span, finest: value == .vo2Max ? 0.5 : 1
             )
             .id(value)
-            Prose(value.meaning)
+            .environment(\.hasGrown, seen.contains(value))
+            // All of them take their room, so the table stays put when another one is chosen.
+            ZStack(alignment: .topLeading) {
+                ForEach(story.rows) { row in
+                    Prose(row.value.meaning).opacity(row.value == value ? 1 : 0).accessibilityHidden(row.value != value)
+                }
+            }
         }
     }
 
@@ -67,6 +75,7 @@ struct OverMonths: View {
             ForEach(story.rows) { row in
                 Palette.line.frame(height: 1)
                 Button {
+                    if row.value != value { seen.insert(value) }
                     withAnimation(reduceMotion ? nil : .easeOut(duration: 0.26)) { chosen = row.value }
                 } label: {
                     label(row, isOn: row.value == value)

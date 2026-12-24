@@ -53,7 +53,7 @@ enum BodyValue: String, CaseIterable, Identifiable {
         switch self {
         case .restingHR: return "Heartbeats a minute when you are fully at rest."
         case .hrv: return "The tiny differences in time between heartbeats while you sleep."
-        case .vo2Max: return "How much oxygen your body can use at full effort. Your band estimates it, so watch the direction more than the number."
+        case .vo2Max: return "How much oxygen you can use at full effort. It’s an estimate, so watch the direction."
         case .steps: return "All steps your band or phone counted, workouts included."
         case .distance: return "How far you went on foot in a day, workouts included."
         }
