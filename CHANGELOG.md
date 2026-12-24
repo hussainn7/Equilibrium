@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 - The first screen explains the app with a bubble you can drag
 - Logos for Apple Health, Google and Health Connect, and far less text on the way to your data
-- iPhone: a plain Google sign-in for builds that include a client ID
+- iPhone: a plain Google sign-in for builds that include a client ID, and a way to Google where Apple Health is missing
 - Clearer words for what today's range means
 
 ## 1.0.0
