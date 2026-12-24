@@ -23,6 +23,8 @@ app=$work/Payload/Equilibrium.app
 # that app and widgets share a folder.
 app_id=$(/usr/libexec/PlistBuddy -c 'Print EQAppID' "$app/Info.plist")
 sign() {
+  # Names of functions and folders on this computer are of no use on a phone.
+  strip -rSTx "$1/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$1/Info.plist")" 2>/dev/null
   sed "s/\$(APP_ID)/$app_id/g" "$2" > "$work/entitlements.plist"
   codesign --force --sign - --entitlements "$work/entitlements.plist" "$1"
 }
