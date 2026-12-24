@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.PathEffect
+import com.hussainn7.equilibrium.core.model.rounded
 import com.hussainn7.equilibrium.ui.shell.LocalApp
 import kotlin.math.roundToInt
 
@@ -78,7 +79,7 @@ private fun spoken(axis: ChartDays, days: List<LoadDay>, showsNumbers: Boolean):
     val known = days.filter { it.load != null && it.range != null }
     if (known.isEmpty()) return "No ranges yet."
     if (days.size > 8 || !showsNumbers) {
-        val above = known.count { it.load!! > it.range!!.endInclusive }
+        val above = known.count { it.load!!.rounded() > it.range!!.endInclusive.rounded() }
         return "Above the range on $above of ${known.size} ${if (axis.span > 1) "weeks" else "days"}."
     }
     return known.joinToString(" ") {
