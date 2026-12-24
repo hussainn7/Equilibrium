@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same as Modifier.enamel(), so nothing changes when the first screen arrives. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/enamel" />
+    <item
+        android:height="360dp"
+        android:gravity="top|fill_horizontal">
+        <shape>
+            <gradient android:angle="270" android:endColor="@color/enamel" android:startColor="@color/lit" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Android shows between the tap on the icon and our first frame. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Equilibrium" parent="Theme.Equilibrium.Bars">
+        <item name="android:windowBackground">@drawable/window_housing</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/enamel</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@mipmap/launch_icon</item>
+    </style>
+
+    <style name="Theme.Equilibrium.Bars" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <item name="launch_icon" type="mipmap">@mipmap/ic_launcher</item>
+</resources>
