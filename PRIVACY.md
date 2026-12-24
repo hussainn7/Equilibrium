@@ -6,9 +6,9 @@ Equilibrium has no account, no server, no analytics and no ads. The people who m
 
 **Where it stays.** On your phone, in the app's own storage. Health data is left out of device backups. Your notes are included, because they can't be downloaded again. Sign-in tokens and AI keys are kept in the iOS Keychain or encrypted with the Android Keystore.
 
-**When data leaves your phone.** Only if you connect an online AI model yourself. Then a summary of your days is sent to the provider you chose, under your own account and their privacy terms. On-device AI sends nothing.
+**When data leaves your phone.** Only if you connect an online AI model yourself. Then a summary of your days is sent to the provider you chose, under your own account and their privacy terms. The model on your phone sends your numbers to nobody. On Android, the Google library that runs it does send Google technical diagnostics.
 
-**Deleting it.** Settings › Erase everything removes all data, keys and sign-ins. Deleting the app does the same for its stored data. You can remove Google access at any time at [myaccount.google.com/connections](https://myaccount.google.com/connections).
+**Deleting it.** Settings › Erase everything removes all data, keys and sign-ins. Deleting the app removes its data too. iPhones keep the sign-ins and keys of a deleted app in the Keychain; Equilibrium removes those if you ever install it again, so use Erase everything first if you want them gone right away. You can remove Google access at any time at [myaccount.google.com/connections](https://myaccount.google.com/connections).
 
 **Not medical advice.** The scores are wellness estimates. If something worries you, talk to a doctor.
 
