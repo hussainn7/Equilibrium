@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_balance">Balance</string>
+    <string name="widget_balance_about">How much your body can take today, and how much you have done.</string>
+    <string name="widget_balance_wide">Balance and values</string>
+    <string name="widget_balance_wide_about">Your balance with recovery, sleep and load.</string>
+    <string name="widget_balance_strip">Balance in one row</string>
+    <string name="widget_balance_strip_about">Your balance, one row high.</string>
+    <string name="widget_sleep">Sleep</string>
+    <string name="widget_sleep_about">Last night, and whether it was enough.</string>
+    <string name="widget_week">Week</string>
+    <string name="widget_week_about">Today, and how the last seven days went.</string>
+</resources>
