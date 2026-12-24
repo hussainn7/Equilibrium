@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Enamel, lit from the top. Shows for a moment before the first drawing arrives. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="270" android:endColor="@color/enamel" android:startColor="@color/lit" />
+    <corners android:radius="@dimen/widget_radius" />
+</shape>

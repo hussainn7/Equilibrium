@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A widget without areas of its own. The picture says it all, the description says it aloud. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    style="@style/Widget.Equilibrium">
+
+    <ImageView
+        android:id="@+id/widget_day"
+        style="@style/Widget.Equilibrium.Day" />
+
+    <ImageView
+        android:id="@+id/widget_night"
+        style="@style/Widget.Equilibrium.Night" />
+</FrameLayout>

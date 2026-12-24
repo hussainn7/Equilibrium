@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.Equilibrium.Day" parent="Widget.Equilibrium.Picture">
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="Widget.Equilibrium.Night" parent="Widget.Equilibrium.Picture" />
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="widget_radius">16dp</dimen>
+
+    <style name="Widget.Equilibrium" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/widget_housing</item>
+    </style>
+
+    <!-- Both pictures are always there. Which one shows is up to the launcher, so a change
+         between light and dark needs no update from us. -->
+    <style name="Widget.Equilibrium.Picture" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Widget.Equilibrium.Day" parent="Widget.Equilibrium.Picture" />
+
+    <style name="Widget.Equilibrium.Night" parent="Widget.Equilibrium.Picture">
+        <item name="android:visibility">gone</item>
+    </style>
+</resources>

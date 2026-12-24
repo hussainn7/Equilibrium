@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what Android draws before our code runs. Everything else is in ui/design/Palette.kt. -->
+<resources>
+    <color name="lit">#EDF1EC</color>
+    <color name="enamel">#DCE3DC</color>
+</resources>

@@ -8,12 +8,14 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.hussainn7.equilibrium.EquilibriumApp
+import com.hussainn7.equilibrium.widget.WidgetUpdates
 import java.util.concurrent.TimeUnit
 
 /** Keeps scores and widgets current while the app is closed. */
 class SyncWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result {
         (applicationContext as EquilibriumApp).repository.sync().join()
+        WidgetUpdates.finish()
         return Result.success()
     }
 
