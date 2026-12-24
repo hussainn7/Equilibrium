@@ -70,6 +70,8 @@ final class AppModel {
     private static let lastSyncKey = "lastSync"
     /// Counts imported files, so that a sync begun before can't overwrite one.
     private var imports = 0
+    /// Counts calculations, so that a slow old one can't replace a newer one.
+    private var analyses = 0
 
     init() {
         endpoints = Self.googleEndpoints
@@ -165,7 +167,12 @@ final class AppModel {
 
     private func analyze() async {
         let days = days, config = settings.analysis
-        summaries = await Task.detached(priority: .userInitiated) { Analyzer.run(days, config: config) }.value
+        analyses += 1
+        let number = analyses
+        let result = await Task.detached(priority: .userInitiated) { Analyzer.run(days, config: config) }.value
+        // Only the newest one counts: days or settings have changed since the others began.
+        guard number == analyses else { return }
+        summaries = result
         publishSnapshot()
     }
 
@@ -383,6 +390,7 @@ final class AppModel {
         auth.disconnect()
         assistant.eraseEverything()
         await store.wipe()
+        analyses += 1
         days = [:]
         journal = [:]
         summaries = [:]
