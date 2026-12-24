@@ -37,7 +37,7 @@ extension AIChoice {
         case .anthropic, .openAI, .gemini:
             return "You pay \(company) for what you use, on your own account. An API key is separate from a subscription."
         case .local:
-            return "A model you run yourself with Ollama, LM Studio or something similar. Your numbers only travel through your own network."
+            return "You run it with Ollama, LM Studio or something similar. The app talks only to the address you enter. If that one is at home, your numbers never leave your own network."
         case .off:
             return "Every score, every comparison and the fixed questions keep working. They are worked out by plain code and never by AI. Only questions of your own need a model."
         }
@@ -62,9 +62,26 @@ extension AIChoice {
 
     /// Who keeps what, said before anyone agrees.
     var whatHappensThere: String {
-        self == .openRouter
-            ? "OpenRouter passes the text to the model you pick. The app only allows hosts that promise not to store it or train on it."
-            : "It goes straight from this iPhone to \(company), under your own account and \(company)’s privacy terms."
+        switch self {
+        case .openRouter:
+            return "OpenRouter passes the text to the model you pick. The app only allows hosts that promise not to store it or train on it."
+        case .local:
+            return "It goes straight from this iPhone to that address and nowhere else. What happens with it there is up to whoever runs it."
+        default:
+            return "It goes straight from this iPhone to \(company), under your own account and \(company)’s privacy terms."
+        }
+    }
+
+    /// Why the app asks before it sends anything.
+    var whyItAsks: String {
+        switch self {
+        case .openRouter:
+            return "The models behind OpenRouter run on other companies’ computers, not on this iPhone. To answer, it has to see a short summary of your days."
+        case .local:
+            return "This address can lie outside your home network. To answer, the model there has to see a short summary of your days."
+        default:
+            return "\(writer) runs on \(company)’s computers, not on this iPhone. To answer, it has to see a short summary of your days."
+        }
     }
 
     var provider: Provider? {
@@ -157,11 +174,20 @@ enum ConnectProblem {
 
     private static func unreachable(_ error: URLError, _ choice: AIChoice) -> String {
         if choice == .local {
-            return "No answer at this address. Is the computer on and in the same Wi-Fi, and does the program accept other devices? iOS must also allow it, in the Settings app under Privacy & Security, Local Network."
+            return "No answer at this address. Is the computer on, and does the program accept other devices? At home, it has to be in the same Wi-Fi, and iOS must allow it in the Settings app under Privacy & Security, Local Network."
         }
         switch error.code {
         case .notConnectedToInternet, .dataNotAllowed: return "This iPhone is offline. Try again once you have a connection."
         default: return "\(choice.firstCompany) didn’t answer. Check your connection and try again in a moment."
         }
+    }
+}
+
+extension AISettings {
+    /// What the model in use does.
+    var duties: String {
+        writesBrief
+            ? "It words the explanation on Today and answers your own questions."
+            : "It answers your own questions. The explanation on Today comes from simple rules."
     }
 }

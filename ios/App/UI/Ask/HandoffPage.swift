@@ -18,7 +18,7 @@ struct HandoffPage: View {
             Opening("Use the assistant you have", "Any plan works, also a free one. " + (canFillIn ? "\(name) opens with your question and your numbers filled in." : "You copy your question and your numbers here and paste them into \(name)."))
             EngravedRule()
             VStack(alignment: .leading, spacing: 18) {
-                Segments(options: Handoff.allCases.map { ($0, name($0)) }, selection: $app)
+                Choices(options: Handoff.allCases.map { ($0, name($0)) }, selection: $app)
                 EntryField(label: "Your question", example: Self.fallback, text: $question)
             }
             .padding(.horizontal, margin)

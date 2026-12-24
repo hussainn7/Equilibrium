@@ -8,12 +8,13 @@ struct AskField: View {
     let stop: () -> Void
 
     @FocusState private var isFocused: Bool
+    @Environment(\.dynamicTypeSize) private var textSize
     /// `Prompts.question` cuts off after this.
     private static let longest = 400
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 10) {
-            TextField("Your question", text: $text, prompt: Text("Ask about your numbers").foregroundStyle(Palette.ink2), axis: .vertical)
+            TextField("Your question", text: $text, prompt: Text(textSize.isAccessibilitySize ? "Your question" : "Ask about your numbers").foregroundStyle(Palette.ink2), axis: .vertical)
                 .type(.row)
                 .foregroundStyle(Palette.ink)
                 .tint(Palette.ink)

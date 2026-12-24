@@ -22,6 +22,12 @@ extension View {
 extension Assistant {
     /// Who writes right now. The rules step in for a model that isn't ready.
     var writer: AIChoice { isReady ? settings.choice : .off }
+
+    /// Where "My computer" is, when its address can lie outside the home network.
+    var hostOutsideHome: String? {
+        guard let provider = Provider.local(settings.localAddress), provider.mayLeaveHome else { return nil }
+        return provider.baseURL.host()
+    }
 }
 
 struct AssistantSummary: View {
@@ -38,7 +44,7 @@ struct AssistantSummary: View {
         switch model.assistant.writer {
         case .off: return "no AI"
         case .onDevice: return "free and private"
-        case .local: return "in your own network"
+        case .local: return model.assistant.hostOutsideHome.map { "at \($0)" } ?? "in your own network"
         default: return "on your own account"
         }
     }
@@ -47,6 +53,7 @@ struct AssistantSummary: View {
 /// Every way to get words, from free to paid.
 struct ChoicesPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var textSize
 
     private var assistant: Assistant { model.assistant }
 
@@ -66,7 +73,7 @@ struct ChoicesPage: View {
                     row(choice)
                 }
             }
-            RowSection("Without any company") {
+            RowSection("Without an account") {
                 row(.local)
                 Hairline()
                 row(.off)
@@ -91,7 +98,7 @@ struct ChoicesPage: View {
         let isWriting = assistant.writer == choice
         return NavigationLink(value: AssistantPage.choice(choice)) {
             LineLabel(title: choice.name, detail: detail(choice)) {
-                if choice == .chatGPT { Tag(text: "Preview") }
+                if choice == .chatGPT, !textSize.isAccessibilitySize { Tag(text: "Preview") }
                 if isWriting { Icon(.check, scale: 0.85).foregroundStyle(Palette.ink).padding(.trailing, 2) }
             }
         }
@@ -103,8 +110,12 @@ struct ChoicesPage: View {
         switch choice {
         case .onDevice: return assistant.onDevice.short
         case .off: return "simple rules"
-        case .local: return assistant.connected.contains(.local) ? "connected" : "Ollama, LM Studio"
-        case .chatGPT: return assistant.isReady(choice) ? "connected" : "no extra cost"
+        case .local:
+            guard assistant.connected.contains(.local) else { return "Ollama, LM Studio" }
+            return assistant.needsConsent(.local) ? "not allowed yet" : "connected"
+        case .chatGPT:
+            // The tag has no room next to very large words.
+            return (assistant.isReady(choice) ? "connected" : "no extra cost") + (textSize.isAccessibilitySize ? ", preview" : "")
         case .openRouter: return assistant.isReady(choice) ? "connected" : "your credit"
         default: return assistant.isReady(choice) ? "connected" : "your own key"
         }

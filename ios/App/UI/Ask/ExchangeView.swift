@@ -6,6 +6,7 @@ struct ExchangeView: View {
     let retry: () -> Void
 
     @State private var wasCopied = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -78,9 +79,10 @@ struct ExchangeView: View {
     }
 
     private func line(_ text: String, @ViewBuilder action: () -> some View) -> some View {
-        HStack(spacing: 12) {
-            Text(text).type(.label).foregroundStyle(Palette.ink2)
-            Spacer(minLength: 0)
+        let layout = textSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0)) : AnyLayout(HStackLayout(spacing: 12))
+        return layout {
+            Text(text).type(.label).foregroundStyle(Palette.ink2).frame(maxWidth: .infinity, alignment: .leading)
             action()
         }
     }

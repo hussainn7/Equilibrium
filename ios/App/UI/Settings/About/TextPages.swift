@@ -15,7 +15,7 @@ struct PrivacyPage: View {
                 Text("In the app’s own storage. Health data is left out of device backups, because it can be fetched again. Your notes are included, because they can’t. Sign-ins and AI keys are in the iOS Keychain.").type(.reason)
             }
             Part("When something leaves this iPhone") {
-                Text("Only when you connect an online AI yourself, or open a question in another assistant. You see the exact text first. AI on this iPhone sends nothing.").type(.reason)
+                Text("Only when you connect an AI outside this iPhone yourself, or open a question in another assistant. You can read the exact text first. AI on this iPhone sends nothing.").type(.reason)
             }
             Part("Getting rid of it") {
                 VStack(alignment: .leading, spacing: 8) {

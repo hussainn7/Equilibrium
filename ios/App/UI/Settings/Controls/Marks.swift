@@ -30,6 +30,7 @@ struct Tag: View {
     var body: some View {
         Text(text)
             .type(.axis, weight: 600)
+            .lineLimit(1)
             .foregroundStyle(Palette.ink2)
             .padding(.horizontal, 7)
             .padding(.vertical, 2)
@@ -98,5 +99,29 @@ struct ConfirmButton: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .animation(.easeOut(duration: 0.2), value: isAsking)
+    }
+}
+
+/// The segmented control. At very large text sizes its words don't fit side by side, so
+/// they become chips.
+struct Choices<Value: Hashable>: View {
+    let options: [(value: Value, label: String)]
+    @Binding var selection: Value
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    var body: some View {
+        if textSize.isAccessibilitySize {
+            Flow {
+                ForEach(options, id: \.value) { option in
+                    let isOn = option.value == selection
+                    Button(option.label) { selection = option.value }
+                        .buttonStyle(ChipStyle(isOn: isOn))
+                        .accessibilityAddTraits(isOn ? .isSelected : [])
+                }
+            }
+            .sensoryFeedback(.selection, trigger: selection)
+        } else {
+            Segments(options: options, selection: $selection)
+        }
     }
 }

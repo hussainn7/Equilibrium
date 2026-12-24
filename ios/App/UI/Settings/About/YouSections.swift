@@ -16,7 +16,7 @@ struct AboutYou: View {
             }
             Hairline()
             row(.heart, "Maximum heart rate", detail: heart) {
-                Segments(options: [(false, "From my age"), (true, "My own")], selection: isOwn)
+                Choices(options: [(false, "From my age"), (true, "My own")], selection: isOwn)
                     .padding(.horizontal, margin)
                     .padding(.bottom, 18)
                 if model.settings.maxHeartRate > 0 { MaxHeartRateDial() }
@@ -70,7 +70,7 @@ struct Look: View {
     var body: some View {
         @Bindable var model = model
         RowSection("Look") {
-            Segments(options: [(.system, "Like iPhone"), (.light, "Light"), (.dark, "Dark")], selection: $model.settings.theme)
+            Choices(options: [(.system, "Like iPhone"), (.light, "Light"), (.dark, "Dark")], selection: $model.settings.theme)
                 .padding(.horizontal, margin)
                 .padding(.top, 12)
                 .padding(.bottom, 8)

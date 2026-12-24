@@ -32,7 +32,7 @@ struct ConnectSection: View {
         switch choice {
         case .chatGPT: return "The ChatGPT plan you have"
         case .openRouter: return "One sign-in, many models"
-        case .local: return "A model at home"
+        case .local: return "A model of your own"
         default: return "Your own \(choice.name) key"
         }
     }
@@ -86,7 +86,7 @@ struct ConnectSection: View {
                 Button(action: submit) { label("Connect", busy: "Looking for the computer") }
                     .buttonStyle(PrimaryButtonStyle())
                     .disabled(entry.isEmpty || assistant.isConnecting)
-                Text("iOS asks once whether Equilibrium may find devices in your network. It works while you are at home. Small models that answer without thinking first do best.")
+                Text("iOS asks once whether Equilibrium may find devices in your network. An address at home works while you are there. One from outside has to start with https. Small models that answer without thinking first do best.")
                     .type(.label).foregroundStyle(Palette.ink2)
             }
         }

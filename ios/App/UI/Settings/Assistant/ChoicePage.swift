@@ -107,7 +107,7 @@ private struct ConsentSection: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        Opening("Send your numbers to \(choice.firstCompany)?", "\(choice == .openRouter ? "The models behind OpenRouter run on other companies’" : "\(choice.writer) runs on \(choice.company)’s") computers, not on this iPhone. To answer, it has to see a short summary of your days.")
+        Opening("Send your numbers to \(recipient)?", choice.whyItAsks)
         EngravedRule()
         Part("What is sent") {
             VStack(alignment: .leading, spacing: 14) {
@@ -133,12 +133,21 @@ private struct ConsentSection: View {
             }
         }
         VStack(spacing: 4) {
-            Button("Allow sending to \(choice.firstCompany)") { model.assistant.allow(choice) }.buttonStyle(PrimaryButtonStyle())
+            Button("Allow sending to \(choice == .local ? "it" : choice.firstCompany)") { model.assistant.allow(choice) }.buttonStyle(PrimaryButtonStyle())
             Button("Not now") { dismiss() }.buttonStyle(QuietButtonStyle())
         }
         .padding(.horizontal, margin)
         .padding(.top, 20)
         .padding(.bottom, 24)
+        // An address is connected before the question comes up, so there is a way to drop it.
+        if model.assistant.connected.contains(choice) {
+            EngravedRule()
+            DisconnectRow(choice: choice)
+        }
+    }
+
+    private var recipient: String {
+        choice == .local ? model.assistant.hostOutsideHome ?? "this address" : choice.firstCompany
     }
 }
 
@@ -151,7 +160,7 @@ private struct ConnectedSection: View {
     private var isChosen: Bool { assistant.settings.choice == choice }
 
     var body: some View {
-        Opening("\(choice.owned) is connected", isChosen ? "It words the explanation on Today and answers your own questions." : choice.pitch)
+        Opening("\(choice.owned) is connected", isChosen ? assistant.settings.duties : choice.pitch)
         EngravedRule()
         UseSection(choice: choice)
         EngravedRule()
@@ -161,9 +170,7 @@ private struct ConnectedSection: View {
         }
         PageLink("Show what is sent", page: AssistantPage.sent)
         EngravedRule()
-        ConfirmButton(title: "Disconnect", explanation: goodbye) { assistant.disconnect(choice) }
-            .padding(.horizontal, margin)
-            .padding(.vertical, 10)
+        DisconnectRow(choice: choice)
             .task(id: isChosen) { if isChosen, assistant.models.isEmpty { await assistant.loadModels() } }
     }
 
@@ -172,6 +179,17 @@ private struct ConnectedSection: View {
             return assistant.models.first { $0.id == id }?.name ?? id
         }
         return choice.standard(in: assistant.models)?.name ?? "chosen for you"
+    }
+}
+
+private struct DisconnectRow: View {
+    let choice: AIChoice
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        ConfirmButton(title: "Disconnect", explanation: goodbye) { model.assistant.disconnect(choice) }
+            .padding(.horizontal, margin)
+            .padding(.vertical, 10)
     }
 
     private var goodbye: String {

@@ -109,6 +109,8 @@ struct AskScreen: View {
         switch assistant.settings.choice {
         case .onDevice: return "This needs a language model. \(assistant.onDevice.whyNot) There are other ways, also free ones."
         case .off: return "This needs a language model, and you chose to use none."
+        case .local where assistant.connected.contains(.local):
+            return "This needs a language model. Yours is connected, but you haven’t allowed sending your numbers to it."
         default: return "This needs a language model. None is connected yet."
         }
     }

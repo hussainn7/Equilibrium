@@ -63,7 +63,7 @@ struct IntroScreen: View {
                 .padding(.horizontal, margin)
                 .padding(.top, 16)
                 .accessibilityElement(children: .combine)
-                Segments(options: Moment.allCases.map { ($0, $0.label) }, selection: choice)
+                Choices(options: Moment.allCases.map { ($0, $0.label) }, selection: choice)
                     .padding(.horizontal, margin)
                     .padding(.top, 16)
                     .padding(.bottom, 24)

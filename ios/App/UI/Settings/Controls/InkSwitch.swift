@@ -4,14 +4,23 @@ import SwiftUI
 /// that applies. On is ink, because yellow means a range and blue means you.
 struct InkSwitchStyle: ToggleStyle {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var textSize
 
     func makeBody(configuration: Configuration) -> some View {
         Button {
             withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { configuration.isOn.toggle() }
         } label: {
-            HStack(spacing: 16) {
-                configuration.label.frame(maxWidth: .infinity, alignment: .leading)
-                track(configuration.isOn)
+            if textSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 0) {
+                    configuration.label
+                    track(configuration.isOn).padding(.leading, margin).padding(.bottom, 20)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                HStack(spacing: 16) {
+                    configuration.label.frame(maxWidth: .infinity, alignment: .leading)
+                    track(configuration.isOn)
+                }
             }
         }
         .buttonStyle(RowButtonStyle())
