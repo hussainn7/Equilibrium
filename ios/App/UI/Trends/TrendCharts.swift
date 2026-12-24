@@ -98,8 +98,9 @@ private struct MeasureChart: View {
             )
             TrendChart(
                 points: page.points.map { ($0.day, measure.value($0)) }, usual: usual, format: { page.axis(measure, $0) },
-                selection: $selection, name: title, style: isAmount ? .amounts : .line, span: page.span, scale: scale(usual),
-                showsValues: isMain && (page.showsScores || !measure.isScore), height: isMain ? 152 : 112
+                exact: measure == .sleep ? measure.text : nil, selection: $selection, name: title,
+                style: isAmount ? .amounts : .line, span: page.span, scale: scale,
+                showsValues: isMain && measure != .sleep && (page.showsScores || !measure.isScore), height: isMain ? 152 : 112
             )
             if isMain || usual != nil {
                 Flow(spacing: 20, lineSpacing: 8) {
@@ -118,7 +119,7 @@ private struct MeasureChart: View {
         return measure == .sleep ? "Last night" : "Today"
     }
 
-    private func scale(_ usual: ClosedRange<Double>?) -> ChartScale? {
+    private var scale: ChartScale? {
         if measure == .sleep { return .hours(page.points.compactMap(\.slept)) }
         // Words only make sense against the whole scale.
         return measure.isScore && !page.showsScores ? .covering(0...100, step: 50) : nil

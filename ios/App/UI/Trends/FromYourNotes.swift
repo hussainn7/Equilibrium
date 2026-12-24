@@ -12,9 +12,10 @@ struct FromYourNotes: View {
             if effects.isEmpty {
                 Prose("Note what a day was like, such as a late meal or alcohol. After three nights with it and three without, the difference in your recovery shows here.")
             } else {
-                VStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Recovery the morning after").type(.label).foregroundStyle(Palette.ink2).padding(.bottom, 8)
                     ForEach(effects) { effect in
-                        if effect != effects.first { Palette.line.frame(height: 1) }
+                        Palette.line.frame(height: 1)
                         row(effect)
                     }
                 }
@@ -40,11 +41,11 @@ struct FromYourNotes: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// "recovery 12 lower, 8 nights". Differences below three points are noise.
+    /// "12 lower, 8 nights". Differences below three points are noise.
     static func words(_ effect: FactorEffect, showsScores: Bool) -> String {
         let points = Int(effect.delta.rounded()), nights = "\(effect.daysWith) nights"
         if abs(points) < 3 { return "no clear difference, \(nights)" }
         let direction = points < 0 ? "lower" : "higher"
-        return showsScores ? "recovery \(abs(points)) \(direction), \(nights)" : "recovery \(direction), \(nights)"
+        return showsScores ? "\(abs(points)) \(direction), \(nights)" : "\(direction), \(nights)"
     }
 }

@@ -7,13 +7,16 @@ struct MetricStrip: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var space
 
+    private let fade: CGFloat = 44
+
     var body: some View {
         ScrollViewReader { strip in
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 22) {
                     ForEach(TrendMetric.allCases) { metric in button(metric).id(metric) }
                 }
-                .padding(.horizontal, margin)
+                .padding(.leading, margin)
+                .padding(.trailing, fade)
             }
             .onChange(of: selection) {
                 withAnimation(reduceMotion ? nil : .easeOut(duration: 0.26)) { strip.scrollTo(selection, anchor: .center) }
@@ -23,7 +26,7 @@ struct MetricStrip: View {
         .mask {
             HStack(spacing: 0) {
                 Color.black
-                LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: 44)
+                LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: fade)
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)

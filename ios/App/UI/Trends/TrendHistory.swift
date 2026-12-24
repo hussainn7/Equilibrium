@@ -75,7 +75,10 @@ struct TrendHistory: Hashable {
     /// Averages of seven days each, the last one ending today. At least a quarter of a year,
     /// at most all of it, and no empty stretch before the first data beyond that.
     var weeks: [TrendDay] {
-        let count = min(52, max(13, (days.count + 6) / 7)), all = last(count * 7)
+        let count = min(52, max(13, (days.count + 6) / 7))
+        var all = last(count * 7)
+        // Today isn't finished, so its load would pull this week down.
+        if let end = all.indices.last, !all[end].isOver { all[end].load = nil }
         return (0..<count).map { Self.average(Array(all[$0 * 7..<$0 * 7 + 7])) }
     }
 

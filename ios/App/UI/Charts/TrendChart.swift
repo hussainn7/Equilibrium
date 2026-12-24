@@ -17,6 +17,8 @@ struct TrendChart: View {
     /// nil fits the scale to the values.
     var domain: ClosedRange<Double>?
     var format: (Double) -> String = { "\(Int($0.rounded()))" }
+    /// For VoiceOver, where the axis rounds too much.
+    var exact: ((Double) -> String)?
     /// The day under the finger, so the title above can show its value.
     @Binding var selection: String?
 
@@ -120,7 +122,7 @@ struct TrendChart: View {
     private func drawValues(_ ctx: GraphicsContext, _ frame: ChartFrame) {
         guard showsValues, frame.isWeek else { return }
         let words = points.map { $0.value.map(format) ?? "" }
-        guard words.allSatisfy({ ChartFrame.width(of: $0, valueSize, weight: 600) < frame.column - 2 }) else { return }
+        guard words.allSatisfy({ ChartFrame.width(of: $0, valueSize, weight: 600) < frame.column - 4 }) else { return }
         for (i, word) in words.enumerated() {
             let place = CGPoint(x: frame.x(i), y: frame.bottom + ChartDays.height(text: text) + 1)
             ctx.text(word, valueSize, weight: 600, color: Palette.ink, at: place, anchor: .top)
@@ -130,6 +132,7 @@ struct TrendChart: View {
     // MARK: Speech
 
     private var spoken: String {
+        let format = exact ?? format
         let measured = points.compactMap { point in point.value.map { (day: point.day, value: $0) } }
         guard let first = points.first, let last = measured.last,
               let low = measured.min(by: { $0.value < $1.value }), let high = measured.max(by: { $0.value < $1.value }) else { return "No values yet." }

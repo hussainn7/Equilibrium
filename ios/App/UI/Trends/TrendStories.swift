@@ -110,7 +110,8 @@ enum TrendStories {
         }
         let headline = direction("Recovery", change.difference, least: 4, period)
         guard showsScores else { return TrendStory(headline: headline, detail: "Compared with \(change.beforeWords).") }
-        var detail = "It averaged \(Say.whole(change.now)). In \(change.beforeWords) it was \(Say.whole(change.before))."
+        let now = Say.whole(change.now), before = Say.whole(change.before)
+        var detail = now == before ? "It averaged \(now), as in \(change.beforeWords)." : "It averaged \(now). In \(change.beforeWords), it was \(before)."
         if period == .year, let low = lowestWeekday(history.days, \.recovery) {
             detail += " \(low.name)s are lowest, \(Say.whole(low.average)) on average."
         }
@@ -127,13 +128,13 @@ enum TrendStories {
             return tooEarly(loads, "Load", showsValue: showsScores) { "\(Say.whole($0)) a day" }
         }
         let now = Stats.mean(loads), hardest = finished.max { ($0.load ?? 0) < ($1.load ?? 0) }
-        let peak = hardest.flatMap { day in day.load.map { (DayLabel.dated(day.day), $0) } }
+        let peak = hardest.flatMap { day in day.load.map { (on(day.day, period), $0) } }
         if period == .year {
             let easy = finished.filter { ($0.load ?? 100) < now / 2 }.count
             return TrendStory(
                 headline: showsScores ? "Load averages \(Say.whole(now)) a day" : "Your load over the year",
                 detail: "\(share(easy, of: loads.count)) of your days were easy, with less than half of that."
-                    + (showsScores ? peak.map { " The hardest was \($0.0), \(Say.whole($0.1))." } ?? "" : "")
+                    + (showsScores ? peak.map { " The hardest was \($0.0), at \(Say.whole($0.1))." } ?? "" : "")
             )
         }
         let past = history.before(period.length, period == .week ? 28 : 30).compactMap(\.load)
@@ -145,7 +146,7 @@ enum TrendStories {
         let headline = ratio >= 1.15 ? "A harder \(stretch) than usual" : (ratio <= 0.85 ? "An easier \(stretch) than usual" : "A usual \(stretch)")
         guard showsScores else { return TrendStory(headline: headline, detail: "Compared with the four weeks before.") }
         let first = "Load averaged \(Say.whole(now)) a day, after \(Say.whole(before)) in the \(period == .week ? "four weeks" : "30 days") before."
-        return TrendStory(headline: headline, detail: first + (peak.map { " The hardest day was \($0.0), \(Say.whole($0.1))." } ?? ""))
+        return TrendStory(headline: headline, detail: first + (peak.map { " The hardest day was \($0.0), at \(Say.whole($0.1))." } ?? ""))
     }
 
     // MARK: Sleep
@@ -176,7 +177,8 @@ enum TrendStories {
         guard let resting else {
             return tooEarly(history.last(period.length).compactMap(\.restingHR), "Resting heart rate", showsValue: true) { "\(Say.whole($0)) bpm" }
         }
-        var detail = "\(Say.whole(resting.now)) bpm on average, after \(Say.whole(resting.before)) in \(resting.beforeWords)."
+        let now = Say.whole(resting.now), before = Say.whole(resting.before)
+        var detail = "\(now) bpm on average, " + (now == before ? "the same as in \(resting.beforeWords)." : "after \(before) in \(resting.beforeWords).")
         if let hrv {
             let now = Say.whole(hrv.now), before = Say.whole(hrv.before)
             detail += now == before ? " HRV stayed at \(now) ms." : " HRV went from \(before) to \(now) ms."
@@ -267,6 +269,13 @@ enum TrendStories {
         let others = groups.filter { $0.key != low.key }.flatMap(\.value)
         guard let pair = GroupPair(low.value, others, least: 8), pair.isClear, pair.difference <= -6 else { return nil }
         return (Calendar.current.standaloneWeekdaySymbols[low.key - 1], pair.averages.first)
+    }
+
+    /// "Saturday" within a week, "19 Dec" further back.
+    private static func on(_ day: String, _ period: TrendPeriod) -> String {
+        guard let date = DayKey.date(from: day) else { return day }
+        return date.formatted(period == .week ? .dateTime.weekday(.wide) : .dateTime.day().month(.abbreviated))
+            .replacingOccurrences(of: " ", with: "\u{A0}")
     }
 
     private static func days(_ count: Int) -> String { "\(count) day\(count == 1 ? "" : "s")" }
