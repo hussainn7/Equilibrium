@@ -23,7 +23,6 @@ struct ConnectSection: View {
         default: key
         }
         if choice.sendsDataToCompany {
-            EngravedRule()
             PageLink("Show what is sent", page: AssistantPage.sent)
             EngravedRule()
         }
@@ -53,6 +52,7 @@ struct ConnectSection: View {
         }
         .padding(.horizontal, margin)
         .padding(.vertical, 24)
+        .overlay(alignment: .bottom) { EngravedRule() }
     }
 
     private var key: some View {

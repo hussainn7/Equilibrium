@@ -13,6 +13,15 @@ extension AIChoice {
         }
     }
 
+    /// "Your computer is connected."
+    var owned: String {
+        switch self {
+        case .chatGPT: return "Your ChatGPT plan"
+        case .local: return "Your computer"
+        default: return name
+        }
+    }
+
     /// The one company the numbers go to first.
     var firstCompany: String { self == .openRouter ? "OpenRouter" : company }
 
@@ -129,12 +138,12 @@ enum ConnectProblem {
                 ? "\(choice.company) didn’t accept this key. Copy it once more, from the first to the last character."
                 : "\(choice.firstCompany) didn’t accept the sign-in. Try again."
         case RemoteError.noCredit: return "The key works, but there is no credit left on this account."
-        case let error as URLError: return words(for: error, choice)
+        case let error as URLError: return unreachable(error, choice)
         default: return error.localizedDescription
         }
     }
 
-    private static func words(for error: URLError, _ choice: AIChoice) -> String {
+    private static func unreachable(_ error: URLError, _ choice: AIChoice) -> String {
         if choice == .local {
             return "No answer at this address. Is the computer on and in the same Wi-Fi, and does the program accept other devices? iOS must also allow it, in the Settings app under Privacy & Security, Local Network."
         }

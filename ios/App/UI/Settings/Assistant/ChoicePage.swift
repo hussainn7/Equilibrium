@@ -29,9 +29,10 @@ struct ChoicePage: View {
                     }
                 }
             }
-            .id(stage)
-            .transition(.opacity)
         }
+        // A new step starts at its top, not where the last one was scrolled to.
+        .id(stage)
+        .transition(.opacity)
         .animation(.easeOut(duration: 0.25), value: stage)
     }
 
@@ -106,7 +107,7 @@ private struct ConsentSection: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        Opening("Send your numbers to \(choice.firstCompany)?", "\(choice.writer) runs on computers of \(choice == .openRouter ? "other companies" : choice.company), not on this iPhone. To answer, it has to see a short summary of your days.")
+        Opening("Send your numbers to \(choice.firstCompany)?", "\(choice == .openRouter ? "The models behind OpenRouter run on other companies’" : "\(choice.writer) runs on \(choice.company)’s") computers, not on this iPhone. To answer, it has to see a short summary of your days.")
         EngravedRule()
         Part("What is sent") {
             VStack(alignment: .leading, spacing: 14) {
@@ -150,7 +151,7 @@ private struct ConnectedSection: View {
     private var isChosen: Bool { assistant.settings.choice == choice }
 
     var body: some View {
-        Opening("\(choice.name) is connected", isChosen ? "It words the explanation on Today and answers your own questions." : choice.pitch)
+        Opening("\(choice.owned) is connected", isChosen ? "It words the explanation on Today and answers your own questions." : choice.pitch)
         EngravedRule()
         UseSection(choice: choice)
         EngravedRule()

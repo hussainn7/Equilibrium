@@ -104,7 +104,7 @@ struct ChoicesPage: View {
         case .onDevice: return assistant.onDevice.short
         case .off: return "simple rules"
         case .local: return assistant.connected.contains(.local) ? "connected" : "Ollama, LM Studio"
-        case .chatGPT: return assistant.isReady(choice) ? "connected" : "your plan"
+        case .chatGPT: return assistant.isReady(choice) ? "connected" : "no extra cost"
         case .openRouter: return assistant.isReady(choice) ? "connected" : "your credit"
         default: return assistant.isReady(choice) ? "connected" : "your own key"
         }

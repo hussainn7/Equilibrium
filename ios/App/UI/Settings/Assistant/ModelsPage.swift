@@ -18,7 +18,7 @@ struct ModelsPage: View {
 
     var body: some View {
         DetailScreen(title: "Model") {
-            Opening("Small ones do well", "The facts are worked out before a model sees them, so a small, quick model words them as well as a large one, and costs less.")
+            Opening("Any of these will do", "The facts are worked out before a model sees them. A small, quick model words them well too, and costs less.")
             EngravedRule()
             LazyVStack(alignment: .leading, spacing: 0) {
                 row("Chosen for you", detail: choice.standard(in: assistant.models)?.name, id: nil)
