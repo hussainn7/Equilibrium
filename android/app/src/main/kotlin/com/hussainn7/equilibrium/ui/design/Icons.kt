@@ -40,6 +40,11 @@ enum class IconKind(val width: Int, val height: Int, val stroke: Float, val data
 
     /** At the end of a row that can be dragged. */
     HANDLE(20, 14, 1.8f, "M1 2H19M1 7H19M1 12H19"),
+    /** Leads out of the app. */
+    OUT(14, 14, 1.8f, "M2 12L12 2M4.5 2H12V9.5"),
+
+    /** Sends a question. */
+    UP(16, 18, 2.2f, "M8 17V1.5M1.5 8L8 1.5L14.5 8"),
     SHARE(24, 24, 1.7f, "M12 14.5V3.5M8 7L12 3.2L16 7M8 10.5H5V20.5H19V10.5H16"),
 }
 

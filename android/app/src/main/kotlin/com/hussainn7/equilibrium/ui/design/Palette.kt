@@ -1,6 +1,8 @@
 package com.hussainn7.equilibrium.ui.design
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.text.selection.LocalTextSelectionColors
+import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -117,5 +119,10 @@ val palette: Palette
 
 @Composable
 fun EquilibriumTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalPalette provides if (dark) Palette.Dark else Palette.Light, content = content)
+    val colors = if (dark) Palette.Dark else Palette.Light
+    CompositionLocalProvider(
+        LocalPalette provides colors,
+        LocalTextSelectionColors provides TextSelectionColors(colors.steel, colors.steel.copy(alpha = 0.28f)),
+        content = content,
+    )
 }
