@@ -1,0 +1,101 @@
+import XCTest
+@testable import EquilibriumCore
+
+final class SyncTests: XCTestCase {
+    private struct Source: HealthSource {
+        let list: [SyncStep]
+        func steps(for window: SyncWindow) -> [SyncStep] { list }
+    }
+
+    private let window = SyncWindow(from: "2026-06-01", to: "2026-06-03", heartRateFrom: "2026-06-02")
+
+    func testOneBrokenMetricDoesNotStopTheRest() async throws {
+        let source = Source(list: [
+            SyncStep(.hrv, fetch: { ["2026-06-02": 61.0, "2020-01-01": 5.0] }) { $0.hrv = $1 },
+            SyncStep(.steps, fetch: { throw HealthAPIError.http(400, "Bad") }) { (r: inout DayRecord, v: Double) in r.steps = Int(v) },
+            SyncStep(.spo2, fetch: { throw HealthAPIError.notShared }) { (r: inout DayRecord, v: Double) in r.spo2 = v },
+        ])
+        var old = DayRecord(date: "2026-06-02")
+        old.steps = 900
+        let outcome = try await SyncEngine.run(source, existing: ["2026-06-02": old], window: window)
+        XCTAssertEqual(outcome.days["2026-06-02"]?.hrv, 61)
+        XCTAssertEqual(outcome.days["2026-06-02"]?.steps, 900, "old values survive a failed fetch")
+        XCTAssertNil(outcome.days["2020-01-01"])
+        XCTAssertEqual(outcome.log.map(\.outcome), [.loaded, .notShared, .failed])
+    }
+
+    func testExpiredSignInIsReported() async throws {
+        let source = Source(list: [SyncStep(.hrv, fetch: { throw AuthError.expired }) { (r: inout DayRecord, v: Double) in r.hrv = v }])
+        let outcome = try await SyncEngine.run(source, existing: [:], window: window)
+        XCTAssertEqual(outcome.authError, .expired)
+    }
+
+    func testWindowShrinksAfterTheFirstSync() {
+        let first = SyncWindow.next(after: [:], today: "2026-06-30")
+        XCTAssertEqual(first.from, "2026-04-02")
+        XCTAssertEqual(first.heartRateFrom, "2026-06-03")
+
+        var days: [String: DayRecord] = [:]
+        for key in DayKey.last(60, endingAt: "2026-06-29") {
+            days[key] = DayRecord(date: key)
+            days[key]!.syncedAt = DayKey.date(from: "2026-06-29")!.addingTimeInterval(12 * 3600)
+            days[key]!.hrSyncedAt = days[key]!.syncedAt
+        }
+        let next = SyncWindow.next(after: days, today: "2026-06-30")
+        XCTAssertEqual(next.from, "2026-06-25")
+        XCTAssertEqual(next.heartRateFrom, "2026-06-29", "yesterday was fetched before it ended")
+    }
+
+    func testStoreRoundTrip() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let demo = DemoData.generate(now: DayKey.date(from: "2026-06-17")!.addingTimeInterval(15 * 3600))
+        let store = DayStore(directory: dir)
+        try await store.save(days: demo.days, today: "2026-06-17")
+        try await store.save(journal: demo.journal)
+        let days = await DayStore(directory: dir).loadDays()
+        let journal = await DayStore(directory: dir).loadJournal()
+        XCTAssertEqual(days.count, 120)
+        XCTAssertEqual(days["2026-06-16"]?.hrSamples, demo.days["2026-06-16"]?.hrSamples)
+        XCTAssertEqual(days["2026-06-16"]?.sleepSessions.first?.stages.count, demo.days["2026-06-16"]?.sleepSessions.first?.stages.count)
+        XCTAssertEqual(journal, demo.journal)
+
+        let all = Analyzer.run(days)
+        let brief = BriefEngine.brief(for: all["2026-06-17"]!, isToday: true, hour: 15)
+        let snapshot = try XCTUnwrap(Snapshot(summaries: all, today: "2026-06-17", brief: brief, isDemo: true, now: Date(timeIntervalSince1970: 1_781_000_000)))
+        try snapshot.write(to: dir)
+        XCTAssertEqual(Snapshot.read(from: dir), snapshot)
+        XCTAssertEqual(snapshot.week.count, 7)
+    }
+
+    /// Runs against tools/mock-google-health when MOCK_GOOGLE_HEALTH is set.
+    func testFullSyncAgainstTheMockServer() async throws {
+        guard let address = ProcessInfo.processInfo.environment["MOCK_GOOGLE_HEALTH"], let base = URL(string: address) else {
+            throw XCTSkip("mock server not running")
+        }
+        let endpoints = GoogleEndpoints.mock(base)
+        let config = GoogleOAuthConfig(clientID: "1-test.apps.googleusercontent.com")
+        let auth = GoogleAuth(endpoints: endpoints, secrets: MemorySecretStore())
+        let pkce = PKCE()
+        let (html, _) = try await URLSession.shared.data(from: auth.authorizationURL(config: config, pkce: pkce, state: "s")!)
+        let page = String(decoding: html, as: UTF8.self).replacingOccurrences(of: "&amp;", with: "&")
+        let link = try XCTUnwrap(page.firstMatch(of: #/class="go" href="([^"]+)"/#)?.1)
+        try await auth.exchange(code: GoogleAuth.code(from: URL(string: String(link))!, state: "s"), pkce: pkce, config: config)
+
+        let client = GoogleHealthClient(base: endpoints.health) { try await auth.accessToken(config: config, forceRefresh: $0) }
+        let outcome = try await SyncEngine.run(GoogleHealthSource(client: client), existing: [:], window: .next(after: [:]))
+        XCTAssertNil(outcome.authError)
+        XCTAssertEqual(outcome.failures, [])
+        XCTAssertEqual(outcome.log.filter { $0.outcome == .loaded }.count, SyncMetric.allCases.count, "\(outcome.log)")
+        XCTAssertGreaterThanOrEqual(outcome.days.count, 90)
+
+        let summaries = Analyzer.run(outcome.days)
+        let yesterday = try XCTUnwrap(summaries[DayKey.addDays(DayKey.today(), -1)])
+        XCTAssertNotNil(yesterday.recovery)
+        XCTAssertFalse(yesterday.recovery!.isCalibrating)
+        XCTAssertTrue(yesterday.sleep!.hasData)
+        XCTAssertGreaterThan(yesterday.record.hrSamples.count, 1300)
+        let age = try await client.age()
+        XCTAssertEqual(age, 31)
+    }
+}

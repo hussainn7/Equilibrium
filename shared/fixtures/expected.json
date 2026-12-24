@@ -1,0 +1,3279 @@
+{
+  "2026-04-19" : {
+    "brief" : {
+      "action" : "A load of 41–59 suits you today.",
+      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "debtMinutes" : 12,
+    "eveningBrief" : {
+      "action" : "A load of 41–59 suits you today.",
+      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 3.0649,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 458.4,
+    "pastBrief" : {
+      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "pulls" : {
+      "hrv" : 0,
+      "respiratoryRate" : -0.02,
+      "restingHR" : 0,
+      "sleep" : 0.0309
+    },
+    "recovery" : 63,
+    "sleepScore" : 97.3684,
+    "state" : "room",
+    "targetHigh" : 58.8,
+    "targetLow" : 40.8,
+    "vitals" : {
+      "hrv" : "calibrating",
+      "respiratoryRate" : "calibrating",
+      "restingHR" : "calibrating",
+      "skinTemp" : "calibrating",
+      "spo2" : "calibrating"
+    },
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-04-20" : {
+    "brief" : {
+      "action" : "A load of 41–59 suits you today.",
+      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "consistency" : 31.9444,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "A load of 41–59 suits you today.",
+      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 52.512,
+    "loadIsEstimate" : true,
+    "needMinutes" : 458.4,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "pulls" : {
+      "hrv" : 0,
+      "respiratoryRate" : -0.02,
+      "restingHR" : 0,
+      "sleep" : 0.0375
+    },
+    "recovery" : 64,
+    "sleepScore" : 100,
+    "state" : "balanced",
+    "targetHigh" : 59.4,
+    "targetLow" : 41.4,
+    "vitals" : {
+      "hrv" : "calibrating",
+      "respiratoryRate" : "calibrating",
+      "restingHR" : "calibrating",
+      "skinTemp" : "calibrating",
+      "spo2" : "calibrating"
+    },
+    "workoutLoads" : [
+      50.3415
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      63,
+      0,
+      0
+    ]
+  },
+  "2026-04-21" : {
+    "brief" : {
+      "action" : "A load of 40–58 suits you today.",
+      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "consistency" : 65.9722,
+    "debtMinutes" : 52,
+    "eveningBrief" : {
+      "action" : "A load of 40–58 suits you today.",
+      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 26.21,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 466.4,
+    "pastBrief" : {
+      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "pulls" : {
+      "hrv" : 0,
+      "respiratoryRate" : -0.02,
+      "restingHR" : 0,
+      "sleep" : 0.009
+    },
+    "recovery" : 61,
+    "sleepScore" : 88.5965,
+    "state" : "room",
+    "targetHigh" : 57.6,
+    "targetLow" : 39.6,
+    "vitals" : {
+      "hrv" : "calibrating",
+      "respiratoryRate" : "calibrating",
+      "restingHR" : "calibrating",
+      "skinTemp" : "calibrating",
+      "spo2" : "calibrating"
+    },
+    "workoutLoads" : [
+      23.8315
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      49,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-04-22" : {
+    "brief" : {
+      "action" : "A load of 53–71 suits you today.",
+      "detail" : "Night 3 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "consistency" : 67.963,
+    "debtMinutes" : 71.2,
+    "eveningBrief" : {
+      "action" : "A load of 53–71 suits you today.",
+      "detail" : "Night 3 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 26.7716,
+    "loadIsEstimate" : true,
+    "needMinutes" : 466.4,
+    "nextNeedMinutes" : 470.24,
+    "pastBrief" : {
+      "detail" : "Night 3 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "pulls" : {
+      "hrv" : 0.0882,
+      "respiratoryRate" : -0.0127,
+      "restingHR" : 0.1161,
+      "sleep" : 0.0175
+    },
+    "recovery" : 83,
+    "sleepScore" : 91.9811,
+    "state" : "room",
+    "targetHigh" : 70.8,
+    "targetLow" : 52.8,
+    "vitals" : {
+      "hrv" : "calibrating",
+      "respiratoryRate" : "calibrating",
+      "restingHR" : "calibrating",
+      "skinTemp" : "calibrating",
+      "spo2" : "calibrating"
+    },
+    "workoutLoads" : [
+      24.2535
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      50,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-04-23" : {
+    "brief" : {
+      "action" : "A load of 55–73 suits you today.",
+      "detail" : "Night 4 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "consistency" : 72.7778,
+    "debtMinutes" : 34.52,
+    "eveningBrief" : {
+      "action" : "A load of 55–73 suits you today.",
+      "detail" : "Night 4 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 61.3553,
+    "loadIsEstimate" : true,
+    "needMinutes" : 470.24,
+    "nextNeedMinutes" : 462.904,
+    "pastBrief" : {
+      "detail" : "Night 4 of 5. Scores settle once there’s enough to compare with.",
+      "headline" : "Learning your usual"
+    },
+    "pulls" : {
+      "hrv" : 0.1592,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0478,
+      "sleep" : 0.0375
+    },
+    "recovery" : 87,
+    "sleepScore" : 100,
+    "state" : "balanced",
+    "targetHigh" : 73.2,
+    "targetLow" : 55.2,
+    "vitals" : {
+      "hrv" : "calibrating",
+      "respiratoryRate" : "calibrating",
+      "restingHR" : "calibrating",
+      "skinTemp" : "calibrating",
+      "spo2" : "calibrating"
+    },
+    "workoutLoads" : [
+      59.343
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      81,
+      0,
+      0
+    ]
+  },
+  "2026-04-24" : {
+    "brief" : {
+      "action" : "A load of 33–51 suits you today.",
+      "detail" : "Your HRV is right where it usually is. You slept 7 h 8 min, 35 min short of your need.",
+      "headline" : "A steady day"
+    },
+    "consistency" : 83.125,
+    "debtMinutes" : 57.342,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "Your HRV is right where it usually is. You slept 7 h 8 min, 35 min short of your need.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 3.6028,
+    "loadIsEstimate" : true,
+    "needMinutes" : 462.904,
+    "nextNeedMinutes" : 467.4684,
+    "pastBrief" : {
+      "detail" : "Your HRV is right where it usually is. You slept 7 h 8 min, 35 min short of your need.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : 0.023,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0418,
+      "sleep" : 0.0186
+    },
+    "recovery" : 62,
+    "sleepScore" : 92.4598,
+    "state" : "room",
+    "targetHigh" : 50.7988,
+    "targetLow" : 32.7988,
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-04-25" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "Your HRV is 6 % above usual. You got the sleep you needed.",
+      "headline" : "A big day"
+    },
+    "consistency" : 67.7083,
+    "debtMinutes" : 6.7407,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Your HRV is 6 % above usual. You got the sleep you needed.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 55.0843,
+    "loadIsEstimate" : true,
+    "needMinutes" : 467.4684,
+    "nextNeedMinutes" : 457.3481,
+    "pastBrief" : {
+      "detail" : "Your HRV is 6 % above usual. You got the sleep you needed.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : 0.1095,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0078,
+      "sleep" : 0.0375
+    },
+    "recovery" : 78,
+    "sleepScore" : 100,
+    "state" : "over",
+    "targetHigh" : 51.5116,
+    "targetLow" : 33.5116,
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "workoutLoads" : [
+      53.025
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      68,
+      0,
+      0
+    ]
+  },
+  "2026-04-26" : {
+    "brief" : {
+      "action" : "Keep today light and see how tomorrow looks.",
+      "detail" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "consistency" : 46.4583,
+    "debtMinutes" : 25.7296,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
+      "detail" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "flagged" : [
+      "hrv",
+      "restingHR"
+    ],
+    "load" : 3.1295,
+    "loadIsEstimate" : true,
+    "needMinutes" : 457.3481,
+    "nextNeedMinutes" : 461.1459,
+    "pastBrief" : {
+      "detail" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "pulls" : {
+      "hrv" : -0.1999,
+      "respiratoryRate" : -0.034,
+      "restingHR" : -0.1229,
+      "sleep" : 0.0258
+    },
+    "recovery" : 29,
+    "sleepScore" : 95.3322,
+    "state" : "room",
+    "targetHigh" : 33.0031,
+    "targetLow" : 15.0031,
+    "vitals" : {
+      "hrv" : "low",
+      "respiratoryRate" : "normal",
+      "restingHR" : "high",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-04-27" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "Your HRV is 22 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "consistency" : 76.25,
+    "debtMinutes" : 49.8702,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "Your HRV is 22 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 59.7061,
+    "loadIsEstimate" : true,
+    "needMinutes" : 461.1459,
+    "nextNeedMinutes" : 465.974,
+    "pastBrief" : {
+      "detail" : "Your HRV is 22 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : 0.1256,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0718,
+      "sleep" : 0.0195
+    },
+    "recovery" : 84,
+    "sleepScore" : 92.8123,
+    "state" : "over",
+    "targetHigh" : 54.1874,
+    "targetLow" : 36.1874,
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "workoutLoads" : [
+      57.965
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      78,
+      0,
+      0
+    ]
+  },
+  "2026-04-28" : {
+    "brief" : {
+      "action" : "A load of 32–50 suits you today.",
+      "detail" : "You slept 7 h 25 min, 21 min short of your need. Resting heart rate is 1 bpm below usual.",
+      "headline" : "Room to push"
+    },
+    "consistency" : 72.3611,
+    "debtMinutes" : 53.3896,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "You slept 7 h 25 min, 21 min short of your need. Resting heart rate is 1 bpm below usual.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 24.8811,
+    "loadIsEstimate" : true,
+    "needMinutes" : 465.974,
+    "nextNeedMinutes" : 466.6779,
+    "pastBrief" : {
+      "detail" : "You slept 7 h 25 min, 21 min short of your need. Resting heart rate is 1 bpm below usual.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : -0.0162,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0155,
+      "sleep" : 0.0262
+    },
+    "recovery" : 65,
+    "sleepScore" : 95.4989,
+    "state" : "room",
+    "targetHigh" : 50.2868,
+    "targetLow" : 32.2868,
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "workoutLoads" : [
+      22.1199
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      45,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-04-29" : {
+    "brief" : {
+      "action" : "A load of 27–45 suits you today.",
+      "detail" : "Your HRV is 12 % below usual. You slept 6 h 49 min, 58 min short of your need.",
+      "headline" : "A steady day"
+    },
+    "consistency" : 76.3194,
+    "debtMinutes" : 92.3812,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
+      "detail" : "Your HRV is 12 % below usual. You slept 6 h 49 min, 58 min short of your need.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 26.3908,
+    "loadIsEstimate" : true,
+    "needMinutes" : 466.6779,
+    "nextNeedMinutes" : 474.4762,
+    "pastBrief" : {
+      "detail" : "Your HRV is 12 % below usual. You slept 6 h 49 min, 58 min short of your need.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : -0.0865,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0147,
+      "sleep" : 0.0066
+    },
+    "recovery" : 56,
+    "sleepScore" : 87.6407,
+    "state" : "room",
+    "targetHigh" : 45.0602,
+    "targetLow" : 27.0602,
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "workoutLoads" : [
+      23.8315
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      49,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-04-30" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "Your HRV is 14 % above usual. Resting heart rate is at your usual 55.",
+      "headline" : "A big day"
+    },
+    "consistency" : 70.4861,
+    "debtMinutes" : 107.524,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 8 h.",
+      "detail" : "Your HRV is 14 % above usual. Resting heart rate is at your usual 55.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 59.8026,
+    "loadIsEstimate" : true,
+    "needMinutes" : 474.4762,
+    "nextNeedMinutes" : 477.5048,
+    "pastBrief" : {
+      "detail" : "Your HRV is 14 % above usual. Resting heart rate is at your usual 55.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : 0.0921,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0141,
+      "sleep" : 0.0125
+    },
+    "recovery" : 74,
+    "sleepScore" : 89.994,
+    "state" : "over",
+    "targetHigh" : 52.929,
+    "targetLow" : 34.929,
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "workoutLoads" : [
+      57.965
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      78,
+      0,
+      0
+    ]
+  },
+  "2026-05-01" : {
+    "brief" : {
+      "action" : "A load of 31–49 suits you today.",
+      "detail" : "You slept 7 h 32 min, 26 min short of your need.",
+      "headline" : "A steady day"
+    },
+    "consistency" : 87.5,
+    "debtMinutes" : 95.3954,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
+      "detail" : "You slept 7 h 32 min, 26 min short of your need.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 3.2737,
+    "loadIsEstimate" : true,
+    "needMinutes" : 477.5048,
+    "nextNeedMinutes" : 475.0791,
+    "pastBrief" : {
+      "detail" : "You slept 7 h 32 min, 26 min short of your need.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : -0.0231,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0189,
+      "sleep" : 0.0241
+    },
+    "recovery" : 60,
+    "sleepScore" : 94.6587,
+    "state" : "room",
+    "targetHigh" : 49.2511,
+    "targetLow" : 31.2511,
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-02" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "You slept 7 h 9 min, 46 min short of your need. Your HRV is right where it usually is.",
+      "headline" : "A big day"
+    },
+    "consistency" : 43.4722,
+    "debtMinutes" : 108.0861,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 8 h.",
+      "detail" : "You slept 7 h 9 min, 46 min short of your need. Your HRV is right where it usually is.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 58.5092,
+    "loadIsEstimate" : true,
+    "needMinutes" : 475.0791,
+    "nextNeedMinutes" : 477.6172,
+    "pastBrief" : {
+      "detail" : "You slept 7 h 9 min, 46 min short of your need. Your HRV is right where it usually is.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : 0.0088,
+      "respiratoryRate" : -0.0125,
+      "restingHR" : -0.0181,
+      "sleep" : 0.0133
+    },
+    "recovery" : 61,
+    "sleepScore" : 90.3008,
+    "state" : "over",
+    "targetHigh" : 46.9253,
+    "targetLow" : 28.9253,
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "workoutLoads" : [
+      56.5402
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      75,
+      0,
+      0
+    ]
+  },
+  "2026-05-03" : {
+    "brief" : {
+      "action" : "A load of 32–50 suits you today.",
+      "detail" : "You slept 7 h 27 min, 31 min short of your need. Resting heart rate is 1 bpm below usual.",
+      "headline" : "A steady day"
+    },
+    "consistency" : 71.3194,
+    "debtMinutes" : 100.8732,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
+      "detail" : "You slept 7 h 27 min, 31 min short of your need. Resting heart rate is 1 bpm below usual.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 2.5643,
+    "loadIsEstimate" : true,
+    "needMinutes" : 477.6172,
+    "nextNeedMinutes" : 476.1746,
+    "pastBrief" : {
+      "detail" : "You slept 7 h 27 min, 31 min short of your need. Resting heart rate is 1 bpm below usual.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : -0.0414,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0175,
+      "sleep" : 0.0215
+    },
+    "recovery" : 62,
+    "sleepScore" : 93.5896,
+    "state" : "room",
+    "targetHigh" : 49.7915,
+    "targetLow" : 31.7915,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0153,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-04" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "Your HRV is 12 % above usual. You slept 7 h 30 min, 26 min short of your need.",
+      "headline" : "A big day"
+    },
+    "consistency" : 74.5833,
+    "debtMinutes" : 91.7422,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
+      "detail" : "Your HRV is 12 % above usual. You slept 7 h 30 min, 26 min short of your need.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 58.0525,
+    "loadIsEstimate" : true,
+    "needMinutes" : 476.1746,
+    "nextNeedMinutes" : 474.3484,
+    "pastBrief" : {
+      "detail" : "Your HRV is 12 % above usual. You slept 7 h 30 min, 26 min short of your need.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : 0.0916,
+      "respiratoryRate" : -0.0031,
+      "restingHR" : -0.0193,
+      "sleep" : 0.0238
+    },
+    "recovery" : 72,
+    "sleepScore" : 94.5031,
+    "state" : "over",
+    "targetHigh" : 51.951,
+    "targetLow" : 33.951,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0792,
+    "workoutLoads" : [
+      56.0546
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      74,
+      0,
+      0
+    ]
+  },
+  "2026-05-05" : {
+    "brief" : {
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "detail" : "Your HRV is 12 % below usual. Resting heart rate is 2 bpm above usual.",
+      "headline" : "In balance"
+    },
+    "consistency" : 72.5694,
+    "debtMinutes" : 92.9809,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
+      "detail" : "Your HRV is 12 % below usual. Resting heart rate is 2 bpm above usual.",
+      "headline" : "In balance"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 31.1882,
+    "loadIsEstimate" : true,
+    "needMinutes" : 474.3484,
+    "nextNeedMinutes" : 474.5962,
+    "pastBrief" : {
+      "detail" : "Your HRV is 12 % below usual. Resting heart rate is 2 bpm above usual.",
+      "headline" : "In balance"
+    },
+    "pulls" : {
+      "hrv" : -0.0984,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0529,
+      "sleep" : 0.0199
+    },
+    "recovery" : 49,
+    "sleepScore" : 92.9696,
+    "state" : "balanced",
+    "targetHigh" : 42.9552,
+    "targetLow" : 24.9552,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0167,
+    "workoutLoads" : [
+      28.7438
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      61,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-06" : {
+    "brief" : {
+      "action" : "A load of 31–49 suits you today.",
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "A steady day"
+    },
+    "consistency" : 55.3472,
+    "debtMinutes" : 53.0337,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 29.1754,
+    "loadIsEstimate" : true,
+    "needMinutes" : 474.5962,
+    "nextNeedMinutes" : 466.6067,
+    "pastBrief" : {
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : 0.0078,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0507,
+      "sleep" : 0.0375
+    },
+    "recovery" : 62,
+    "sleepScore" : 100,
+    "state" : "room",
+    "targetHigh" : 49.2354,
+    "targetLow" : 31.2354,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0472,
+    "workoutLoads" : [
+      26.7368
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      56,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-07" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "Resting heart rate is 2 bpm above usual. Your HRV is right where it usually is.",
+      "headline" : "A big day"
+    },
+    "consistency" : 81.1806,
+    "debtMinutes" : 19.0787,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
+      "detail" : "Resting heart rate is 2 bpm above usual. Your HRV is right where it usually is.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 61.7218,
+    "loadIsEstimate" : true,
+    "needMinutes" : 466.6067,
+    "nextNeedMinutes" : 459.8157,
+    "pastBrief" : {
+      "detail" : "Resting heart rate is 2 bpm above usual. Your HRV is right where it usually is.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : 0.009,
+      "respiratoryRate" : -0.0193,
+      "restingHR" : -0.0771,
+      "sleep" : 0.0375
+    },
+    "recovery" : 57,
+    "sleepScore" : 100,
+    "state" : "over",
+    "targetHigh" : 46.5551,
+    "targetLow" : 28.5551,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0657,
+    "workoutLoads" : [
+      59.7923
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      82,
+      0,
+      0
+    ]
+  },
+  "2026-05-08" : {
+    "brief" : {
+      "action" : "A load of 24–42 suits you today.",
+      "detail" : "Your HRV is 14 % below usual. Resting heart rate is 3 bpm above usual.",
+      "headline" : "Ease off today"
+    },
+    "consistency" : 85.4861,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Your HRV is 14 % below usual. Resting heart rate is 3 bpm above usual.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 3.3673,
+    "loadIsEstimate" : true,
+    "needMinutes" : 459.8157,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Your HRV is 14 % below usual. Resting heart rate is 3 bpm above usual.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : -0.1216,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0938,
+      "sleep" : 0.0375
+    },
+    "recovery" : 44,
+    "sleepScore" : 100,
+    "state" : "room",
+    "targetHigh" : 41.6903,
+    "targetLow" : 23.6903,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "high",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0257,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-09" : {
+    "brief" : {
+      "action" : "Keep today light and see how tomorrow looks.",
+      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "consistency" : 58.6806,
+    "debtMinutes" : 3,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "flagged" : [
+      "restingHR"
+    ],
+    "load" : 57.4291,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 456.6,
+    "pastBrief" : {
+      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "pulls" : {
+      "hrv" : -0.1307,
+      "respiratoryRate" : -0.0344,
+      "restingHR" : -0.1176,
+      "sleep" : 0.0359
+    },
+    "recovery" : 38,
+    "sleepScore" : 99.3421,
+    "state" : "over",
+    "targetHigh" : 37.2908,
+    "targetLow" : 19.2908,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "high",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0745,
+    "workoutLoads" : [
+      55.0671
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      72,
+      0,
+      0
+    ]
+  },
+  "2026-05-10" : {
+    "brief" : {
+      "action" : "Keep today light and see how tomorrow looks.",
+      "detail" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "consistency" : 69.3056,
+    "debtMinutes" : 11.55,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
+      "detail" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "flagged" : [
+      "hrv",
+      "restingHR",
+      "respiratoryRate"
+    ],
+    "load" : 2.6124,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456.6,
+    "nextNeedMinutes" : 458.31,
+    "pastBrief" : {
+      "detail" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "pulls" : {
+      "hrv" : -0.1719,
+      "respiratoryRate" : -0.065,
+      "restingHR" : -0.1192,
+      "sleep" : 0.0322
+    },
+    "recovery" : 30,
+    "sleepScore" : 97.8975,
+    "state" : "room",
+    "targetHigh" : 34.2783,
+    "targetLow" : 16.2783,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "low",
+      "respiratoryRate" : "high",
+      "restingHR" : "high",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0321,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-11" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
+      "headline" : "A big day"
+    },
+    "consistency" : 82.5694,
+    "debtMinutes" : 10.8175,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
+      "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 51.4535,
+    "loadIsEstimate" : true,
+    "needMinutes" : 458.31,
+    "nextNeedMinutes" : 458.1635,
+    "pastBrief" : {
+      "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : -0.0371,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0382,
+      "sleep" : 0.0357
+    },
+    "recovery" : 66,
+    "sleepScore" : 99.2778,
+    "state" : "over",
+    "targetHigh" : 50.6556,
+    "targetLow" : 32.6556,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0775,
+    "workoutLoads" : [
+      49.2256
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      61,
+      0,
+      0
+    ]
+  },
+  "2026-05-12" : {
+    "brief" : {
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "detail" : "Your HRV is 7 % below usual. Resting heart rate is 1 bpm above usual.",
+      "headline" : "In balance"
+    },
+    "consistency" : 80.2778,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Your HRV is 7 % below usual. Resting heart rate is 1 bpm above usual.",
+      "headline" : "In balance"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 30.8061,
+    "loadIsEstimate" : true,
+    "needMinutes" : 458.1635,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Your HRV is 7 % below usual. Resting heart rate is 1 bpm above usual.",
+      "headline" : "In balance"
+    },
+    "pulls" : {
+      "hrv" : -0.0596,
+      "respiratoryRate" : -0.0094,
+      "restingHR" : -0.0362,
+      "sleep" : 0.0375
+    },
+    "recovery" : 55,
+    "sleepScore" : 100,
+    "state" : "balanced",
+    "targetHigh" : 46.2648,
+    "targetLow" : 28.2648,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0219,
+    "workoutLoads" : [
+      27.9477
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      59,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-13" : {
+    "brief" : {
+      "action" : "A load of 33–51 suits you today.",
+      "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
+      "headline" : "Room to push"
+    },
+    "consistency" : 64.0278,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 31.29,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : -0.054,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0392,
+      "sleep" : 0.0375
+    },
+    "recovery" : 65,
+    "sleepScore" : 100,
+    "state" : "room",
+    "targetHigh" : 51.1103,
+    "targetLow" : 33.1103,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0232,
+    "workoutLoads" : [
+      28.3469
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      60,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-14" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "A big day"
+    },
+    "consistency" : 80.625,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 60.7547,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : -0.0024,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0373,
+      "sleep" : 0.0375
+    },
+    "recovery" : 62,
+    "sleepScore" : 100,
+    "state" : "over",
+    "targetHigh" : 49.5386,
+    "targetLow" : 31.5386,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0346,
+    "workoutLoads" : [
+      58.8888
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      80,
+      0,
+      0
+    ]
+  },
+  "2026-05-15" : {
+    "brief" : {
+      "action" : "A load of 30–48 suits you today.",
+      "detail" : "Your HRV is 5 % below usual. Resting heart rate is 1 bpm above usual.",
+      "headline" : "A steady day"
+    },
+    "consistency" : 90.2778,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Your HRV is 5 % below usual. Resting heart rate is 1 bpm above usual.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 3.7578,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Your HRV is 5 % below usual. Resting heart rate is 1 bpm above usual.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : -0.0479,
+      "respiratoryRate" : -0.0104,
+      "restingHR" : -0.0364,
+      "sleep" : 0.0375
+    },
+    "recovery" : 57,
+    "sleepScore" : 100,
+    "state" : "room",
+    "targetHigh" : 48.3015,
+    "targetLow" : 30.3015,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.998,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-16" : {
+    "brief" : {
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "headline" : "In balance"
+    },
+    "consistency" : 72.6389,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "headline" : "In balance"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 53.8718,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "headline" : "In balance"
+    },
+    "pulls" : {
+      "hrv" : 0.0938,
+      "respiratoryRate" : -0.0099,
+      "restingHR" : 0.0167,
+      "sleep" : 0.0375
+    },
+    "recovery" : 76,
+    "sleepScore" : 100,
+    "state" : "balanced",
+    "targetHigh" : 56.3849,
+    "targetLow" : 38.3849,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0337,
+    "workoutLoads" : [
+      51.9695
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      66,
+      0,
+      0
+    ]
+  },
+  "2026-05-17" : {
+    "brief" : {
+      "action" : "A load of 32–50 suits you today.",
+      "detail" : "You got the sleep you needed.",
+      "headline" : "A steady day"
+    },
+    "consistency" : 72.8472,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "You got the sleep you needed.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 3.0283,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "You got the sleep you needed.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : -0.0371,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0107,
+      "sleep" : 0.0375
+    },
+    "recovery" : 61,
+    "sleepScore" : 100,
+    "state" : "room",
+    "targetHigh" : 49.8908,
+    "targetLow" : 31.8908,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.9956,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-18" : {
+    "brief" : {
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "detail" : "Your HRV is 19 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "consistency" : 85.0694,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Your HRV is 19 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 54.9455,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Your HRV is 19 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "pulls" : {
+      "hrv" : 0.1336,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0653,
+      "sleep" : 0.0375
+    },
+    "recovery" : 86,
+    "sleepScore" : 100,
+    "state" : "balanced",
+    "targetHigh" : 62.5093,
+    "targetLow" : 44.5093,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.9974,
+    "workoutLoads" : [
+      53.025
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      68,
+      0,
+      0
+    ]
+  },
+  "2026-05-19" : {
+    "brief" : {
+      "action" : "A load of 42–60 suits you today.",
+      "detail" : "Your HRV is 13 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "Room to push"
+    },
+    "consistency" : 86.9444,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Your HRV is 13 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 27.9522,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Your HRV is 13 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : 0.0981,
+      "respiratoryRate" : -0.0105,
+      "restingHR" : 0.0635,
+      "sleep" : 0.0375
+    },
+    "recovery" : 81,
+    "sleepScore" : 100,
+    "state" : "room",
+    "targetHigh" : 60.117,
+    "targetLow" : 42.117,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0096,
+    "workoutLoads" : [
+      25.5055
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      53,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-21" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "You slept 6 h 59 min, 37 min short of your need. Resting heart rate is 1 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "consistency" : 84.0278,
+    "debtMinutes" : 37,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "You slept 6 h 59 min, 37 min short of your need. Resting heart rate is 1 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 59.031,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 463.4,
+    "pastBrief" : {
+      "detail" : "You slept 6 h 59 min, 37 min short of your need. Resting heart rate is 1 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : -0.0015,
+      "respiratoryRate" : -0.0098,
+      "restingHR" : 0.0136,
+      "sleep" : 0.0172
+    },
+    "recovery" : 64,
+    "sleepScore" : 91.886,
+    "state" : "over",
+    "targetHigh" : 51.5915,
+    "targetLow" : 33.5915,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.9957,
+    "workoutLoads" : [
+      57.0204
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      76,
+      0,
+      0
+    ]
+  },
+  "2026-05-22" : {
+    "brief" : {
+      "action" : "A load of 38–56 suits you today.",
+      "detail" : "Resting heart rate is 2 bpm below usual. You slept 7 h 23 min, 20 min short of your need.",
+      "headline" : "Room to push"
+    },
+    "consistency" : 92.2917,
+    "debtMinutes" : 44.45,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "Resting heart rate is 2 bpm below usual. You slept 7 h 23 min, 20 min short of your need.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 3.427,
+    "loadIsEstimate" : true,
+    "needMinutes" : 463.4,
+    "nextNeedMinutes" : 464.89,
+    "pastBrief" : {
+      "detail" : "Resting heart rate is 2 bpm below usual. You slept 7 h 23 min, 20 min short of your need.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : 0.0103,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0396,
+      "sleep" : 0.0265
+    },
+    "recovery" : 70,
+    "sleepScore" : 95.5978,
+    "state" : "room",
+    "targetHigh" : 56.1891,
+    "targetLow" : 38.1891,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0762,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-23" : {
+    "brief" : {
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "detail" : "Your HRV is 25 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "consistency" : 86.3194,
+    "debtMinutes" : 14.7825,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
+      "detail" : "Your HRV is 25 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 53.9626,
+    "loadIsEstimate" : true,
+    "needMinutes" : 464.89,
+    "nextNeedMinutes" : 458.9565,
+    "pastBrief" : {
+      "detail" : "Your HRV is 25 % above usual. Resting heart rate is 3 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "pulls" : {
+      "hrv" : 0.1514,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0792,
+      "sleep" : 0.0375
+    },
+    "recovery" : 89,
+    "sleepScore" : 100,
+    "state" : "balanced",
+    "targetHigh" : 62.7687,
+    "targetLow" : 44.7687,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "high",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.8949,
+    "workoutLoads" : [
+      51.9695
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      66,
+      0,
+      0
+    ]
+  },
+  "2026-05-24" : {
+    "brief" : {
+      "detail" : "Your day starts here once your band has synced.",
+      "headline" : "Waiting for last night"
+    },
+    "debtMinutes" : 14.7825,
+    "eveningBrief" : {
+      "detail" : "Your day starts here once your band has synced.",
+      "headline" : "Waiting for last night"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 2.647,
+    "loadIsEstimate" : true,
+    "needMinutes" : 458.9565,
+    "nextNeedMinutes" : 458.9565,
+    "pastBrief" : {
+      "detail" : "Your band didn’t record this night.",
+      "headline" : "No sleep recorded"
+    },
+    "pulls" : {
+
+    },
+    "sleepScore" : 0,
+    "state" : "unknown",
+    "targetHigh" : 43.6846,
+    "targetLow" : 25.6846,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "missing",
+      "respiratoryRate" : "normal",
+      "restingHR" : "missing",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0553,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-25" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12 % above usual.",
+      "headline" : "A big day"
+    },
+    "consistency" : 76.3889,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12 % above usual.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 61.6422,
+    "loadIsEstimate" : true,
+    "needMinutes" : 458.9565,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12 % above usual.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : 0.0925,
+      "respiratoryRate" : -0.0095,
+      "restingHR" : 0.1035,
+      "sleep" : 0.0375
+    },
+    "recovery" : 85,
+    "sleepScore" : 100,
+    "state" : "over",
+    "targetHigh" : 60.6787,
+    "targetLow" : 42.6787,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "low",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.8925,
+    "workoutLoads" : [
+      59.7923
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      82,
+      0,
+      0
+    ]
+  },
+  "2026-05-26" : {
+    "brief" : {
+      "action" : "A load of 37–55 suits you today.",
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "Room to push"
+    },
+    "consistency" : 83.5417,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 30.5856,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : 0.0138,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0085,
+      "sleep" : 0.0375
+    },
+    "recovery" : 68,
+    "sleepScore" : 100,
+    "state" : "room",
+    "targetHigh" : 55.0701,
+    "targetLow" : 37.0701,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.079,
+    "workoutLoads" : [
+      27.9477
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      59,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-27" : {
+    "brief" : {
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "detail" : "Your HRV is 18 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "consistency" : 81.8056,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Your HRV is 18 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 54.274,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Your HRV is 18 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "pulls" : {
+      "hrv" : 0.1234,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0556,
+      "sleep" : 0.0375
+    },
+    "recovery" : 84,
+    "sleepScore" : 100,
+    "state" : "balanced",
+    "targetHigh" : 61.824,
+    "targetLow" : 43.824,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0094,
+    "workoutLoads" : [
+      52.5002
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      67,
+      0,
+      0
+    ]
+  },
+  "2026-05-28" : {
+    "brief" : {
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "detail" : "Resting heart rate is 3 bpm below usual. You slept 7 h 13 min, 23 min short of your need.",
+      "headline" : "In balance"
+    },
+    "consistency" : 84.375,
+    "debtMinutes" : 23,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
+      "detail" : "Resting heart rate is 3 bpm below usual. You slept 7 h 13 min, 23 min short of your need.",
+      "headline" : "In balance"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 58.8502,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 460.6,
+    "pastBrief" : {
+      "detail" : "Resting heart rate is 3 bpm below usual. You slept 7 h 13 min, 23 min short of your need.",
+      "headline" : "In balance"
+    },
+    "pulls" : {
+      "respiratoryRate" : 0,
+      "restingHR" : 0.122,
+      "sleep" : 0.0415
+    },
+    "recovery" : 87,
+    "sleepScore" : 94.9561,
+    "state" : "balanced",
+    "targetHigh" : 65.0327,
+    "targetLow" : 47.0327,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "missing",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0867,
+    "workoutLoads" : [
+      57.0204
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      76,
+      0,
+      0
+    ]
+  },
+  "2026-05-29" : {
+    "brief" : {
+      "action" : "A load of 45–63 suits you today.",
+      "detail" : "Your HRV is 16 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "Room to push"
+    },
+    "consistency" : 86.3889,
+    "debtMinutes" : 22.55,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
+      "detail" : "Your HRV is 16 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 3.512,
+    "loadIsEstimate" : true,
+    "needMinutes" : 460.6,
+    "nextNeedMinutes" : 460.51,
+    "pastBrief" : {
+      "detail" : "Your HRV is 16 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : 0.1084,
+      "respiratoryRate" : -0.0099,
+      "restingHR" : 0.0503,
+      "sleep" : 0.0334
+    },
+    "recovery" : 80,
+    "sleepScore" : 98.35,
+    "state" : "room",
+    "targetHigh" : 63.1059,
+    "targetLow" : 45.1059,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0511,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-05-30" : {
+    "brief" : {
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "detail" : "Your HRV is 15 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "consistency" : 52.1528,
+    "debtMinutes" : 47.1675,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "Your HRV is 15 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 54.7293,
+    "loadIsEstimate" : true,
+    "needMinutes" : 460.51,
+    "nextNeedMinutes" : 465.4335,
+    "pastBrief" : {
+      "detail" : "Your HRV is 15 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "pulls" : {
+      "hrv" : 0.1171,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0517,
+      "sleep" : 0.0199
+    },
+    "recovery" : 81,
+    "sleepScore" : 92.9404,
+    "state" : "balanced",
+    "targetHigh" : 60.6012,
+    "targetLow" : 42.6012,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.1135,
+    "workoutLoads" : [
+      52.5002
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      67,
+      0,
+      0
+    ]
+  },
+  "2026-05-31" : {
+    "brief" : {
+      "action" : "Keep today light and see how tomorrow looks.",
+      "detail" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "consistency" : 63.9583,
+    "debtMinutes" : 87.0924,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
+      "detail" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "flagged" : [
+      "hrv",
+      "skinTemp"
+    ],
+    "load" : 2.682,
+    "loadIsEstimate" : true,
+    "needMinutes" : 465.4335,
+    "nextNeedMinutes" : 473.4185,
+    "pastBrief" : {
+      "detail" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "pulls" : {
+      "hrv" : -0.1817,
+      "respiratoryRate" : -0.0312,
+      "restingHR" : -0.0855,
+      "sleep" : 0.0072
+    },
+    "recovery" : 28,
+    "sleepScore" : 87.8751,
+    "state" : "room",
+    "targetHigh" : 34.8465,
+    "targetLow" : 16.8465,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "low",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "high",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0595,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-06-01" : {
+    "brief" : {
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "detail" : "Your HRV is 23 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "consistency" : 68.5417,
+    "debtMinutes" : 84.0285,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
+      "detail" : "Your HRV is 23 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 54.6979,
+    "loadIsEstimate" : true,
+    "needMinutes" : 473.4185,
+    "nextNeedMinutes" : 472.8057,
+    "pastBrief" : {
+      "detail" : "Your HRV is 23 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "In balance"
+    },
+    "pulls" : {
+      "hrv" : 0.1426,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0526,
+      "sleep" : 0.023
+    },
+    "recovery" : 84,
+    "sleepScore" : 94.2084,
+    "state" : "balanced",
+    "targetHigh" : 61.8904,
+    "targetLow" : 43.8904,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "high",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.122,
+    "workoutLoads" : [
+      52.5002
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      67,
+      0,
+      0
+    ]
+  },
+  "2026-06-02" : {
+    "brief" : {
+      "action" : "Keep today light and see how tomorrow looks.",
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "consistency" : 70.9028,
+    "debtMinutes" : 43.4242,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "flagged" : [
+      "hrv",
+      "restingHR",
+      "respiratoryRate",
+      "skinTemp"
+    ],
+    "load" : 30.3807,
+    "loadIsEstimate" : true,
+    "needMinutes" : 472.8057,
+    "nextNeedMinutes" : 464.6848,
+    "pastBrief" : {
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "pulls" : {
+      "hrv" : -0.1995,
+      "respiratoryRate" : -0.065,
+      "restingHR" : -0.1229,
+      "sleep" : 0.0375
+    },
+    "recovery" : 22,
+    "sleepScore" : 100,
+    "state" : "balanced",
+    "targetHigh" : 31.5326,
+    "targetLow" : 13.5326,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "low",
+      "respiratoryRate" : "high",
+      "restingHR" : "high",
+      "skinTemp" : "high",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0358,
+    "workoutLoads" : [
+      27.5463
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      58,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-06-03" : {
+    "brief" : {
+      "action" : "Keep today light and see how tomorrow looks.",
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "consistency" : 69.7917,
+    "debtMinutes" : 69.9106,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 50 min.",
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "flagged" : [
+      "hrv",
+      "restingHR",
+      "respiratoryRate",
+      "skinTemp"
+    ],
+    "load" : 29.9568,
+    "loadIsEstimate" : true,
+    "needMinutes" : 464.6848,
+    "nextNeedMinutes" : 469.9821,
+    "pastBrief" : {
+      "detail" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or a cold coming on can do that.",
+      "headline" : "Not your usual night"
+    },
+    "pulls" : {
+      "hrv" : -0.1949,
+      "respiratoryRate" : -0.065,
+      "restingHR" : -0.1185,
+      "sleep" : 0.0151
+    },
+    "recovery" : 21,
+    "sleepScore" : 91.0294,
+    "state" : "balanced",
+    "targetHigh" : 30.3883,
+    "targetLow" : 12.3883,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "low",
+      "respiratoryRate" : "high",
+      "restingHR" : "high",
+      "skinTemp" : "high",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0644,
+    "workoutLoads" : [
+      27.1426
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      57,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-06-04" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "consistency" : 81.7361,
+    "debtMinutes" : 42.424,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 58.9302,
+    "loadIsEstimate" : true,
+    "needMinutes" : 469.9821,
+    "nextNeedMinutes" : 464.4848,
+    "pastBrief" : {
+      "detail" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : -0.0066,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0326,
+      "sleep" : 0.0375
+    },
+    "recovery" : 69,
+    "sleepScore" : 100,
+    "state" : "over",
+    "targetHigh" : 55.3695,
+    "targetLow" : 37.3695,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.9658,
+    "workoutLoads" : [
+      57.0204
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      76,
+      0,
+      0
+    ]
+  },
+  "2026-06-05" : {
+    "brief" : {
+      "action" : "A load of 33–51 suits you today.",
+      "detail" : "You got the sleep you needed. Resting heart rate is at your usual 57.",
+      "headline" : "A steady day"
+    },
+    "consistency" : 88.4028,
+    "debtMinutes" : 12.0604,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
+      "detail" : "You got the sleep you needed. Resting heart rate is at your usual 57.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 3.1726,
+    "loadIsEstimate" : true,
+    "needMinutes" : 464.4848,
+    "nextNeedMinutes" : 458.4121,
+    "pastBrief" : {
+      "detail" : "You got the sleep you needed. Resting heart rate is at your usual 57.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : -0.0076,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0006,
+      "sleep" : 0.0375
+    },
+    "recovery" : 58,
+    "sleepScore" : 100,
+    "state" : "room",
+    "targetHigh" : 50.8818,
+    "targetLow" : 32.8818,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "low"
+    },
+    "weekRatio" : 0.9374,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-06-06" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "Your HRV is 17 % below usual. Resting heart rate is 2 bpm above usual.",
+      "headline" : "A big day"
+    },
+    "consistency" : 45.0694,
+    "debtMinutes" : 44.2514,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "Your HRV is 17 % below usual. Resting heart rate is 2 bpm above usual.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 55.4283,
+    "loadIsEstimate" : true,
+    "needMinutes" : 458.4121,
+    "nextNeedMinutes" : 464.8503,
+    "pastBrief" : {
+      "detail" : "Your HRV is 17 % below usual. Resting heart rate is 2 bpm above usual.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : -0.0789,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0332,
+      "sleep" : 0.0176
+    },
+    "recovery" : 53,
+    "sleepScore" : 92.0569,
+    "state" : "over",
+    "targetHigh" : 45.9074,
+    "targetLow" : 27.9074,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.9941,
+    "workoutLoads" : [
+      53.5441
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      69,
+      0,
+      0
+    ]
+  },
+  "2026-06-07" : {
+    "brief" : {
+      "action" : "A load of 23–41 suits you today.",
+      "detail" : "Your HRV is 34 % below usual. Resting heart rate is 6 bpm above usual.",
+      "headline" : "Ease off today"
+    },
+    "consistency" : 63.0556,
+    "debtMinutes" : 65.6136,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 50 min.",
+      "detail" : "Your HRV is 34 % below usual. Resting heart rate is 6 bpm above usual.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 3.0274,
+    "loadIsEstimate" : true,
+    "needMinutes" : 464.8503,
+    "nextNeedMinutes" : 469.1227,
+    "pastBrief" : {
+      "detail" : "Your HRV is 34 % below usual. Resting heart rate is 6 bpm above usual.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : -0.1467,
+      "respiratoryRate" : -0.0142,
+      "restingHR" : -0.0833,
+      "sleep" : 0.0177
+    },
+    "recovery" : 40,
+    "sleepScore" : 92.0727,
+    "state" : "room",
+    "targetHigh" : 41.0082,
+    "targetLow" : 23.0082,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "low",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.945,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-06-08" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "consistency" : 72.9167,
+    "debtMinutes" : 22.7716,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
+      "detail" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 58.6381,
+    "loadIsEstimate" : true,
+    "needMinutes" : 469.1227,
+    "nextNeedMinutes" : 460.5543,
+    "pastBrief" : {
+      "detail" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : 0,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.036,
+      "sleep" : 0.0375
+    },
+    "recovery" : 70,
+    "sleepScore" : 100,
+    "state" : "over",
+    "targetHigh" : 54.3894,
+    "targetLow" : 36.3894,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "calibrating",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.001,
+    "workoutLoads" : [
+      56.5402
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      75,
+      0,
+      0
+    ]
+  },
+  "2026-06-09" : {
+    "brief" : {
+      "action" : "A load of 36–54 suits you today.",
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "A steady day"
+    },
+    "consistency" : 71.0417,
+    "debtMinutes" : 28.3559,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 31.5141,
+    "loadIsEstimate" : true,
+    "needMinutes" : 460.5543,
+    "nextNeedMinutes" : 461.6712,
+    "pastBrief" : {
+      "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : -0.0021,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0135,
+      "sleep" : 0.0301
+    },
+    "recovery" : 64,
+    "sleepScore" : 97.057,
+    "state" : "room",
+    "targetHigh" : 53.8846,
+    "targetLow" : 35.8846,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.9606,
+    "workoutLoads" : [
+      29.1386
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      62,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-06-10" : {
+    "brief" : {
+      "action" : "A load of 40–58 suits you today.",
+      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "headline" : "Room to push"
+    },
+    "consistency" : 71.0417,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 29.9786,
+    "loadIsEstimate" : true,
+    "needMinutes" : 461.6712,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : 0.0505,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0184,
+      "sleep" : 0.0375
+    },
+    "recovery" : 73,
+    "sleepScore" : 100,
+    "state" : "room",
+    "targetHigh" : 57.7002,
+    "targetLow" : 39.7002,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.9848,
+    "workoutLoads" : [
+      27.1426
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      57,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-06-11" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "Your HRV is 20 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "consistency" : 79.0972,
+    "debtMinutes" : 28,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
+      "detail" : "Your HRV is 20 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 60.3874,
+    "loadIsEstimate" : true,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 461.6,
+    "pastBrief" : {
+      "detail" : "Your HRV is 20 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : 0.0758,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0316,
+      "sleep" : 0.0221
+    },
+    "recovery" : 75,
+    "sleepScore" : 93.8596,
+    "state" : "over",
+    "targetHigh" : 58.7054,
+    "targetLow" : 40.7054,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.9858,
+    "workoutLoads" : [
+      58.4294
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      79,
+      0,
+      0
+    ]
+  },
+  "2026-06-12" : {
+    "brief" : {
+      "action" : "A load of 40–58 suits you today.",
+      "detail" : "Your HRV is 14 % above usual. You got the sleep you needed.",
+      "headline" : "Room to push"
+    },
+    "consistency" : 76.9444,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "Your HRV is 14 % above usual. You got the sleep you needed.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 3.17,
+    "loadIsEstimate" : true,
+    "needMinutes" : 461.6,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "Your HRV is 14 % above usual. You got the sleep you needed.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : 0.0549,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0065,
+      "sleep" : 0.0375
+    },
+    "recovery" : 71,
+    "sleepScore" : 100,
+    "state" : "room",
+    "targetHigh" : 58.0311,
+    "targetLow" : 40.0311,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 0.963,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-06-13" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "You got the sleep you needed. Your HRV is 6 % above usual.",
+      "headline" : "A big day"
+    },
+    "consistency" : 60.5556,
+    "debtMinutes" : 0,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
+      "detail" : "You got the sleep you needed. Your HRV is 6 % above usual.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 74.7301,
+    "loadIsEstimate" : false,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 456,
+    "pastBrief" : {
+      "detail" : "You got the sleep you needed. Your HRV is 6 % above usual.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : 0.027,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0123,
+      "sleep" : 0.0375
+    },
+    "recovery" : 70,
+    "sleepScore" : 100,
+    "state" : "over",
+    "targetHigh" : 54.7159,
+    "targetLow" : 36.7159,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0215,
+    "workoutLoads" : [
+      64.2993
+    ],
+    "zoneMinutes" : [
+      238,
+      40,
+      4,
+      26,
+      40,
+      0
+    ]
+  },
+  "2026-06-14" : {
+    "brief" : {
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14 % below usual.",
+      "headline" : "In balance"
+    },
+    "consistency" : 61.9444,
+    "debtMinutes" : 40,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14 % below usual.",
+      "headline" : "In balance"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 29.7657,
+    "loadIsEstimate" : false,
+    "needMinutes" : 456,
+    "nextNeedMinutes" : 464,
+    "pastBrief" : {
+      "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14 % below usual.",
+      "headline" : "In balance"
+    },
+    "pulls" : {
+      "hrv" : -0.064,
+      "respiratoryRate" : 0,
+      "restingHR" : -0.0802,
+      "sleep" : 0.0156
+    },
+    "recovery" : 49,
+    "sleepScore" : 91.2281,
+    "state" : "balanced",
+    "targetHigh" : 46.6723,
+    "targetLow" : 28.6723,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.0261,
+    "workoutLoads" : [
+
+    ],
+    "zoneMinutes" : [
+      270,
+      24,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-06-15" : {
+    "brief" : {
+      "action" : "You’re past today’s range. An early night will help most.",
+      "detail" : "Your HRV is 11 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "consistency" : 69.375,
+    "debtMinutes" : 66,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 50 min.",
+      "detail" : "Your HRV is 11 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 72.7468,
+    "loadIsEstimate" : false,
+    "needMinutes" : 464,
+    "nextNeedMinutes" : 469.2,
+    "pastBrief" : {
+      "detail" : "Your HRV is 11 % above usual. Resting heart rate is 2 bpm below usual.",
+      "headline" : "A big day"
+    },
+    "pulls" : {
+      "hrv" : 0.044,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0315,
+      "sleep" : 0.0159
+    },
+    "recovery" : 71,
+    "sleepScore" : 91.3793,
+    "state" : "over",
+    "targetHigh" : 57.5085,
+    "targetLow" : 39.5085,
+    "trend" : "building",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.1585,
+    "workoutLoads" : [
+      55.7115
+    ],
+    "zoneMinutes" : [
+      354,
+      46,
+      4,
+      48,
+      14,
+      0
+    ]
+  },
+  "2026-06-16" : {
+    "brief" : {
+      "action" : "A load of 42–60 suits you today.",
+      "detail" : "Your HRV is 12 % above usual. You slept 7 h 4 min, 45 min short of your need.",
+      "headline" : "Room to push"
+    },
+    "consistency" : 74.1667,
+    "debtMinutes" : 88.1,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
+      "detail" : "Your HRV is 12 % above usual. You slept 7 h 4 min, 45 min short of your need.",
+      "headline" : "An easy day"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 33.7087,
+    "loadIsEstimate" : false,
+    "needMinutes" : 469.2,
+    "nextNeedMinutes" : 473.62,
+    "pastBrief" : {
+      "detail" : "Your HRV is 12 % above usual. You slept 7 h 4 min, 45 min short of your need.",
+      "headline" : "An easy day"
+    },
+    "pulls" : {
+      "hrv" : 0.0497,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0131,
+      "sleep" : 0.0134
+    },
+    "recovery" : 70,
+    "sleepScore" : 90.3666,
+    "state" : "room",
+    "targetHigh" : 60.3369,
+    "targetLow" : 42.3369,
+    "trend" : "steady",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.1356,
+    "workoutLoads" : [
+      21.6861
+    ],
+    "zoneMinutes" : [
+      140,
+      10,
+      42,
+      0,
+      0,
+      0
+    ]
+  },
+  "2026-06-17" : {
+    "brief" : {
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "detail" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed.",
+      "headline" : "In balance"
+    },
+    "consistency" : 65,
+    "debtMinutes" : 51.885,
+    "eveningBrief" : {
+      "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
+      "detail" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed.",
+      "headline" : "In balance"
+    },
+    "flagged" : [
+
+    ],
+    "load" : 53.6472,
+    "loadIsEstimate" : false,
+    "needMinutes" : 473.62,
+    "nextNeedMinutes" : 466.377,
+    "pastBrief" : {
+      "detail" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed.",
+      "headline" : "In balance"
+    },
+    "pulls" : {
+      "hrv" : 0.0281,
+      "respiratoryRate" : 0,
+      "restingHR" : 0.0445,
+      "sleep" : 0.0375
+    },
+    "recovery" : 73,
+    "sleepScore" : 100,
+    "state" : "balanced",
+    "targetHigh" : 60.9901,
+    "targetLow" : 42.9901,
+    "trend" : "building",
+    "vitals" : {
+      "hrv" : "normal",
+      "respiratoryRate" : "normal",
+      "restingHR" : "normal",
+      "skinTemp" : "normal",
+      "spo2" : "normal"
+    },
+    "weekRatio" : 1.1671,
+    "workoutLoads" : [
+      37.2911
+    ],
+    "zoneMinutes" : [
+      174,
+      54,
+      22,
+      30,
+      0,
+      0
+    ]
+  }
+}

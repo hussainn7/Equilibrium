@@ -1,12 +1,14 @@
 import Foundation
 
-/// Hilfsfunktionen für Kalendertag-Schlüssel im Format "yyyy-MM-dd" (lokale Zeitzone).
+/// Calendar days are identified by a "yyyy-MM-dd" string everywhere in the app.
+/// Strings sort chronologically, survive JSON, and never drift with time zones.
 public enum DayKey {
     private static let formatter: DateFormatter = {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
+        f.calendar = Calendar(identifier: .gregorian)
         f.dateFormat = "yyyy-MM-dd"
-        f.timeZone = TimeZone.current
+        f.timeZone = .autoupdatingCurrent
         return f
     }()
 
@@ -14,7 +16,7 @@ public enum DayKey {
         formatter.string(from: date)
     }
 
-    /// Returns midnight (local) of the day.
+    /// Local midnight at the start of the day.
     public static func date(from key: String) -> Date? {
         formatter.date(from: key)
     }
@@ -31,30 +33,26 @@ public enum DayKey {
         return string(from: shifted)
     }
 
-    /// All days from `from` to `to` (inclusive), chronologically.
+    /// Every day from `from` to `to`, both included, oldest first.
     public static func keys(from: String, to: String) -> [String] {
-        guard var current = date(from: from), let endDate = date(from: to), current <= endDate else {
-            return []
-        }
+        guard var current = date(from: from), let end = date(from: to), current <= end else { return [] }
         var result: [String] = []
-        let calendar = Calendar.current
-        while current <= endDate {
+        while current <= end {
             result.append(string(from: current))
-            guard let next = calendar.date(byAdding: .day, value: 1, to: current) else { break }
+            guard let next = Calendar.current.date(byAdding: .day, value: 1, to: current) else { break }
             current = next
         }
         return result
     }
 
-    /// Ordnet einen nächtlichen Messzeitpunkt dem Aufwach-Tag zu:
-    /// Samples zwischen 18:00 und Mitternacht zählen zum Folgetag.
-    public static func nightKey(for sampleTime: Date) -> String {
-        string(from: sampleTime.addingTimeInterval(6 * 3600))
+    /// The last `count` days ending at `key`, oldest first.
+    public static func last(_ count: Int, endingAt key: String) -> [String] {
+        keys(from: addDays(key, -(count - 1)), to: key)
     }
 
-    /// Number of days between two keys (b - a).
+    /// Whole days from `a` to `b`.
     public static func distance(from a: String, to b: String) -> Int? {
-        guard let da = date(from: a), let db = date(from: b) else { return nil }
-        return Calendar.current.dateComponents([.day], from: da, to: db).day
+        guard let start = date(from: a), let end = date(from: b) else { return nil }
+        return Calendar.current.dateComponents([.day], from: start, to: end).day
     }
 }
