@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exports on their way to another app. Nothing else can be handed out. -->
+<paths>
+    <cache-path name="exports" path="exports/" />
+</paths>
