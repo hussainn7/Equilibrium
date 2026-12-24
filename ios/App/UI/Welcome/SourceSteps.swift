@@ -41,6 +41,7 @@ struct HealthSteps: View {
 struct GoogleSteps: View {
     @Binding var clientID: String
     let submit: () -> Void
+    @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.openURL) private var openURL
 
     static let guide = URL(string: "https://github.com/hussainn7/Equilibrium/blob/main/docs/FITBIT.md#iphone-add-hrv-and-skin-temperature")
@@ -57,7 +58,7 @@ struct GoogleSteps: View {
                         Button("Open the guide") { openURL(url) }.buttonStyle(QuietButtonStyle())
                     }
                     EntryField(
-                        label: "Client ID", example: "123-abc.apps.googleusercontent.com", text: $clientID,
+                        label: "Client ID", example: textSize.isAccessibilitySize ? "123-abc.apps…" : "123-abc.apps.googleusercontent.com", text: $clientID,
                         onPaste: {}, onSubmit: submit
                     )
                     .keyboardType(.URL)

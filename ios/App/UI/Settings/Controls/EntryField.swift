@@ -14,11 +14,14 @@ struct EntryField: View {
     var onSubmit: () -> Void = {}
 
     @FocusState private var isFocused: Bool
+    /// A new field after each return, because the old one keeps the height of the line break.
+    @State private var edition = 0
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(label).type(.label).foregroundStyle(Palette.ink2).accessibilityHidden(true)
-            HStack(spacing: 4) {
+            layout {
                 field
                     .type(.row)
                     .foregroundStyle(Palette.ink)
@@ -48,6 +51,13 @@ struct EntryField: View {
         }
     }
 
+    /// Very large letters need the whole width, so the button goes below them.
+    private var layout: AnyLayout {
+        onPaste != nil && text.isEmpty && textSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 4))
+    }
+
     @ViewBuilder private var field: some View {
         let prompt = Text(example).foregroundStyle(Palette.ink2)
         if isSecret {
@@ -56,13 +66,16 @@ struct EntryField: View {
             TextField(label, text: $text, prompt: prompt, axis: .vertical)
                 .lineLimit(1...6)
                 .padding(.vertical, 13)
-                .onChange(of: text) { _, new in
+                .onChange(of: text) { old, new in
                     // Return ends the entry here too, instead of starting a new line.
                     guard new.contains("\n") else { return }
                     text = new.replacingOccurrences(of: "\n", with: " ").trimmingCharacters(in: .whitespaces)
+                    guard new.count == old.count + 1 else { return } // Pasted, not pressed.
                     isFocused = false
+                    edition += 1
                     onSubmit()
                 }
+                .id(edition)
         } else {
             TextField(label, text: $text, prompt: prompt)
         }

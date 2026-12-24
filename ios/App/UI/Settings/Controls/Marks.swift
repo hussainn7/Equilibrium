@@ -65,6 +65,7 @@ struct Notice: View {
         Text(text)
             .type(.row)
             .foregroundStyle(Palette.ink)
+            .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.leading, 14)
             .overlay(alignment: .leading) { Palette.ink.frame(width: 2.4) }

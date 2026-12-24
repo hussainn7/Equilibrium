@@ -12,14 +12,27 @@ struct HandoffPage: View {
     @State private var wasCopied = false
 
     private static let fallback = "What stands out in my numbers?"
+    private static let field = "question"
 
     var body: some View {
+        ScrollViewReader { reader in
+            page
+                .scrollDismissesKeyboard(.interactively)
+                .onChange(of: question) {
+                    wasCopied = false
+                    // Keeps the last line above the keyboard while the field grows.
+                    Task { reader.scrollTo(Self.field) }
+                }
+        }
+    }
+
+    private var page: some View {
         DetailScreen(title: "Ask in another app") {
             Opening("Use the assistant you have", "Any plan works, also a free one. " + (canFillIn ? "\(name) opens with your question and your numbers filled in." : "You copy your question and your numbers here and paste them into \(name)."))
             EngravedRule()
             VStack(alignment: .leading, spacing: 18) {
                 Choices(options: Handoff.allCases.map { ($0, name($0)) }, selection: $app)
-                EntryField(label: "Your question", example: Self.fallback, text: $question, isLong: true)
+                EntryField(label: "Your question", example: Self.fallback, text: $question, isLong: true).id(Self.field)
             }
             .padding(.horizontal, margin)
             .padding(.vertical, 22)
@@ -38,8 +51,6 @@ struct HandoffPage: View {
                 .padding(.vertical, 20)
             }
         }
-        .scrollDismissesKeyboard(.interactively)
-        .onChange(of: question) { wasCopied = false }
     }
 
     private var prompt: String? {
