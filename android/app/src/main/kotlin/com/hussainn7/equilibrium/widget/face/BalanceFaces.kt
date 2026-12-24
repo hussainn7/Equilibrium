@@ -85,13 +85,13 @@ class BalanceStrip(private val reading: Reading) : Face {
         housing()
         val left = 18f
         val most = width * 0.46f - left
-        val verdict = pen.fit(reading.headline, 18f, 600, colors.ink, most, height * 0.42f, maxLines = 2)
+        val verdict = pen.fit(reading.headline, 18f, 600, colors.ink, most, height * 0.37f, maxLines = 2)
         val (range, time) = rangeAndTime(reading, 14f, 13f, most)
         val hasNote = reading.time.isNotEmpty()
         val note = maxOf(range.height, time.height)
-        val top = (height - verdict.height - if (hasNote) 9 + note else 0f) / 2
+        val top = (height - verdict.height - if (hasNote) 10 + note else 0f) / 2
         verdict.under(left, top)
-        val foot = top + verdict.height + 9 + note
+        val foot = top + verdict.height + 10 + note
         range.under(left, foot - range.height)
         val timeLeft = left + if (reading.range.isEmpty()) 0f else range.width + GAP
         if (hasNote) time.under(timeLeft, foot - time.height)
