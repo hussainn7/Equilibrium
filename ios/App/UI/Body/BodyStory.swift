@@ -21,6 +21,8 @@ struct BodyStory {
 
     let headline: String
     let detail: String
+    /// What the headline is about, so it can be the first thing drawn.
+    let leading: BodyValue?
     let rows: [Row]
     /// "September", once there is something to look back on.
     let thenName: String?
@@ -44,7 +46,7 @@ struct BodyStory {
         }
         let name = past.flatMap { DayKey.date(from: $0[$0.count / 2].day)?.formatted(.dateTime.month(.wide)) }
         thenName = rows.contains { $0.then != nil } ? name : nil
-        (headline, detail) = Self.lead(rows, since: thenName)
+        (headline, detail, leading) = Self.lead(rows, since: thenName)
 
         let isEarly = history.days.count < 35
         points = isEarly ? history.last(30) : history.weeks
@@ -75,23 +77,24 @@ struct BodyStory {
     // MARK: Sentences
 
     /// The biggest change first, the next one behind it.
-    static func lead(_ rows: [Row], since month: String?) -> (headline: String, detail: String) {
+    static func lead(_ rows: [Row], since month: String?) -> (headline: String, detail: String, value: BodyValue?) {
         guard !rows.isEmpty else {
-            return ("Nothing here yet", "This page shows what changes slowly: your heart at rest, fitness, and the hours you keep.")
+            return ("Nothing here yet", "This page shows what changes slowly: your heart at rest, fitness, and the hours you keep.", nil)
         }
         guard let month else {
-            return ("Your first weeks", "After about ten weeks, this page compares you with how you started.")
+            return ("Your first weeks", "After about ten weeks, this page compares you with how you started.", nil)
         }
         let changes = rows.compactMap { row in weight(row).map { (row: row, weight: $0) } }
             .filter { $0.weight >= 1 }.sorted { $0.weight > $1.weight }.map(\.row)
         guard let first = changes.first else {
-            return ("Much the same as in \(month)", "Nothing on this page has moved far since then.")
+            return ("Much the same as in \(month)", "Nothing on this page has moved far since then.", nil)
         }
         // Distance follows steps, so it isn't news of its own.
         let next = changes.dropFirst().first { !(first.value.isAmount && $0.value.isAmount) }
         return (
             "\(clause(first)) than in \(month)",
-            sentence(first) + (next.map { " \(clause($0)), \(numbers($0))." } ?? "")
+            sentence(first) + (next.map { " \(clause($0)), \(numbers($0))." } ?? ""),
+            first.value
         )
     }
 

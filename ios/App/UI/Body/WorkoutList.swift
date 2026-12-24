@@ -13,8 +13,15 @@ struct WorkoutList: View {
     private var showsLoad: Bool { !model.settings.hideScores }
 
     var body: some View {
-        Part("Workouts", trailing: showsLoad ? "Load" : "") {
+        Part("Workouts") {
+            Text(summary).type(.reason).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 0) {
+                if showsLoad {
+                    Text("Load").type(.axis).foregroundStyle(Palette.ink2)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                        .padding(.bottom, 8)
+                        .accessibilityHidden(true)
+                }
                 ForEach(showsAll ? sessions : Array(sessions.prefix(Self.few))) { session in
                     Palette.line.frame(height: 1)
                     Button { router.open(.balance(session.day)) } label: { row(session) }
@@ -28,7 +35,6 @@ struct WorkoutList: View {
                         .padding(.top, 6)
                 }
             }
-            Prose(summary)
         }
     }
 

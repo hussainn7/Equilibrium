@@ -13,7 +13,7 @@ struct OverMonths: View {
     @Namespace private var space
 
     private var value: BodyValue? {
-        story.rows.contains { $0.value == chosen } ? chosen : story.rows.first?.value
+        story.rows.contains { $0.value == chosen } ? chosen : story.leading ?? story.rows.first?.value
     }
     private var isStacked: Bool { typeSize >= .xxxLarge }
 
