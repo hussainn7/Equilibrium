@@ -39,9 +39,10 @@ struct Part<Trailing: View, Content: View>: View {
     }
 }
 
-extension Part where Trailing == Text {
+extension Part where Trailing == Text? {
     init(_ title: String? = nil, trailing: String = "", @ViewBuilder content: () -> Content) {
-        self.init(title: title, trailing: { Text(trailing) }, content: content)
+        // An empty text would still take a line below a wide title.
+        self.init(title: title, trailing: { trailing.isEmpty ? nil : Text(trailing) }, content: content)
     }
 }
 
