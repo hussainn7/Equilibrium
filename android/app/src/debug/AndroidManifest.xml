@@ -25,6 +25,7 @@
         <!-- Puts any state on the widgets: am broadcast -n com.hussainn7.equilibrium/.widget.WidgetLab -e state stale -->
         <receiver
             android:name=".widget.WidgetLab"
-            android:exported="true" />
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
     </application>
 </manifest>

@@ -14,7 +14,6 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:scaleType">fitCenter</item>
-        <item name="android:importantForAccessibility">no</item>
     </style>
 
     <style name="Widget.Equilibrium.Day" parent="Widget.Equilibrium.Picture" />
@@ -28,6 +27,5 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:adjustViewBounds">true</item>
-        <item name="android:importantForAccessibility">no</item>
     </style>
 </resources>

@@ -1,5 +1,6 @@
 package com.hussainn7.equilibrium.widget
 
+import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -100,6 +101,7 @@ object WidgetUpdates {
 
 /** Midnight, data that has become old, or a new time zone, clock or language. */
 class WidgetRefreshReceiver : BroadcastReceiver() {
+    @SuppressLint("UnsafeProtectedBroadcastReceiver") // Not exported, and drawing once more does no harm.
     override fun onReceive(context: Context, intent: Intent) = redraw(context)
 }
 

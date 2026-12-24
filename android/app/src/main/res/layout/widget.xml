@@ -6,9 +6,11 @@
 
     <ImageView
         android:id="@+id/widget_day"
-        style="@style/Widget.Equilibrium.Day" />
+        style="@style/Widget.Equilibrium.Day"
+        android:importantForAccessibility="no" />
 
     <ImageView
         android:id="@+id/widget_night"
-        style="@style/Widget.Equilibrium.Night" />
+        style="@style/Widget.Equilibrium.Night"
+        android:importantForAccessibility="no" />
 </FrameLayout>
