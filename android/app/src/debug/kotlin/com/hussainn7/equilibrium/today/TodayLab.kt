@@ -60,6 +60,10 @@ class TodayLab : BroadcastReceiver() {
             startDemo().join()
             return
         }
+        if (state == "connected") {
+            connect().join()
+            return
+        }
         val demo = DemoData.generate(now = AppClock.now())
         val days = demo.days.values.toList()
         val shown = when (state) {
