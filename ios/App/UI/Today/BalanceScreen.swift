@@ -121,7 +121,7 @@ private struct BalanceTop: View {
         VStack(alignment: .leading, spacing: 1) {
             Text(content.isToday ? "load so far" : "load that day").foregroundStyle(Palette.ink2)
             if let typical = content.day.balance.typicalLoad, showsNumbers {
-                Text("usual ").foregroundStyle(Palette.ink2) + Text("\(Int(typical.rounded()))").foregroundStyle(Palette.ink)
+                Compared("usual", "\(Int(typical.rounded()))").foregroundStyle(Palette.ink2)
             } else if showsNumbers {
                 Text("out of 100").foregroundStyle(Palette.ink2)
             }
@@ -139,7 +139,7 @@ private struct SourcesPart: View {
         Part("Where it came from", trailing: content.day.load.isEstimate ? "Estimated" : "") {
             VStack(alignment: .leading, spacing: 8) {
                 if showsNumbers {
-                    GrowIn { LoadRuler(shares: content.shares, typical: content.day.balance.typicalLoad, growth: $0) }
+                    GrowsIn { LoadRuler(shares: content.shares, typical: content.day.balance.typicalLoad, growth: $0) }
                     Text("One line is one point of load.").type(.axis).foregroundStyle(Palette.ink2).padding(.bottom, 4)
                 }
                 VStack(spacing: 0) {
@@ -187,7 +187,7 @@ private struct ZonesPart: View {
     var body: some View {
         Part("How hard your heart worked") {
             VStack(alignment: .leading, spacing: 14) {
-                GrowIn { growth in
+                GrowsIn { growth in
                     VStack(spacing: 10) { ForEach(zones) { row($0, growth) } }
                 }
                 ChartKey(items: [(.lines, step == 1 ? "One line is a minute" : "One line is \(Int(step)) minutes")] + (hasUsual ? [(.band, "Your usual")] : []))
@@ -237,41 +237,33 @@ private struct DaysPart: View {
     let today: String
     let showsNumbers: Bool
 
-    @State private var cursor: CGFloat?
-
-    private var picked: (key: String, day: DaySummary?)? {
-        cursor.map { content.days[min(Int($0 * CGFloat(content.days.count)), content.days.count - 1)] }
-    }
+    @State private var selection: String?
 
     private var summary: String { Words.week(content.days.compactMap(\.day), today: today) }
 
     var body: some View {
-        Part(title: "Two weeks", trailing: { Text(picked.map(reading) ?? summary) }) {
+        Part(title: "Two weeks", trailing: { Text(selection.map(reading) ?? summary) }) {
             VStack(alignment: .leading, spacing: 14) {
-                GrowIn { growth in
-                    LoadDaysChart(
-                        days: content.days, typical: content.day.balance.typicalLoad, today: today, showsNumbers: showsNumbers,
-                        growth: growth, selected: picked?.key
-                    )
-                }
-                .scrubbing(width: LoadDaysChart.scaleWidth, $cursor)
-                .accessibilityElement()
-                .accessibilityLabel("Load against the range of each day, over two weeks")
-                .accessibilityValue(summary)
+                LoadRangeChart(
+                    days: content.days.map { .init(day: $0.key, load: $0.day.flatMap { VialReading($0).load }, range: $0.day.flatMap(range)) },
+                    typical: content.day.balance.typicalLoad, showsNumbers: showsNumbers, selection: $selection
+                )
                 ChartKey(items: [(.bubble, "Load"), (.range, "Range that day"), (.typical, "Typical day")])
             }
         }
-        .sensoryFeedback(.selection, trigger: picked?.key) { _, new in new != nil }
     }
 
-    private func reading(_ item: (key: String, day: DaySummary?)) -> String {
-        let name = DayLabel.short(item.key, today: today)
-        guard let day = item.day else { return "\(name), no data" }
-        let word = Words.day(day.balance.state, isToday: item.key == today).lowercased()
-        guard showsNumbers else { return "\(name), \(word)" }
+    private func range(_ day: DaySummary) -> ClosedRange<Double>? {
+        day.balance.state == .unknown ? nil : day.balance.target
+    }
+
+    private func reading(_ key: String) -> String {
+        let name = DayLabel.short(key, today: today)
+        guard let day = content.days.first(where: { $0.key == key })?.day else { return "\(name), no data" }
+        guard showsNumbers else { return "\(name), \(Words.day(day.balance.state, isToday: key == today).lowercased())" }
         let load = Int(day.load.score.rounded())
-        guard day.balance.state != .unknown else { return "\(name), \(load), no range" }
-        return "\(name), \(load) of \(Int(day.balance.targetLow.rounded()))–\(Int(day.balance.targetHigh.rounded()))"
+        guard let range = range(day) else { return "\(name), \(load), no range" }
+        return "\(name), \(load), range \(Int(range.lowerBound.rounded()))–\(Int(range.upperBound.rounded()))"
     }
 }
 
@@ -303,12 +295,7 @@ private struct MethodPart: View {
 
     var body: some View {
         Part("How this is worked out") {
-            VStack(alignment: .leading, spacing: 10) {
-                ForEach(paragraphs, id: \.self) { Text($0) }
-            }
-            .type(.label)
-            .foregroundStyle(Palette.ink2)
-            .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 12) { ForEach(paragraphs, id: \.self) { Prose($0) } }
         }
     }
 }

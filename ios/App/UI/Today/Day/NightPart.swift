@@ -30,7 +30,7 @@ struct NightPart: View {
     @ViewBuilder private func drawing(_ session: SleepSession) -> some View {
         let night = Night(session)
         VStack(alignment: .leading, spacing: 0) {
-            GrowIn { NightRuler(night: night, growth: $0) }
+            GrowsIn { NightRuler(night: night, growth: $0) }
             NightHours(start: session.start, end: session.end).padding(.bottom, 14)
             if night.hasStages {
                 StageLengths(minutes: session.stageMinutes)

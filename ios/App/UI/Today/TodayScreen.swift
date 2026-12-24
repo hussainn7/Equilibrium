@@ -60,7 +60,7 @@ struct TodayScreen: View {
         }
         DayTop(page: page)
         if model.hasData {
-            DayValues(page: page)
+            ThreeValues(page: page)
             EngravedRule()
             if let action = page.action { ActionPart(text: action) }
             if model.isDemo { DemoNotice() }

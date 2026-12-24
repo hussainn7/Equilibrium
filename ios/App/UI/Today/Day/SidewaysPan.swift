@@ -1,18 +1,15 @@
 import SwiftUI
 import UIKit
 
-/// Lies over a drawing and follows a finger that moves sideways. The page underneath keeps
-/// every other touch, so it still scrolls up and down.
+/// Lies over a part of the page and follows a finger that moves sideways. Moving up or
+/// down still scrolls, which a SwiftUI drag gesture inside a scroll view can't promise.
 struct SidewaysPan: UIViewRepresentable {
     enum Phase {
-        /// `x` is the place in the view, `by` the way travelled.
-        case moved(x: CGFloat, by: CGFloat)
+        case moved(by: CGFloat)
         case ended(by: CGFloat, speed: CGFloat)
         case cancelled
     }
 
-    /// Also follow a finger that rests first, for reading values off a chart.
-    var startsByHolding = false
     var onTap: (() -> Void)?
     let onChange: (Phase) -> Void
 
@@ -22,11 +19,6 @@ struct SidewaysPan: UIViewRepresentable {
         pan.delegate = handler
         pan.maximumNumberOfTouches = 1
         view.addGestureRecognizer(pan)
-        if startsByHolding {
-            let hold = UILongPressGestureRecognizer(target: handler, action: #selector(Handler.hold))
-            hold.minimumPressDuration = 0.2
-            view.addGestureRecognizer(hold)
-        }
         if onTap != nil {
             view.addGestureRecognizer(UITapGestureRecognizer(target: handler, action: #selector(Handler.tap)))
         }
@@ -36,11 +28,22 @@ struct SidewaysPan: UIViewRepresentable {
     func updateUIView(_ view: UIView, context: Context) { context.coordinator.parent = self }
     func makeCoordinator() -> Handler { Handler(self) }
 
-    @MainActor
     final class Handler: NSObject, UIGestureRecognizerDelegate {
         var parent: SidewaysPan
 
         init(_ parent: SidewaysPan) { self.parent = parent }
+
+        @objc func pan(_ gesture: UIPanGestureRecognizer) {
+            let by = gesture.translation(in: gesture.view).x
+            switch gesture.state {
+            case .began, .changed: parent.onChange(.moved(by: by))
+            case .ended: parent.onChange(.ended(by: by, speed: gesture.velocity(in: gesture.view).x))
+            case .cancelled, .failed: parent.onChange(.cancelled)
+            default: break
+            }
+        }
+
+        @objc func tap() { parent.onTap?() }
 
         func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
             guard let pan = gesture as? UIPanGestureRecognizer else { return true }
@@ -48,43 +51,10 @@ struct SidewaysPan: UIViewRepresentable {
             return abs(speed.x) > abs(speed.y) * 1.2
         }
 
-        @objc func pan(_ gesture: UIPanGestureRecognizer) {
-            let by = gesture.translation(in: gesture.view).x
-            switch gesture.state {
-            case .began, .changed: parent.onChange(.moved(x: gesture.location(in: gesture.view).x, by: by))
-            case .ended: parent.onChange(.ended(by: by, speed: gesture.velocity(in: gesture.view).x))
-            case .cancelled, .failed: parent.onChange(.cancelled)
-            default: break
-            }
-        }
-
-        @objc func hold(_ gesture: UILongPressGestureRecognizer) {
-            switch gesture.state {
-            case .began, .changed: parent.onChange(.moved(x: gesture.location(in: gesture.view).x, by: 0))
-            case .ended: parent.onChange(.ended(by: 0, speed: 0))
-            case .cancelled, .failed: parent.onChange(.cancelled)
-            default: break
-            }
-        }
-
-        @objc func tap() { parent.onTap?() }
-    }
-}
-
-extension View {
-    /// Reads a chart under the finger: 0…1 along its width, nil when the finger is gone.
-    func scrubbing(width inset: CGFloat = 0, _ position: Binding<CGFloat?>) -> some View {
-        overlay {
-            GeometryReader { box in
-                SidewaysPan(startsByHolding: true) { phase in
-                    if case .moved(let x, _) = phase {
-                        position.wrappedValue = min(max(x / max(box.size.width - inset, 1), 0), 1)
-                    } else {
-                        position.wrappedValue = nil
-                    }
-                }
-            }
-            .accessibilityHidden(true)
+        /// The page waits with scrolling until this is clearly not a sideways move.
+        func gestureRecognizer(_ gesture: UIGestureRecognizer, shouldBeRequiredToFailBy other: UIGestureRecognizer) -> Bool {
+            gesture is UIPanGestureRecognizer && other is UIPanGestureRecognizer
+                && !(other is UIScreenEdgePanGestureRecognizer) && gesture.view !== other.view
         }
     }
 }

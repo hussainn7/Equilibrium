@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Recovery, sleep and load, each with its comparison and a way to its own screen.
-struct DayValues: View {
+struct ThreeValues: View {
     let page: DayPage
 
     @Environment(AppModel.self) private var model
@@ -129,7 +129,7 @@ struct DayValues: View {
 }
 
 private struct OpensDetail: ViewModifier {
-    let item: DayValues.Item
+    let item: ThreeValues.Item
     let isEnabled: Bool
 
     func body(content: Content) -> some View {

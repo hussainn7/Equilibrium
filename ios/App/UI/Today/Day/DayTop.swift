@@ -61,7 +61,7 @@ struct DayTop: View {
     private func follow(_ phase: SidewaysPan.Phase) {
         guard !isTurning else { return }
         switch phase {
-        case .moved(_, let by):
+        case .moved(let by):
             // The words give way less when there is no day on that side.
             let isOpen = by > 0 ? page.before != nil : page.after != nil
             shift = by * (isOpen ? 0.5 : 0.12)

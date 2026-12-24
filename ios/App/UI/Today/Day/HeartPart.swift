@@ -36,13 +36,20 @@ struct HeartPart: View {
         VStack(alignment: .leading, spacing: 14) {
             Group {
                 if let heart {
-                    GrowIn { drawing(heart, growth: $0) }
+                    GrowsIn { drawing(heart, growth: $0) }
                 } else {
                     // The scale is there from the start, so nothing moves when the lines arrive.
                     drawing(HeartDay(DayRecord(date: page.key)), growth: 1)
                 }
             }
-            .scrubbing(width: HeartChart.scaleWidth, $cursor)
+            .overlay {
+                GeometryReader { box in
+                    // One tick when the reading starts; one for every ten minutes would only buzz.
+                    Scrubber(target: { _ in 0 }) { x in
+                        cursor = x.map { min(max($0 / max(box.size.width - HeartChart.scaleWidth, 1), 0), 1) }
+                    }
+                }
+            }
             .accessibilityElement()
             .accessibilityLabel("Heart rate through the day")
             .accessibilityValue(spoken)
