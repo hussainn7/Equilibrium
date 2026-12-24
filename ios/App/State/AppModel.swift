@@ -35,7 +35,10 @@ final class AppModel {
     private(set) var summaries: [String: DaySummary] = [:]
     private(set) var journal: [String: JournalEntry] = [:]
 
-    private(set) var isSyncing = false
+    /// The sync that counts. An older one may still be running out after a switch, and is ignored.
+    private var running: (number: Int, source: DataSource)?
+    @ObservationIgnored private var syncs = 0
+    var isSyncing: Bool { running?.source == settings.source }
     private(set) var progress: SyncProgress?
     private(set) var lastSync: Date?
     private(set) var syncLog: [SyncLogEntry] = []
@@ -274,15 +277,18 @@ final class AppModel {
 
     func sync() async {
         guard !isSyncing, isConnected else { return }
-        isSyncing = true
-        progress = nil
-        defer {
-            isSyncing = false
-            progress = nil
-        }
-
         let source: HealthSource
         let startedWith = settings.source, importsBefore = imports
+        syncs += 1
+        let number = syncs
+        running = (number, startedWith)
+        progress = nil
+        defer {
+            if running?.number == number {
+                running = nil
+                progress = nil
+            }
+        }
         let config = GoogleOAuthConfig(clientID: settings.googleClientID)
         let client = GoogleHealthClient(base: endpoints.health) { [auth] in
             try await auth.accessToken(config: config, forceRefresh: $0)
@@ -296,10 +302,12 @@ final class AppModel {
 
         do {
             let outcome = try await SyncEngine.run(source, existing: days, window: .next(after: days)) { progress in
-                Task { @MainActor [weak self] in self?.progress = progress }
+                Task { @MainActor [weak self] in
+                    if let self, running?.number == number { self.progress = progress }
+                }
             }
             // Disconnected, erased, switched to the demo or added a file in the meantime.
-            guard settings.source == startedWith, imports == importsBefore else { return }
+            guard running?.number == number, settings.source == startedWith, imports == importsBefore else { return }
             if let error = outcome.authError {
                 problem = AppProblem(message: error.localizedDescription, fix: .reconnectGoogle)
                 return
@@ -389,6 +397,7 @@ final class AppModel {
     func eraseEverything() async {
         auth.disconnect()
         assistant.eraseEverything()
+        running = nil
         await store.wipe()
         analyses += 1
         days = [:]
