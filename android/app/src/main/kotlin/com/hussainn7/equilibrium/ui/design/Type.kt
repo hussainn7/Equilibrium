@@ -78,7 +78,7 @@ enum class Role(val size: Int, private val line: Int, val weight: Int, private v
         fontFeatureSettings = "tnum",
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
         // A headline breaks into lines of similar length.
-        lineBreak = if (this == VERDICT || this == TITLE) LineBreak.Heading else LineBreak.Unspecified,
+        lineBreak = if (this == VERDICT || this == TITLE || this == VALUE) LineBreak.Heading else LineBreak.Unspecified,
     )
 }
 
@@ -98,12 +98,17 @@ fun Text(
     maxLines: Int = Int.MAX_VALUE,
 ) = Text(AnnotatedString(if (role == Role.REASON) text.keepingLastWords else text), role, modifier, color, weight, align, maxLines)
 
-/** No short word stands alone on the last line of a sentence. */
+/** The last line of a sentence is never one short word. The end stays short enough for the largest text. */
 internal val String.keepingLastWords: String
     get() {
-        val space = lastIndexOf(' ')
-        val isLong = count { it == ' ' } >= 4
-        return if (isLong && length - space <= 11) replaceRange(space, space + 1, "\u00A0") else this
+        if (count { it == ' ' } < 4) return this
+        val words = split(' ')
+        var end = words.last()
+        for (word in words.dropLast(1).asReversed()) {
+            if (end.length >= 9 || word.length + end.length > 15) break
+            end = "$word\u00A0$end"
+        }
+        return dropLast(end.length) + end
     }
 
 @Composable
