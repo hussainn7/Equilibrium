@@ -94,7 +94,9 @@ struct RecoveryScreen: View {
                 reading: reading(story)
             )
             TrendChart(
-                points: story.points, usual: usual, format: format, selection: $selection, name: "Recovery"
+                points: story.points, usual: usual, format: format, selection: $selection, name: "Recovery",
+                // Words only make sense against the whole scale.
+                scale: hidesScores ? .covering(0...100, step: 50) : nil
             )
             Flow(spacing: 20, lineSpacing: 8) {
                 KeyItem("Recovery", KeyMark.line)

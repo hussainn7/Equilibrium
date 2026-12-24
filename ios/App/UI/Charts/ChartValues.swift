@@ -49,7 +49,12 @@ enum Say {
     static func hourLabel(_ minutes: Double) -> String { minutes == 0 ? "0" : "\(Int((minutes / 60).rounded())) h" }
 
     /// To the nearest five minutes, for differences that aren't exact anyway.
-    static func about(_ minutes: Double) -> String { BriefEngine.duration(max(5, (minutes / 5).rounded() * 5)) }
+    static func about(_ minutes: Double) -> String { duration(max(5, (minutes / 5).rounded() * 5)) }
+
+    /// "1 h 25 min", kept on one line inside a sentence.
+    static func duration(_ minutes: Double) -> String {
+        BriefEngine.duration(minutes).replacingOccurrences(of: " ", with: "\u{A0}")
+    }
 
     static func number(_ value: Double, digits: Int) -> String {
         // Avoids "-0.0".

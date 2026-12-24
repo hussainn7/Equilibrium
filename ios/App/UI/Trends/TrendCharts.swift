@@ -3,6 +3,7 @@ import SwiftUI
 /// The charts of one view of Trends. They share the day under the finger.
 struct TrendCharts: View {
     let page: TrendPage
+    @Environment(AppModel.self) private var model
     @State private var selection: String?
 
     var body: some View {
@@ -21,7 +22,7 @@ struct TrendCharts: View {
                 if page.has(.hrv) {
                     MeasureChart(measure: .hrv, page: page, selection: $selection)
                 } else {
-                    Prose("There’s no HRV in this data. Fitbit doesn’t pass it on to Apple Health.")
+                    Prose(MissingWords.trendWithoutHRV(source: model.settings.source))
                 }
             }
             if let comparison = page.comparison {
@@ -46,7 +47,7 @@ struct TrendCharts: View {
             )
             Flow(spacing: 20, lineSpacing: 8) {
                 KeyItem("Load", KeyMark.bubble)
-                KeyItem("Range", KeyMark.range)
+                if page.points.contains(where: { $0.range != nil }) { KeyItem("Range", KeyMark.range) }
                 if let typical = page.typicalLoad {
                     KeyItem(page.showsScores ? "Typical day, \(Say.whole(typical))" : "Typical day", ChartMark.typicalLine)
                 }

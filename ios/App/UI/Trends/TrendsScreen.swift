@@ -39,13 +39,17 @@ struct TrendsScreen: View {
                 guard router.tab == .trends else { return }
                 withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { screen.scrollTo("top", anchor: .top) }
             }
+            .onChange(of: metric) {
+                comparison = nil
+                // Another value is another page, so it starts with its sentence.
+                screen.scrollTo("top", anchor: .top)
+            }
         }
         .foregroundStyle(Palette.ink)
         .safeAreaInset(edge: .top, spacing: 0) { MetricStrip(selection: $metric) }
         .background { EnamelBackground() }
         .environment(\.isOpenTab, router.tab == .trends)
         .task(id: Source(summaries: model.summaries, journal: model.journal, today: model.today)) { await read() }
-        .onChange(of: metric) { comparison = nil }
         .onChange(of: Input(
             metric: metric, period: period, comparison: comparison, history: history, hidesScores: model.settings.hideScores
         ), initial: true) { _, input in

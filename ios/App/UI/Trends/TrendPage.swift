@@ -36,7 +36,8 @@ struct TrendPage {
         regularity = metric == .sleep ? TrendStories.regularity(history.last(period.length).compactMap(\.hours)) : nil
 
         let points = points
-        let known = metric.comparisons.filter { measure in points.contains { measure.value($0) != nil } }
+        // Fewer than three points say nothing next to each other.
+        let known = metric.comparisons.filter { measure in points.filter { measure.value($0) != nil }.count >= 3 }
         let chosen = comparison.flatMap { known.contains($0) ? $0 : nil }
         comparisons = known
         self.comparison = chosen

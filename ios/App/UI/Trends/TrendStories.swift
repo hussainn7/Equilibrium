@@ -57,20 +57,23 @@ enum TrendStories {
         }
         let over = counted.filter(\.isOver).count
         let inside = counted.filter { day in day.load.map { day.range?.contains($0) ?? false } ?? false }.count
-        let headline: String
+        let below = counted.count - over - inside
+        let headline: String, rest: String?
         if over > 0 {
             headline = "Over range on \(over) of \(days(counted.count))"
+            let others = [inside > 0 ? "inside it on \(inside)" : nil, below > 0 ? "below it on \(below)" : nil].compactMap { $0 }
+            rest = others.isEmpty ? nil : sentence(others.joined(separator: ", "))
         } else if inside * 2 >= counted.count {
             headline = "In range on \(inside) of \(days(counted.count))"
+            rest = below > 0 ? "Below it on the other\(below == 1 ? "" : " \(below)")." : nil
         } else {
             headline = "Never over your range"
+            rest = inside > 0 ? "Below it on \(days(below)), inside it on \(inside)." : "Below it on \(counted.count == 1 ? "the one day" : "all \(counted.count) days") so far."
         }
-        return TrendStory(
-            headline: headline,
-            detail: afterOver(period, history, showsScores: showsScores)
-                ?? "Inside it on \(days(inside)), below it on \(days(counted.count - over - inside))."
-        )
+        return TrendStory(headline: headline, detail: afterOver(period, history, showsScores: showsScores) ?? rest)
     }
+
+    private static func sentence(_ text: String) -> String { text.prefix(1).uppercased() + text.dropFirst() + "." }
 
     /// Recovery on the mornings after days over the range, against all other mornings.
     private static func afterOver(_ period: TrendPeriod, _ history: TrendHistory, showsScores: Bool) -> String? {
@@ -106,6 +109,9 @@ enum TrendStories {
 
     static func recovery(_ period: TrendPeriod, _ history: TrendHistory, showsScores: Bool) -> TrendStory {
         guard let change = Change(period, history, \.recovery) else {
+            if history.days.allSatisfy({ $0.recovery == nil }), history.days.contains(where: { $0.slept != nil }) {
+                return TrendStory(headline: "Learning your usual", detail: "Recovery needs a few more nights to compare with.")
+            }
             return tooEarly(history.last(period.length).compactMap(\.recovery), "Recovery", showsValue: showsScores) { Say.whole($0) }
         }
         let headline = direction("Recovery", change.difference, least: 4, period)
@@ -130,11 +136,12 @@ enum TrendStories {
         let now = Stats.mean(loads), hardest = finished.max { ($0.load ?? 0) < ($1.load ?? 0) }
         let peak = hardest.flatMap { day in day.load.map { (on(day.day, period), $0) } }
         if period == .year {
-            let easy = finished.filter { ($0.load ?? 100) < now / 2 }.count
+            let easy = Double(loads.filter { $0 < now / 2 }.count) / Double(loads.count) * 100
+            let share = easy >= 1 ? "\(Say.whole(easy))\u{A0}% of your days were easy, with less than half of that." : nil
+            let hardest = showsScores ? peak.map { "The hardest was \($0.0), at \(Say.whole($0.1))." } : nil
             return TrendStory(
                 headline: showsScores ? "Load averages \(Say.whole(now)) a day" : "Your load over the year",
-                detail: "\(share(easy, of: loads.count)) of your days were easy, with less than half of that."
-                    + (showsScores ? peak.map { " The hardest was \($0.0), at \(Say.whole($0.1))." } ?? "" : "")
+                detail: [share, hardest].compactMap { $0 }.joined(separator: " ")
             )
         }
         let past = history.before(period.length, period == .week ? 28 : 30).compactMap(\.load)
@@ -154,12 +161,17 @@ enum TrendStories {
     static func sleep(_ period: TrendPeriod, _ history: TrendHistory) -> TrendStory {
         let nights = history.last(period.length).compactMap { day in day.slept.flatMap { slept in day.need.map { (slept: slept, need: $0) } } }
         guard !nights.isEmpty else { return TrendStory(headline: "No nights yet", detail: "Your sleep shows up here after the first night with your band.") }
+        if nights.count == 1, let night = nights.first {
+            return TrendStory(
+                headline: "One night so far", detail: "You slept \(Say.duration(night.slept)) and needed \(Say.duration(night.need))."
+            )
+        }
         // Same limit as "all you needed" on Today.
         let enough = nights.filter { $0.need - $0.slept < 20 }.count
         let average = Stats.mean(nights.map(\.slept)), short = Stats.mean(nights.map { $0.need - $0.slept })
-        var detail = "\(BriefEngine.duration(average)) on average"
+        var detail = "\(Say.duration(average)) on average"
         detail += short >= 5 ? ", \(Say.about(short)) short of what you needed." : ", which is what you needed."
-        return TrendStory(headline: "Enough sleep on \(enough) of \(nights.count) night\(nights.count == 1 ? "" : "s")", detail: detail)
+        return TrendStory(headline: "Enough sleep on \(enough) of \(nights.count) nights", detail: detail)
     }
 
     /// How much bedtime moves around, for the chart of bed and wake times.
@@ -200,22 +212,22 @@ enum TrendStories {
         }
         .sorted { $0.x > $1.x }
         let top = pairs.count / 3
-        let stretch = period == .year ? "" : " in the last 30 days"
+        let stretch = period == .year ? "the last year" : "the last 30 days"
         guard let split = GroupPair(pairs.prefix(top).map(\.y), pairs.dropFirst(top).map(\.y), least: 5) else {
             return "A few more days are needed to compare \(lead.word) with \(follow.word)."
         }
         // With equal values there is no highest third.
         guard split.isClear, pairs[top - 1].x > pairs[pairs.count - 1].x else {
-            return "No clear link between \(lead.word) and \(follow.word)\(stretch)."
+            return "No clear link between \(lead.word) and \(follow.word) in \(stretch)."
         }
-        let group = lead == .load ? "After your \(top) hardest days" : "After your \(top) longest nights"
+        let group = lead == .load ? "after your \(top) hardest days" : "after your \(top) longest nights"
         let (first, others) = split.averages
         if follow.isScore, !showsScores {
-            return "\(group)\(stretch), \(follow.word) was \(first < others ? "lower" : "higher") than after the others."
+            return "In \(stretch), \(follow.word) was \(first < others ? "lower" : "higher") \(group) than after the others."
         }
         return follow == .sleep
-            ? "\(group)\(stretch), you slept \(BriefEngine.duration(first)). After the others, \(BriefEngine.duration(others))."
-            : "\(group)\(stretch), \(follow.word) averaged \(follow.text(first)). After the others, \(follow.text(others))."
+            ? "In \(stretch), you slept \(Say.duration(first)) \(group) and \(Say.duration(others)) after the others."
+            : "In \(stretch), \(follow.word) averaged \(follow.text(first)) \(group) and \(follow.text(others)) after the others."
     }
 
     // MARK: Pieces
@@ -279,9 +291,4 @@ enum TrendStories {
     }
 
     private static func days(_ count: Int) -> String { "\(count) day\(count == 1 ? "" : "s")" }
-
-    private static func share(_ part: Int, of whole: Int) -> String {
-        guard whole > 0 else { return "None" }
-        return "\(Int((Double(part) / Double(whole) * 100).rounded())) %"
-    }
 }

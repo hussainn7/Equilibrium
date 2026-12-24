@@ -69,6 +69,13 @@ enum MissingWords {
             : "Your band didn’t send this for the night. It needs a few hours of sleep with the band on."
     }
 
+    /// Where the chart of HRV would be on Trends.
+    static func trendWithoutHRV(source: DataSource) -> String {
+        source == .appleHealth
+            ? "There’s no HRV here, because Fitbit doesn’t pass it on to Apple Health. A direct connection to Google brings it in."
+            : "There’s no HRV for these days. It’s measured while you sleep with the band on."
+    }
+
     /// Under "What moved it" on Recovery.
     static func recoveryWithoutHRV(source: DataSource) -> String {
         source == .appleHealth

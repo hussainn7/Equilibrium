@@ -80,7 +80,7 @@ struct SleepStory {
             if slept > range.upperBound { return "Longer than most of your nights." }
             return slept < range.lowerBound ? "Shorter than most of your nights, and still enough." : "About as long as most of your nights."
         }
-        let short = "\(BriefEngine.duration(need - slept)) less than you needed."
+        let short = "\(Say.duration(need - slept)) less than you needed."
         guard let hours, let usual else { return short }
         if hours.bed > usual.bed.upperBound, hours.bed - usual.averageBed >= 20 {
             return short + " You went to bed \(Say.about(hours.bed - usual.averageBed)) later than usual."

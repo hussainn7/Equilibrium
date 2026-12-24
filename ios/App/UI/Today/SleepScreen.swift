@@ -85,7 +85,7 @@ struct SleepScreen: View {
                 Text(story.hours.map { "Bed at \(ClockHours.time($0.bed)), up at \(ClockHours.time($0.wake))" } ?? "Bed and wake times")
                     .type(.section).accessibilityAddTraits(.isHeader)
                 ZStack(alignment: .topLeading) {
-                    Prose(story.hoursNote ?? "Your usual hours show up after a week of nights.").opacity(night == nil ? 1 : 0)
+                    Prose(story.hoursNote ?? (story.usualHours == nil ? "Your usual hours show up after a week of nights." : "The 14 nights up to this one.")).opacity(night == nil ? 1 : 0)
                     if let night { reading(night, story) }
                 }
             }
@@ -124,10 +124,10 @@ struct SleepScreen: View {
         return Part("How your need is worked out") {
             if let need = story.need {
                 VStack(spacing: 0) {
-                    sum("Your base", BriefEngine.duration(base))
-                    sum("A part of the sleep you owed", added < 1 ? "nothing" : "+ \(BriefEngine.duration(added))")
+                    sum("Your base", Say.duration(base))
+                    sum("A part of the sleep you owed", added < 1 ? "nothing" : "+ \(Say.duration(added))")
                     Palette.line.frame(height: 1).padding(.vertical, 6)
-                    sum(isToday ? "Needed last night" : "Needed that night", BriefEngine.duration(need), weight: 600)
+                    sum(isToday ? "Needed last night" : "Needed that night", Say.duration(need), weight: 600)
                 }
             }
             Prose("Your base is the sleep you need on an ordinary night. You can change it in Settings. A fifth of any sleep you owe is added, at most one hour.")

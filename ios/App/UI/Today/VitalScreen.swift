@@ -81,7 +81,7 @@ struct VitalScreen: View {
             return reading.isGoodNews
                 ? "That is often a sign of a rested body."
                 : "One night means little. Several in a row are worth noticing."
-        case .calibrating: return "Your usual takes \(Baseline.reliableCount) nights. Until then this is just what was measured."
+        case .calibrating: return "Your usual takes \(Words.number(Baseline.reliableCount)) nights. Until then this is just what was measured."
         case .missing: return ""
         }
     }

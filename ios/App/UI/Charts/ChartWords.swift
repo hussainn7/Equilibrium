@@ -162,6 +162,7 @@ extension DetailHead where Value == EmptyView, Usual == EmptyView {
 struct Compared: View {
     let word: String
     let value: String
+    @ScaledMetric(relativeTo: .subheadline) private var gap = 5.0
 
     init(_ word: String, _ value: String) {
         self.word = word
@@ -169,7 +170,7 @@ struct Compared: View {
     }
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 5) {
+        HStack(alignment: .firstTextBaseline, spacing: gap) {
             Text(word)
             Text(value).type(.label, weight: 600).foregroundStyle(Palette.ink)
         }

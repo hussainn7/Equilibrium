@@ -56,7 +56,7 @@ struct WorkoutList: View {
     }
 
     private func detail(_ session: BodyStory.Session) -> String {
-        var parts = [DayLabel.short(session.day, today: model.today), BriefEngine.duration(session.workout.durationMinutes)]
+        var parts = [DayLabel.short(session.day, today: model.today), Say.duration(session.workout.durationMinutes)]
         if let meters = session.workout.distanceMeters, meters >= 100 {
             parts.append(BodyValue.distance.text(BodyValue.length(meters)))
         }

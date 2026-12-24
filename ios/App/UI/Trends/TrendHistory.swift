@@ -200,8 +200,8 @@ enum TrendMetric: String, CaseIterable, Identifiable {
         }
     }
 
-    /// What "Compare with" offers: nothing already on the page, and no part of recovery
-    /// next to recovery, because those move together by definition.
+    /// What "Compare with" offers: nothing already on the page, and neither HRV nor resting
+    /// heart rate next to recovery, because recovery is mostly made of them.
     var comparisons: [TrendMeasure] {
         switch self {
         case .balance: return [.sleep, .restingHR, .hrv]
