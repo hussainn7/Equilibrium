@@ -2,6 +2,7 @@ package com.hussainn7.equilibrium.ui.today.day
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.hussainn7.equilibrium.ui.design.EngravedRule
 import com.hussainn7.equilibrium.ui.design.Icon
 import com.hussainn7.equilibrium.ui.design.IconKind
 import com.hussainn7.equilibrium.ui.design.LargestText
@@ -37,6 +36,7 @@ import com.hussainn7.equilibrium.ui.design.ThatFits
 import com.hussainn7.equilibrium.ui.design.margin
 import com.hussainn7.equilibrium.ui.design.palette
 import com.hussainn7.equilibrium.ui.shell.DayLabel
+import com.hussainn7.equilibrium.ui.shell.HeaderRule
 import com.hussainn7.equilibrium.ui.shell.LocalApp
 import com.hussainn7.equilibrium.ui.shell.LocalNavigator
 import com.hussainn7.equilibrium.ui.shell.Route
@@ -49,10 +49,9 @@ import com.hussainn7.equilibrium.ui.design.Role as Type
  * @param pull how far the page is pulled down, 0…1: the line grows until letting go updates.
  */
 @Composable
-fun DayHeader(day: String, isStale: Boolean, isScrolled: Boolean, pull: () -> Float, onPick: () -> Unit, onToday: () -> Unit) {
+fun DayHeader(day: String, isStale: Boolean, scroll: ScrollState, pull: () -> Float, onPick: () -> Unit, onToday: () -> Unit) {
     val app = LocalApp.current
     val navigator = LocalNavigator.current
-    val rule by animateFloatAsState(if (isScrolled) 1f else 0f, tween(200), label = "rule")
     Box(contentAlignment = Alignment.BottomCenter) {
         LargestText(1.3f) {
             Row(
@@ -79,7 +78,7 @@ fun DayHeader(day: String, isStale: Boolean, isScrolled: Boolean, pull: () -> Fl
                 ) { Icon(IconKind.SETTINGS, color = palette.ink2) }
             }
         }
-        EngravedRule(Modifier.graphicsLayer { alpha = rule })
+        HeaderRule(scroll)
         Progress(pull)
     }
 }

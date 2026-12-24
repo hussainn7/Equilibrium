@@ -15,7 +15,6 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -91,10 +90,9 @@ fun TodayScreen() {
 
     var isRefreshing by remember { mutableStateOf(false) }
     val pull = rememberPullToRefreshState()
-    val isScrolled by remember { derivedStateOf { scroll.value > view.resources.displayMetrics.density * 4 } }
     Column(Modifier.fillMaxSize()) {
         DayHeader(
-            key, isStale = app.isStale(now), isScrolled, pull = { if (isRefreshing) 0f else pull.distanceFraction },
+            key, isStale = app.isStale(now), scroll, pull = { if (isRefreshing) 0f else pull.distanceFraction },
             onPick = { isPicking = true }, onToday = { select(app.today) },
         )
         // The page gives way a little under the finger; letting go puts it back while the data arrives.

@@ -34,7 +34,10 @@ import com.hussainn7.equilibrium.ui.design.Role as Type
 @Composable
 fun DetailScreen(title: String, day: String? = null, scroll: ScrollState = rememberScrollState(), content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize().enamel()) {
-        LargestText(1.5f) { Header(title, day) }
+        Box(contentAlignment = Alignment.BottomCenter) {
+            LargestText(1.5f) { Header(title, day) }
+            HeaderRule(scroll)
+        }
         Column(Modifier.fillMaxSize().verticalScroll(scroll)) { Column(Modifier.page(), content = content) }
     }
 }
