@@ -48,10 +48,12 @@ public struct Snapshot: Codable, Hashable, Sendable {
     /// The last seven days, oldest first.
     public var week: [Point]
     public var isDemo: Bool
+    /// The person prefers words to scores.
+    public var hidesScores: Bool
 
     public static let fileName = "snapshot.json"
 
-    public init?(summaries: [String: DaySummary], today: String, brief: Brief, isDemo: Bool, now: Date) {
+    public init?(summaries: [String: DaySummary], today: String, brief: Brief, isDemo: Bool, hidesScores: Bool = false, now: Date) {
         guard let day = summaries[today] else { return nil }
         date = today
         updatedAt = now
@@ -74,6 +76,7 @@ public struct Snapshot: Codable, Hashable, Sendable {
         nextNeedMinutes = day.sleep?.nextNeedMinutes
         week = DayKey.last(7, endingAt: today).map { Point(date: $0, day: summaries[$0]) }
         self.isDemo = isDemo
+        self.hidesScores = hidesScores
     }
 
     public static func read(from directory: URL) -> Snapshot? {

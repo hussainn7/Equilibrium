@@ -22,7 +22,11 @@ final class AppModel {
         didSet {
             guard settings != oldValue else { return }
             settings.save()
-            if settings.analysis != oldValue.analysis { Task { await analyze() } }
+            if settings.analysis != oldValue.analysis {
+                Task { await analyze() }
+            } else if settings.hideScores != oldValue.hideScores {
+                publishSnapshot()
+            }
         }
     }
 
@@ -167,7 +171,9 @@ final class AppModel {
         // Keep showing the last good day until today has something to show.
         let key = summaries[today] != nil ? today : summaries.keys.max()
         guard let key, let brief = brief(for: key),
-              let snapshot = Snapshot(summaries: summaries, today: key, brief: brief, isDemo: isDemo, now: dataTime) else {
+              let snapshot = Snapshot(
+                summaries: summaries, today: key, brief: brief, isDemo: isDemo, hidesScores: settings.hideScores, now: dataTime
+              ) else {
             try? FileManager.default.removeItem(at: AppGroup.directory.appending(path: Snapshot.fileName))
             WidgetCenter.shared.reloadAllTimelines()
             return
