@@ -108,6 +108,15 @@ class StorageTest {
         assertNull(merged.days["2026-06-04"])
     }
 
+    @Test
+    fun importLeavesOutWhatIsNoDay() {
+        val odd = listOf("", "soon", "2026-02-30", "2026-6-1", "9999-01-01")
+        val file = Export(days = odd.associateWith(::DayRecord), journal = odd.associateWith(::JournalEntry))
+        assertEquals(Export(days = emptyMap(), journal = emptyMap()), file.mergedInto(emptyMap(), emptyMap()))
+        val mixedUp = Export(days = mapOf("2026-06-01" to DayRecord("2026-06-02")), journal = emptyMap())
+        assertEquals(emptyMap(), mixedUp.mergedInto(emptyMap(), emptyMap()).days)
+    }
+
     /** 479 and 479.0 are the same number to every JSON reader, but not to a string comparison. */
     private fun normalized(element: JsonElement): JsonElement = when (element) {
         is JsonObject -> JsonObject(element.mapValues { normalized(it.value) })

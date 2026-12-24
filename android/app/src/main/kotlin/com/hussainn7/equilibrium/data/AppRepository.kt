@@ -29,7 +29,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.SerializationException
 import kotlinx.serialization.encodeToString
 import java.io.File
 import java.io.IOException
@@ -196,7 +195,7 @@ class AppRepository(
     fun importJson(text: String): Job = change {
         val file = try {
             EquilibriumJson.decodeFromString<Export>(text)
-        } catch (_: SerializationException) {
+        } catch (_: IllegalArgumentException) { // Includes SerializationException.
             _problem.value = AppProblem("This file isn’t an Equilibrium export.")
             return@change
         }
