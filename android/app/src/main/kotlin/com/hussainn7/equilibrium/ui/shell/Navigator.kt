@@ -11,6 +11,7 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.navigation3.runtime.NavKey
 import com.hussainn7.equilibrium.core.engine.Vital
 import com.hussainn7.equilibrium.ui.design.IconKind
+import com.hussainn7.equilibrium.ui.settings.SettingsPage
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -44,15 +45,19 @@ sealed interface Route : NavKey {
     @Serializable
     data object Settings : Route
 
-    /** Straight to the choice of who writes the answers. */
+    /** One page of Settings, which can also open without passing its list. */
     @Serializable
-    data object AssistantSettings : Route
+    data class Setting(val page: SettingsPage) : Route
 }
 
 /** What comes up from below. */
+@Serializable
 sealed interface Sheet {
     /** Questions about a day; [topic] picks the ones offered first. */
+    @Serializable
     data class Ask(val day: String, val topic: Topic) : Sheet
+
+    @Serializable
     data class Notes(val day: String) : Sheet
 
     enum class Topic { TODAY, SLEEP, RECOVERY, LOAD, TRENDS }
@@ -67,7 +72,7 @@ class Navigator private constructor(saved: Saved) {
         private set
     private val stacks = saved.stacks.mapValues { it.value.toMutableStateList() }
     val stack: List<Route> get() = stacks.getValue(tab)
-    var sheet by mutableStateOf<Sheet?>(null)
+    var sheet by mutableStateOf(saved.sheet)
 
     /** Goes up when the tab that is already open is tapped again: scroll to the top. */
     var reselected by mutableIntStateOf(0)
@@ -102,6 +107,12 @@ class Navigator private constructor(saved: Saved) {
         }
     }
 
+    /** Back to the start of the app, with nothing open in any tab. */
+    fun reset() {
+        sheet = null
+        Tab.entries.reversed().forEach(::root)
+    }
+
     /** `today`, `sleep`, `recovery`, `balance`, `vitals`, `trends`, `body`, `notes`, `ask` or `settings`. */
     fun open(link: String?, today: String) {
         sheet = null
@@ -120,12 +131,12 @@ class Navigator private constructor(saved: Saved) {
     }
 
     @Serializable
-    private data class Saved(val tab: Tab, val stacks: Map<Tab, List<Route>>)
+    private data class Saved(val tab: Tab, val stacks: Map<Tab, List<Route>>, val sheet: Sheet? = null)
 
     companion object {
         /** Keeps the place when Android rebuilds the screen. */
         val Saver = Saver<Navigator, String>(
-            save = { nav -> Json.encodeToString(Saved(nav.tab, nav.stacks.mapValues { it.value.toList() })) },
+            save = { nav -> Json.encodeToString(Saved(nav.tab, nav.stacks.mapValues { it.value.toList() }, nav.sheet)) },
             restore = { Navigator(Json.decodeFromString<Saved>(it)) },
         )
     }

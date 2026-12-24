@@ -18,6 +18,11 @@ import com.hussainn7.equilibrium.ui.design.EngravedRule
 fun HeaderRule(scroll: ScrollState, modifier: Modifier = Modifier) {
     val slack = with(LocalDensity.current) { 4.dp.toPx() }
     val isScrolled by remember(scroll, slack) { derivedStateOf { scroll.value > slack } }
+    HeaderRule(isScrolled, modifier)
+}
+
+@Composable
+fun HeaderRule(isScrolled: Boolean, modifier: Modifier = Modifier) {
     val shown = animateFloatAsState(if (isScrolled) 1f else 0f, tween(200), label = "rule")
     EngravedRule(modifier.graphicsLayer { alpha = shown.value })
 }
