@@ -170,6 +170,8 @@ public final class GoogleAuth: @unchecked Sendable {
             .init(name: "code_challenge", value: pkce.challenge),
             .init(name: "code_challenge_method", value: "S256"),
             .init(name: "state", value: state),
+            // Many people have more than one account, and only one of them has the band.
+            .init(name: "prompt", value: "select_account"),
         ]
         return parts.url
     }

@@ -32,6 +32,7 @@ targets:
       properties:
         CFBundleDisplayName: Equilibrium
         EQAppID: $(APP_ID)
+        EQGoogleClientID: $(GOOGLE_CLIENT_ID)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: { UIColorName: Launch }

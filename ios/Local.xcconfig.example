@@ -2,3 +2,5 @@
 APP_ID = com.example.equilibrium
 // Your team id: Xcode › Settings › Accounts, or developer.apple.com/account.
 DEVELOPMENT_TEAM = ABCDE12345
+// Optional: your Google client ID, see docs/FITBIT.md.
+// GOOGLE_CLIENT_ID = 123-abc.apps.googleusercontent.com

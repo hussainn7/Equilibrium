@@ -1,6 +1,8 @@
 #!/bin/zsh
 # Builds Equilibrium.ipa for tools that sign apps with your own Apple ID.
 #   tools/release/ipa.sh [output folder]
+# Everyone who installs it would share a built-in Google client ID, so the one in Local.xcconfig
+# is left out. To include one on purpose, set GOOGLE_CLIENT_ID.
 set -euo pipefail
 repo=${0:A:h:h:h}
 out=${1:-$repo/build}
@@ -13,7 +15,7 @@ trap 'rm -rf "$work"' EXIT
 xcodegen generate --quiet
 xcodebuild -project Equilibrium.xcodeproj -scheme Equilibrium -configuration Release \
   -destination 'generic/platform=iOS' -derivedDataPath "$work/dd" \
-  CODE_SIGNING_ALLOWED=NO build | grep -E 'error:|BUILD'
+  CODE_SIGNING_ALLOWED=NO GOOGLE_CLIENT_ID="${GOOGLE_CLIENT_ID:-}" build | grep -E 'error:|BUILD'
 
 mkdir "$work/Payload"
 cp -R "$work/dd/Build/Products/Release-iphoneos/Equilibrium.app" "$work/Payload/"

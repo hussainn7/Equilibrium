@@ -2,5 +2,9 @@
 // Local.xcconfig and change it there. That file is ignored by git.
 APP_ID = com.hussainn7.equilibrium
 DEVELOPMENT_TEAM =
+// A Google OAuth client of type iOS for this app ID. With it, people simply sign in with
+// Google. Without it, only Settings offers Google, and asks for a client ID there.
+// Google lets an app it hasn't verified have 100 users, so this one stays out of git.
+GOOGLE_CLIENT_ID =
 
 #include? "Local.xcconfig"
