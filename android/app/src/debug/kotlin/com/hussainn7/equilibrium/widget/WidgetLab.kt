@@ -11,6 +11,7 @@ import android.graphics.Path
 import android.graphics.Shader
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.util.SizeF
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.applyCanvas
 import androidx.core.graphics.PathParser
 import androidx.core.graphics.createBitmap
@@ -33,7 +34,7 @@ import java.time.ZoneId
 import kotlin.concurrent.thread
 
 /**
- * Shows widgets in states that are hard to wait for. Opening the app puts the real state back.
+ * Shows widgets in states that are hard to wait for. A fresh start of the app puts the real state back.
  *
  * `-e state <name>` writes that snapshot for the widgets on the home screen.
  * `-e sheet <name>` draws every widget in many sizes into files/lab instead.
@@ -93,9 +94,9 @@ class WidgetLab : BroadcastReceiver() {
             "squircle" to PathParser.createPathFromPathData("M216,0C54,0 0,54 0,216S54,432 216,432 432,378 432,216 378,0 216,0Z"),
             "square" to Path().apply { addRoundRect(0f, 0f, size, size, size * 0.18f, size * 0.18f, Path.Direction.CW) },
         )
-        val light = context.getDrawable(R.mipmap.ic_launcher) as AdaptiveIconDrawable
-        val dark = context.getDrawable(R.mipmap.ic_launcher_dark) as AdaptiveIconDrawable
-        val themed = context.getDrawable(R.drawable.icon_themed)!!.apply { setTint(0xFF16375C.toInt()) }
+        val light = ContextCompat.getDrawable(context, R.mipmap.ic_launcher) as AdaptiveIconDrawable
+        val dark = ContextCompat.getDrawable(context, R.mipmap.ic_launcher_dark) as AdaptiveIconDrawable
+        val themed = ContextCompat.getDrawable(context, R.drawable.icon_themed)!!.apply { setTint(0xFF16375C.toInt()) }
         val looks = mapOf(
             "light" to listOf(light.background, light.foreground), "dark" to listOf(dark.background, dark.foreground),
             "themed" to listOf(0xFFD3E4FF.toInt().toDrawable(), themed),
