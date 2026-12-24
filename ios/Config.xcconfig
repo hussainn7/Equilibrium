@@ -1,0 +1,6 @@
+// The app's identity. To build with your own, copy Local.xcconfig.example to
+// Local.xcconfig and change it there. That file is ignored by git.
+APP_ID = com.hussainn7.equilibrium
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

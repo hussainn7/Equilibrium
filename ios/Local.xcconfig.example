@@ -1,0 +1,4 @@
+// Any identifier nobody else uses. Widgets, app group and Google sign-in follow from it.
+APP_ID = com.example.equilibrium
+// Your team id: Xcode › Settings › Accounts, or developer.apple.com/account.
+DEVELOPMENT_TEAM = ABCDE12345

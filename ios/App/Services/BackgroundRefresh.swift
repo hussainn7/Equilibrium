@@ -5,7 +5,7 @@ import UserNotifications
 /// person asked for one.
 @MainActor
 enum BackgroundRefresh {
-    static let taskID = "com.hussainn7.equilibrium.refresh"
+    static let taskID = "\(AppGroup.appID).refresh"
     private static let notifiedKey = "lastMorningSummary"
 
     static func schedule() {
