@@ -10,13 +10,16 @@ struct DetailScreen<Content: View>: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) { content }
-                .frame(maxWidth: .infinity, alignment: .leading)
+        // Above the content and not laid over it, so VoiceOver reads the header first.
+        VStack(spacing: 0) {
+            header
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) { content }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
         .foregroundStyle(Palette.ink)
         .background { EnamelBackground() }
-        .safeAreaInset(edge: .top, spacing: 0) { header }
     }
 
     private var header: some View {
