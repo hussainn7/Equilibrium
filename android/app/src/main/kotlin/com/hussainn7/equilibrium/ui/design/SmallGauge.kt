@@ -84,7 +84,16 @@ fun VitalsGlyph(positions: List<Double?>, modifier: Modifier = Modifier) {
 }
 
 /** Little drawings for the keys under charts. */
-enum class KeyMark(val width: Int) { BUBBLE(16), RANGE(16), TYPICAL(4), BAND(16), LINE(16), LINES(12), BRACKET(16) }
+enum class KeyMark(val width: Int) {
+    BUBBLE(16), RANGE(16), TYPICAL(4), BAND(16), LINE(16), LINES(12), BRACKET(16),
+
+    /** A typical day as a line across a chart. */
+    TYPICAL_LINE(18),
+    BED_TO_WAKE(10),
+
+    /** Something that adds up over a day. */
+    AMOUNT(10),
+}
 
 @Composable
 fun KeyMark(mark: KeyMark, modifier: Modifier = Modifier) {
@@ -125,6 +134,17 @@ fun KeyMark(mark: KeyMark, modifier: Modifier = Modifier) {
                         lineTo(w - 1, mid + 4)
                     }
                     drawPath(path, colors.ink, style = Stroke(1.4f))
+                }
+                KeyMark.TYPICAL_LINE -> drawLine(
+                    colors.ink, Offset(0f, mid), Offset(w, mid), 1.3f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(1.5f, 3f)),
+                )
+                KeyMark.BED_TO_WAKE -> {
+                    drawRect(colors.steel, Offset(w / 2 - 2, 1f), Size(4f, h - 2))
+                    for (y in listOf(1f, h - 1)) drawRect(colors.ink, Offset(w / 2 - 4, y - 0.75f), Size(8f, 1.5f))
+                }
+                KeyMark.AMOUNT -> {
+                    drawRect(colors.steel, Offset(w / 2 - 2, 2f), Size(4f, h - 2))
+                    drawRect(colors.ink, Offset(w / 2 - 4, 1.25f), Size(8f, 1.5f))
                 }
             }
         }

@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role as SemanticsRole
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -137,10 +138,10 @@ fun Modifier.pressable(onClick: () -> Unit, label: String? = null, enabled: Bool
         .drawBehind { drawRect(color) }
 }
 
-/** The key under a chart. Wraps when the text is large. */
+/** The key under a chart. Wraps when the text is large. TalkBack hears the chart itself. */
 @Composable
 fun ChartKey(vararg items: Pair<KeyMark, String>, modifier: Modifier = Modifier) {
-    FlowRow(modifier, Arrangement.spacedBy(20.dp), Arrangement.spacedBy(8.dp)) {
+    FlowRow(modifier.clearAndSetSemantics {}, Arrangement.spacedBy(20.dp), Arrangement.spacedBy(8.dp)) {
         for ((mark, label) in items) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 KeyMark(mark)
