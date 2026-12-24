@@ -8,6 +8,9 @@ import android.hardware.SensorManager
 import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,8 +19,10 @@ import androidx.compose.runtime.FloatState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
@@ -29,12 +34,16 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
@@ -64,6 +73,8 @@ import kotlin.math.sqrt
  * @param day a new result for this day lets the bubble travel once.
  * @param isStale the data is hours old: the vial steps back.
  * @param showsNumbers off when scores are hidden.
+ * @param bubbleWord the word under the bubble, when it isn't "Now".
+ * @param onDrag set only in the introduction, where the bubble can be played with. Everywhere else it is data.
  */
 @Composable
 fun HeroVial(
@@ -73,6 +84,8 @@ fun HeroVial(
     isToday: Boolean = true,
     isStale: Boolean = false,
     showsNumbers: Boolean = true,
+    bubbleWord: String? = null,
+    onDrag: ((Double) -> Unit)? = null,
 ) {
     val colors = palette
     val density = LocalDensity.current
@@ -81,17 +94,26 @@ fun HeroVial(
     val top = 15 * (textScale - 1) * 1.2f
     val height = 180 + top + 13 * (textScale - 1) * 1.4f
     val measurer = rememberTextMeasurer()
-    val words = remember(reading, isToday, showsNumbers, colors, density) {
-        HeroWords(measurer, Density(density.density, textScale), reading, isToday, showsNumbers, colors)
+    val words = remember(reading, isToday, showsNumbers, bubbleWord, colors, density) {
+        HeroWords(measurer, Density(density.density, textScale), reading, isToday, showsNumbers, bubbleWord, colors)
     }
     val settle = rememberSettle(reading, day, isToday)
     var isOnScreen by remember { mutableStateOf(false) }
     val tilt = rememberTilt(isOnScreen)
 
     Box(
-        modifier.fillMaxWidth().height(height.dp).onVisibilityChanged(minFractionVisible = 0.3f) { isOnScreen = it }.clearAndSetSemantics {
-            contentDescription = "Balance. ${reading.spoken(isToday, showsNumbers)}"
-        },
+        modifier.fillMaxWidth().height(height.dp).onVisibilityChanged(minFractionVisible = 0.3f) { isOnScreen = it }
+            .then(if (onDrag == null) Modifier else Modifier.movesBubble(reading, day, settle, onDrag))
+            .clearAndSetSemantics {
+                contentDescription = "Balance. ${reading.spoken(isToday, showsNumbers)}"
+                if (onDrag != null) {
+                    progressBarRangeInfo = ProgressBarRangeInfo((reading.load ?: 0.0).toFloat(), 0f..100f, steps = 9)
+                    setProgress {
+                        onDrag(it.toDouble())
+                        true
+                    }
+                }
+            },
     ) {
         Canvas(Modifier.matchParentSize()) {
             // The groove runs from edge to edge, also where the page is narrower than the screen.
@@ -134,6 +156,7 @@ private class HeroWords(
     private val reading: VialReading,
     isToday: Boolean,
     showsNumbers: Boolean,
+    bubbleWord: String?,
     private val palette: Palette,
 ) {
     private fun TextMeasurer.word(text: String, color: Color, weight: Int = 500): TextLayoutResult =
@@ -143,7 +166,7 @@ private class HeroWords(
     private val typical = measurer.word("Typical day", palette.ink2)
     private val light = measurer.word("Light", palette.ink2)
     private val hard = measurer.word("Hard", palette.ink2)
-    private val now = measurer.word(if (isToday) "Now" else "Load", palette.steel, 650)
+    private val now = measurer.word(bubbleWord ?: if (isToday) "Now" else "Load", palette.steel, 650)
     private val range = measurer.measure(
         buildAnnotatedString {
             append(
@@ -305,9 +328,31 @@ private fun rememberSettle(reading: VialReading, day: String, isToday: Boolean):
     return settle
 }
 
+/** The bubble goes along with the finger, without the travel of a new result. Moving up or down still scrolls. */
+@Composable
+private fun Modifier.movesBubble(reading: VialReading, day: String, settle: Settle, onDrag: (Double) -> Unit): Modifier {
+    val current by rememberUpdatedState(reading)
+    val move by rememberUpdatedState(onDrag)
+    val density = LocalDensity.current.density
+    var width by remember { mutableIntStateOf(0) }
+    // Where the finger would put the bubble; it may be past the end of the scale.
+    var place by remember { mutableFloatStateOf(0f) }
+    val state = rememberDraggableState { by ->
+        val spec = VialSpec.hero(width / density)
+        place += by / density / (spec.x(1f) - spec.x(0f))
+        val load = BalanceScale(current.typical).load(place)
+        settle.time.floatValue = Settle.REST
+        Settle.last = day to current.copy(load = load)
+        move(load)
+    }
+    return onSizeChanged { width = it.width }.draggable(
+        state, Orientation.Horizontal, onDragStarted = { place = BalanceScale(current.typical).position(current.load ?: 0.0) },
+    )
+}
+
 fun Context.reducesMotion(): Boolean = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
 
-/** Moves only the reflection on the glass. The bubble is data and never follows the hand. */
+/** Moves only the reflection on the glass. The bubble never follows the tilt. */
 @Composable
 private fun rememberTilt(isOnScreen: Boolean): FloatState {
     val context = LocalContext.current

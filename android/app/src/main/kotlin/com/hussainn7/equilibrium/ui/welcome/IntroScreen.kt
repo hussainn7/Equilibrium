@@ -11,11 +11,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -28,50 +30,71 @@ import com.hussainn7.equilibrium.ui.design.Text
 import com.hussainn7.equilibrium.ui.design.VialReading
 import com.hussainn7.equilibrium.ui.design.margin
 import com.hussainn7.equilibrium.ui.design.reducesMotion
+import com.hussainn7.equilibrium.ui.design.tick
 import com.hussainn7.equilibrium.ui.settings.controls.Choices
 import com.hussainn7.equilibrium.ui.settings.controls.Opening
 import com.hussainn7.equilibrium.ui.settings.controls.SmallPrint
 import com.hussainn7.equilibrium.ui.settings.controls.StepScreen
 import kotlinx.coroutines.delay
 
-/** Three moments, in the words Today uses for them. */
-private enum class Moment(val label: String, val verdict: String, val reason: String, load: Double, low: Double, high: Double) {
-    GOOD_NIGHT("Good night", "Room to push", "You slept well, so the range sits high.", 6.0, 40.0, 58.0),
-    AFTER_RUN("After a run", "In balance", "Your run moved the bubble into the range.", 49.0, 40.0, 58.0),
-    SHORT_NIGHT("Short night", "Ease off today", "You slept too little, so the range moves down.", 6.0, 16.0, 34.0),
-    ;
-
-    val reading = VialReading(load, low, high, typical = 36.0, VialReading.State.KNOWN)
+/** Where the bubble is, in words close to the ones Today uses. */
+internal enum class Place(val verdict: String, val reason: String) {
+    BELOW("Room to push", "You slept well, so you can do more today."),
+    BELOW_TIRED("Ease off today", "You slept badly, so aim lower today."),
+    INSIDE("In balance", "This is the right amount for today."),
+    ABOVE("That’s plenty", "More than your body is ready for today."),
 }
 
-/** The whole idea in one drawing: the night sets the range, the day moves the bubble. */
+internal fun introReading(load: Double, sleptWell: Boolean) =
+    VialReading(load, if (sleptWell) 40.0 else 16.0, if (sleptWell) 58.0 else 34.0, typical = 36.0, VialReading.State.KNOWN)
+
+internal fun introPlace(load: Double, sleptWell: Boolean): Place {
+    val reading = introReading(load, sleptWell)
+    return when {
+        load > reading.high -> Place.ABOVE
+        load >= reading.low -> Place.INSIDE
+        sleptWell -> Place.BELOW
+        else -> Place.BELOW_TIRED
+    }
+}
+
+/** The whole idea in one drawing to play with: the night sets the range, the day moves the bubble. */
 @Composable
 internal fun IntroScreen(onNext: () -> Unit, finish: () -> Unit) {
     val context = LocalContext.current
-    var moment by rememberSaveable { mutableStateOf(Moment.GOOD_NIGHT) }
-    // Someone who has touched the drawing plays it alone from then on.
-    var isPlaying by rememberSaveable { mutableStateOf(true) }
+    val view = LocalView.current
+    var sleptWell by rememberSaveable { mutableStateOf(true) }
+    var load by rememberSaveable { mutableDoubleStateOf(6.0) }
+    // Someone who has moved the bubble needs no hint any more.
+    var wasDragged by rememberSaveable { mutableStateOf(false) }
+    var isUntouched by rememberSaveable { mutableStateOf(true) }
     LaunchedEffect(Unit) {
         val isRead = context.getSystemService<AccessibilityManager>()?.isTouchExplorationEnabled == true
         if (isRead || context.reducesMotion()) return@LaunchedEffect
-        // Shows once, unasked, that the bubble answers to the day.
-        delay(2800)
-        if (isPlaying) moment = Moment.AFTER_RUN
-        isPlaying = false
+        // Shows once, unasked, that the bubble moves.
+        delay(1800)
+        if (isUntouched) load = 49.0
+        isUntouched = false
     }
     StepScreen(
         "Equilibrium", stage = Unit, showsBack = false,
         actions = {
-            PrimaryButton("Use my own data", onNext)
+            PrimaryButton("Connect my data", onNext)
             DemoButton(finish)
         },
     ) {
-        Opening(
-            "How much suits you today?",
-            "Your night sets the yellow range. Your day moves the bubble. Between the marks, you are in balance.",
+        Opening("Know when to push and when to rest", "Sleep sets the two lines. Moving pushes the bubble. Land in between.")
+        HeroVial(
+            introReading(load, sleptWell), "welcome", Modifier.padding(top = 8.dp),
+            bubbleWord = if (wasDragged) null else "‹ Drag ›",
+            onDrag = {
+                if (introPlace(it, sleptWell) != introPlace(load, sleptWell)) view.tick()
+                isUntouched = false
+                wasDragged = true
+                load = it
+            },
         )
-        HeroVial(moment.reading, "welcome", Modifier.padding(top = 8.dp))
-        Crossfade(moment, animationSpec = tween(250), label = "moment") { shown ->
+        Crossfade(introPlace(load, sleptWell), animationSpec = tween(200), label = "place") { shown ->
             Column(
                 Modifier.fillMaxWidth().padding(start = margin, end = margin, top = 16.dp).defaultMinSize(minHeight = 50.dp)
                     .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
@@ -82,10 +105,10 @@ internal fun IntroScreen(onNext: () -> Unit, finish: () -> Unit) {
             }
         }
         Choices(
-            Moment.entries.map { it to it.label }, moment,
+            listOf(true to "Slept well", false to "Slept badly"), sleptWell,
             {
-                isPlaying = false
-                moment = it
+                isUntouched = false
+                sleptWell = it
             },
             Modifier.padding(start = margin, end = margin, top = 16.dp, bottom = 24.dp),
         )

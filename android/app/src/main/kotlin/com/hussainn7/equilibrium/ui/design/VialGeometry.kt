@@ -21,6 +21,9 @@ data class BalanceScale(val typical: Double) {
 
     /** 0…1 from the left stop to the right stop. */
     fun position(load: Double): Float = (load.coerceIn(0.0, 100.0) / 100).pow(gamma).toFloat()
+
+    /** The load at a place on the scale, for a finger that moves the bubble. */
+    fun load(position: Float): Double = 100 * position.coerceIn(0f, 1f).toDouble().pow(1 / gamma)
 }
 
 /** What the vial shows. */
