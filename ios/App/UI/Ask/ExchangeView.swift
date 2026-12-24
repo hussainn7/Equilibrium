@@ -36,8 +36,9 @@ struct ExchangeView: View {
         case .writing:
             HStack(spacing: 10) {
                 WorkingMark()
-                Text(exchange.answer.isEmpty ? "\(exchange.source ?? "") is reading your numbers" : "Writing")
+                Text(exchange.answer.isEmpty ? "\(writer?.writer ?? "The model") is reading your numbers" : "Writing")
                     .type(.label).foregroundStyle(Palette.ink2)
+                    .transaction { $0.animation = nil }
             }
             .frame(minHeight: 44)
             .accessibilityElement(children: .combine)
@@ -57,12 +58,24 @@ struct ExchangeView: View {
                 } else {
                     Notice(text: message)
                 }
-                Button("Try again", action: retry).buttonStyle(QuietButtonStyle())
+                Flow(spacing: 28, lineSpacing: 0) {
+                    Button("Try again", action: retry).buttonStyle(QuietButtonStyle())
+                    if message != "Stopped.", let writer {
+                        NavigationLink("Model settings", value: AssistantPage.choice(writer)).buttonStyle(QuietButtonStyle())
+                    }
+                }
             }
         }
     }
 
-    private var source: String { exchange.source.map { "\($0), checked against your numbers" } ?? "By simple rules" }
+    /// Who was asked. Nil when the rules answered.
+    private var writer: AIChoice? { AIChoice.allCases.first { $0.name == exchange.source } }
+
+    private var source: String {
+        guard let writer else { return "By simple rules" }
+        let who = writer == .onDevice ? writer.name : writer.writer
+        return "\(who), checked against your numbers"
+    }
 
     private func line(_ text: String, @ViewBuilder action: () -> some View) -> some View {
         HStack(spacing: 12) {

@@ -115,6 +115,18 @@ extension OnDeviceStatus {
         }
     }
 
+    /// Inside a sentence elsewhere, where the title alone would say too little.
+    var whyNot: String {
+        switch self {
+        case .ready: return ""
+        case .needsNewerSystem: return "The free one built into iPhones needs iOS 26."
+        case .notSupported: return "The free one built into newer iPhones doesn’t run on this one."
+        case .turnedOff: return "The free one on this iPhone is there, but Apple Intelligence is turned off."
+        case .downloading: return "The free one on this iPhone is still downloading."
+        case .languageNotSupported: return "The free one on this iPhone doesn’t speak your language yet."
+        }
+    }
+
     /// For the row in the list.
     var short: String {
         switch self {

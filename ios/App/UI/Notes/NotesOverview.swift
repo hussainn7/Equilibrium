@@ -29,7 +29,7 @@ struct NotesOverview: View {
                 }
             }
             if !findings.waiting.isEmpty {
-                Part("Not enough nights yet") {
+                Part("Still counting") {
                     VStack(alignment: .leading, spacing: 12) {
                         ForEach(findings.waiting) { item in
                             VStack(alignment: .leading, spacing: 2) {

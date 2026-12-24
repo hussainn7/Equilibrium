@@ -104,7 +104,7 @@ struct AskScreen: View {
 
     private var ownQuestion: String {
         switch assistant.settings.choice {
-        case .onDevice: return "This needs a language model. \(assistant.onDevice.title.sentenceEnd) There are other ways, also free ones."
+        case .onDevice: return "This needs a language model. \(assistant.onDevice.whyNot) There are other ways, also free ones."
         case .off: return "This needs a language model, and you chose to use none."
         default: return "This needs a language model. None is connected yet."
         }
@@ -142,7 +142,3 @@ struct AskScreen: View {
 
 /// A question to take along to another app.
 struct Handover: Hashable { let question: String }
-
-private extension String {
-    var sentenceEnd: String { hasSuffix(".") ? self : self + "." }
-}

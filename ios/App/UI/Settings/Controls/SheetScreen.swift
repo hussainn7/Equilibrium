@@ -14,6 +14,7 @@ struct SheetScreen<Content: View>: View {
             VStack(alignment: .leading, spacing: 0) { content }
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .roomAboveKeyboard()
         .foregroundStyle(Palette.ink)
         .background { EnamelBackground() }
         .safeAreaInset(edge: .top, spacing: 0) { header }
@@ -46,8 +47,11 @@ extension View {
     /// For screens that open on top of a sheet's first one: the same height of header, so
     /// the title doesn't jump and the arrow keeps clear of the round corner.
     func insideSheet() -> some View {
-        safeAreaPadding(.top, 8).toolbar(.hidden, for: .navigationBar)
+        safeAreaPadding(.top, 8).roomAboveKeyboard().toolbar(.hidden, for: .navigationBar)
     }
+
+    /// iOS scrolls a focused field just far enough for its text. This shows its frame too.
+    func roomAboveKeyboard() -> some View { safeAreaPadding(.bottom, 26) }
 }
 
 /// Closes the whole sheet, however deep inside it someone is. `dismiss` would only go

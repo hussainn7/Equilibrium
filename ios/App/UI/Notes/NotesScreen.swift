@@ -116,7 +116,7 @@ private struct DayNotes: View {
         let name = DayLabel.short(DayKey.addDays(day, -1), today: model.today)
         switch name {
         case "Today", "Yesterday": return "Anything different \(name.lowercased())?"
-        default: return "Anything different on \(name)?"
+        default: return "Anything different that day?"
         }
     }
 
