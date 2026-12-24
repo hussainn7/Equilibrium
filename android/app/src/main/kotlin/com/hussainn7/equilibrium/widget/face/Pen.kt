@@ -8,6 +8,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
@@ -41,7 +42,7 @@ class Lettering(private val layout: TextLayoutResult, private val density: Densi
 /** Writes in National Park. [density] carries the text size chosen on the phone. */
 class Pen(private val measurer: TextMeasurer, private val density: Density) {
     fun write(text: AnnotatedString, size: Float, weight: Int, color: Color, maxWidth: Float = Float.MAX_VALUE, maxLines: Int = 1): Lettering {
-        val style = fixedStyle(size.sp, weight, color).copy(lineHeight = (size * 1.18f).sp)
+        val style = fixedStyle(size.sp, weight, color).copy(lineHeight = (size * 1.18f).sp, lineBreak = LineBreak.Heading)
         val width = if (maxWidth == Float.MAX_VALUE) Constraints.Infinity else floor(maxWidth * density.density).toInt().coerceAtLeast(1)
         val layout = measurer.measure(
             text, style, TextOverflow.Ellipsis, softWrap = maxLines > 1, maxLines = maxLines,

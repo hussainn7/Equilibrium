@@ -12,14 +12,12 @@ class WeekFace(private val reading: Reading) : Face {
     override fun zoom(width: Float, height: Float) = minOf(width / 320, height / if (height < 290) 215f else 345f).coerceIn(0.8f, 1.3f)
 
     override fun draw(board: Board) = with(board) {
+        // Without a single day there is only the vial to show.
+        if (!reading.isConnected) return@with BalanceWide(reading).draw(board)
         housing()
-        val hasVial = height > 300 || !reading.isConnected
+        val hasVial = height > 300
         val header = if (hasVial) 48f else 40f
         verdictAndTime(reading, if (hasVial) 21f else 18f, header * 0.55f, header - 14)
-        if (!reading.isConnected) {
-            grooveAndVial(reading, VialSize.MEDIUM, crisp((height - 53) / 2))
-            return@with
-        }
         var top = header
         if (hasVial) {
             grooveAndVial(reading, VialSize.MEDIUM, crisp(header))

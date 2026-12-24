@@ -18,7 +18,7 @@ class BalanceSmall(private val reading: Reading) : Face {
         val groove = grooveHeight(VialSize.SMALL) * zoom
         val top = crisp((height - groove) * 0.47f)
         val space = width - 2 * MARGIN
-        pen.fit(reading.headline, 19 * zoom, 600, colors.ink, space, top - 16, maxLines = 2).at(MARGIN, top * 0.53f)
+        pen.fit(reading.headline, 19 * zoom, 600, colors.ink, space, minOf(top - 16, top * 0.66f), maxLines = 2).at(MARGIN, top * 0.53f)
         grooveAndVial(reading, VialSize.SMALL, top, zoom)
 
         val middle = (top + groove + height) / 2 + 1
@@ -103,7 +103,7 @@ class BalanceStrip(private val reading: Reading) : Face {
 }
 
 /** Space between the range and the time, at least. */
-private const val GAP = 8f
+private const val GAP = 10f
 
 /** Both shrink together, so neither looks like an afterthought. */
 private fun Board.rangeAndTime(reading: Reading, rangeSize: Float, timeSize: Float, space: Float): Pair<Lettering, Lettering> {
