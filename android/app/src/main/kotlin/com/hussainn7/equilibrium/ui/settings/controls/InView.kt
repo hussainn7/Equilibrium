@@ -13,7 +13,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 
@@ -24,10 +28,15 @@ fun Modifier.aboveKeyboard(): Modifier {
     val keyboard = WindowInsets.ime
     val density = LocalDensity.current
     var isTyping by remember { mutableStateOf(false) }
+    var size by remember { mutableStateOf(IntSize.Zero) }
     LaunchedEffect(isTyping, keyboard, density) {
-        if (isTyping) snapshotFlow { keyboard.getBottom(density) }.collectLatest { if (it > 0) requester.bringIntoView() }
+        if (!isTyping) return@LaunchedEffect
+        val room = with(density) { 12.dp.toPx() }
+        snapshotFlow { keyboard.getBottom(density) to size }.collectLatest { (height, size) ->
+            if (height > 0) requester.bringIntoView(Rect(0f, 0f, size.width.toFloat(), size.height + room))
+        }
     }
-    return bringIntoViewRequester(requester).onFocusChanged { isTyping = it.hasFocus }
+    return bringIntoViewRequester(requester).onSizeChanged { size = it }.onFocusChanged { isTyping = it.hasFocus }
 }
 
 /** Scrolls to what has just opened, which may lie below the edge of the screen. */
