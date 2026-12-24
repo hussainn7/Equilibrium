@@ -5,12 +5,13 @@ import SwiftUI
 struct BalanceScale: Equatable {
     var typical: Double
 
+    private var gamma: Double { log(0.5) / log(min(max(typical, 20), 60) / 100) }
+
     /// 0…1 from the left stop to the right stop.
-    func position(_ load: Double) -> Double {
-        let t = min(max(typical, 20), 60)
-        let gamma = log(0.5) / log(t / 100)
-        return pow(min(max(load, 0), 100) / 100, gamma)
-    }
+    func position(_ load: Double) -> Double { pow(min(max(load, 0), 100) / 100, gamma) }
+
+    /// The load at a place on the scale, for a finger that moves the bubble.
+    func load(at position: Double) -> Double { 100 * pow(min(max(position, 0), 1), 1 / gamma) }
 }
 
 /// What the vial shows.

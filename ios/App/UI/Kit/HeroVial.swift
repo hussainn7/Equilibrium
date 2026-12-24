@@ -12,12 +12,18 @@ struct HeroVial: View {
     var isStale = false
     /// Off for people who chose words instead of scores.
     var showsNumbers = true
+    /// The word under the bubble. It says "Now", or something else in the introduction.
+    var bubbleWord: String?
+    /// Set only in the introduction, where the bubble can be played with. Everywhere else it is data.
+    var onDrag: ((Double) -> Void)?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .subheadline) private var labelSize = 15.0
     @ScaledMetric(relativeTo: .footnote) private var axisSize = 13.0
     @State private var settle: Settle?
     @State private var tilt = Tilt()
+    /// Where the bubble was when the finger came down, 0…1 on the scale.
+    @State private var grip: Double?
 
     // Text in the drawing stops growing at 1.4×; the verdict above it never does.
     private var label: CGFloat { min(labelSize, 21) }
@@ -28,6 +34,19 @@ struct HeroVial: View {
     private var scale: BalanceScale { BalanceScale(typical: reading.typical) }
 
     var body: some View {
+        if onDrag == nil {
+            vial
+        } else {
+            vial
+                .overlay { GeometryReader { box in SidewaysPan { drag($0, width: box.size.width) } } }
+                .accessibilityAdjustableAction { direction in
+                    let step = direction == .increment ? 10.0 : -10
+                    onDrag?(min(max((reading.load ?? 0) + step, 0), 100))
+                }
+        }
+    }
+
+    private var vial: some View {
         ZStack(alignment: .top) {
             Groove().frame(height: 100).padding(.top, 36 + top)
             TimelineView(.animation(paused: settle == nil)) { time in
@@ -110,7 +129,7 @@ struct HeroVial: View {
         let (typical, typicalWidth) = word("Typical day", Palette.ink2)
         let (light, lightWidth) = word("Light", Palette.ink2)
         let (hard, hardWidth) = word("Hard", Palette.ink2)
-        let (now, nowWidth) = word(isToday ? "Now" : "Load", Palette.steel, 650)
+        let (now, nowWidth) = word(bubbleWord ?? (isToday ? "Now" : "Load"), Palette.steel, 650)
 
         // Now comes first, then Typical day, then Light and Hard.
         var typicalX = spec.x(scale.position(scale.typical))
@@ -137,6 +156,18 @@ struct HeroVial: View {
     }
 
     // MARK: Motion
+
+    /// The bubble goes along with the finger, without the travel of a new result.
+    private func drag(_ phase: SidewaysPan.Phase, width: CGFloat) {
+        guard case .moved(let by) = phase else { return grip = nil }
+        let spec = VialSpec.hero(width), start = grip ?? scale.position(reading.load ?? 0)
+        grip = start
+        var moved = reading
+        moved.load = scale.load(at: start + by / (spec.x(1) - spec.x(0)))
+        settle = nil
+        Settle.last = (day, moved)
+        if let load = moved.load { onDrag?(load) }
+    }
 
     private func frame(_ spec: VialSpec, at date: Date) -> VialFrame {
         let target = VialDrawing(spec: spec, reading: reading).frame(scale)
@@ -208,7 +239,7 @@ private struct Settle {
     }
 }
 
-/// Moves only the reflection on the glass. The bubble is data and never follows the hand.
+/// Moves only the reflection on the glass. The bubble never follows the tilt.
 @MainActor
 @Observable
 private final class Tilt {
