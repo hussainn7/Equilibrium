@@ -54,7 +54,8 @@ struct AgeDial: View {
 
     private func remark(_ age: Int) -> String {
         if model.settings.ageIsManual || age != model.settings.age { return "years" }
-        return model.settings.source == .google ? "from Google, or assumed" : "assumed until you set it"
+        // Without a word from the person, only Google can have changed it.
+        return model.settings.age == Settings().age ? "assumed until you set it" : "from Google"
     }
 }
 

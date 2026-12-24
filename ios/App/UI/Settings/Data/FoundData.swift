@@ -137,7 +137,18 @@ struct SyncScale: View {
 
     private var words: String {
         guard let progress, progress.done > 0 else { return "Starting" }
-        let latest = progress.latest.map { ". Last in: \($0 == .hrv ? "HRV" : $0.label.lowercased())" } ?? ""
+        let latest = progress.latest.map { ". Last in: \($0.midSentence)" } ?? ""
         return "\(progress.done) of \(progress.total) kinds of data read\(latest)"
+    }
+}
+
+private extension SyncMetric {
+    /// "resting heart rate", but "HRV" and "VO₂ max".
+    var midSentence: String {
+        switch self {
+        case .hrv: return "HRV"
+        case .vo2Max: return label
+        default: return label.lowercased()
+        }
     }
 }

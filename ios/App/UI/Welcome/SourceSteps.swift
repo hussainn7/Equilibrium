@@ -2,7 +2,6 @@ import SwiftUI
 
 /// How Fitbit data gets into Apple Health, and what doesn't come along.
 struct HealthSteps: View {
-    var remark: String?
     @Environment(\.openURL) private var openURL
 
     /// The store page offers "Open" when the app is installed.
@@ -11,7 +10,6 @@ struct HealthSteps: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Opening("Two short steps", "Your band already sends its data to the Google Health app. Apple Health passes it on to this one.")
-            if let remark { Notice(text: remark).padding(.horizontal, margin).padding(.bottom, 26) }
             EngravedRule()
             Part("1. In Google Health") {
                 VStack(alignment: .leading, spacing: 8) {
@@ -42,7 +40,6 @@ struct HealthSteps: View {
 /// Reading from Google with a client ID that belongs to the person.
 struct GoogleSteps: View {
     @Binding var clientID: String
-    var remark: String?
     let submit: () -> Void
     @Environment(\.openURL) private var openURL
 
@@ -66,7 +63,6 @@ struct GoogleSteps: View {
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                    if let remark { Notice(text: remark) }
                     Text("A client ID isn’t a password and holds no secret.").type(.label).foregroundStyle(Palette.ink2)
                 }
             }

@@ -144,7 +144,7 @@ private struct NavigationSourceRows: View {
 
     var body: some View {
         ForEach([DataSource.appleHealth, .google], id: \.self) { source in
-            NavigationLink(value: SettingsPage.connect(source)) { SourceRowLabel(source: source, isCurrent: source == current) }
+            NavigationLink(value: SettingsPage.connect(source)) { SourceRowLabel(source: source, current: current) }
                 .buttonStyle(RowButtonStyle())
             EngravedRule()
         }

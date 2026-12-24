@@ -22,6 +22,7 @@ struct StepScreen<Content: View, Actions: View>: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
+        .roomAboveKeyboard()
         .foregroundStyle(Palette.ink)
         .background { EnamelBackground() }
         .safeAreaInset(edge: .top, spacing: 0) { header }

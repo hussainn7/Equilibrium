@@ -34,14 +34,15 @@ struct SourceScreen: View {
 /// One way to real data: what it is called, what it takes and what it brings.
 struct SourceRowLabel: View {
     let source: DataSource
-    var isCurrent = false
+    /// What is connected now. Apple Health is only recommended as a first source.
+    var current: DataSource?
 
     var body: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 5) {
                 TaggedTitle(
                     title: source == .google ? "Google directly" : "Apple Health",
-                    tag: isCurrent ? "Connected" : source == .appleHealth ? "Recommended" : nil
+                    tag: source == current ? "Connected" : source == .appleHealth && current == nil ? "Recommended" : nil
                 )
                 Text(text).type(.label).foregroundStyle(Palette.ink2)
             }

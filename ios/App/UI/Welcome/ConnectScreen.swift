@@ -12,7 +12,7 @@ struct ConnectScreen: View {
     @State private var stage = Stage.steps
     @State private var found = FoundData()
     @State private var clientID = ""
-    /// Said under the steps, such as a cancelled sign-in.
+    /// Said right above the button, where the eyes are, such as a cancelled sign-in.
     @State private var remark: String?
     /// Counts the tries, so a late answer to an earlier one changes nothing.
     @State private var attempt = 0
@@ -40,7 +40,12 @@ struct ConnectScreen: View {
         }
         .animation(.easeOut(duration: 0.25), value: model.isSyncing)
         .animation(.easeOut(duration: 0.25), value: stage)
+        .animation(.easeOut(duration: 0.25), value: remark)
         .onAppear { clientID = model.settings.googleClientID }
+        .onChange(of: remark) { _, new in
+            if let new { AccessibilityNotification.Announcement(new).post() }
+        }
+        .onChange(of: clientID) { remark = nil }
         .task(id: attempt) { await watch() }
     }
 
@@ -50,9 +55,9 @@ struct ConnectScreen: View {
 
     @ViewBuilder private var steps: some View {
         if source == .google {
-            GoogleSteps(clientID: $clientID, remark: remark, submit: connect)
+            GoogleSteps(clientID: $clientID, submit: connect)
         } else {
-            HealthSteps(remark: remark)
+            HealthSteps()
         }
     }
 
@@ -69,6 +74,9 @@ struct ConnectScreen: View {
         } else {
             switch stage {
             case .steps, .waiting:
+                if let remark {
+                    Notice(text: remark).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 12)
+                }
                 Button(action: connect) {
                     if isSlow {
                         Text("Ask again")
@@ -99,6 +107,8 @@ struct ConnectScreen: View {
 
     private func connect() {
         remark = nil
+        // Makes room, so that an answer never covers the field it is about.
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         if source == .google {
             guard GoogleOAuthConfig(clientID: clientID).isValid else {
                 remark = AuthError.invalidClientID.localizedDescription
