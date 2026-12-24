@@ -8,6 +8,7 @@ struct AskScreen: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var path = NavigationPath()
     @State private var draft = ""
 
@@ -36,7 +37,7 @@ struct AskScreen: View {
                 .scrollDismissesKeyboard(.interactively)
                 .onChange(of: exchanges.last?.id) { _, id in
                     guard let id else { return }
-                    withAnimation(.easeOut(duration: 0.3)) { scroll.scrollTo(id, anchor: .top) }
+                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.3)) { scroll.scrollTo(id, anchor: .top) }
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {

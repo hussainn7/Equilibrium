@@ -4,6 +4,7 @@ import UserNotifications
 /// Three values the scores are built on. Each opens in place, one at a time.
 struct AboutYou: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var open: Item?
 
     private enum Item { case age, heart, sleep }
@@ -49,7 +50,7 @@ struct AboutYou: View {
         let isOpen = open == item
         return VStack(alignment: .leading, spacing: 0) {
             Button {
-                withAnimation(.easeOut(duration: 0.25)) { open = isOpen ? nil : item }
+                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.25)) { open = isOpen ? nil : item }
             } label: {
                 LineLabel(title: title, detail: detail, showsArrow: false) {
                     Icon(.down).foregroundStyle(Palette.tick).rotationEffect(.degrees(isOpen ? 180 : 0))

@@ -10,14 +10,17 @@ struct SheetScreen<Content: View>: View {
     @Environment(\.closeSheet) private var close
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) { content }
-                .frame(maxWidth: .infinity, alignment: .leading)
+        // Above the content and not laid over it, so VoiceOver reads the header first.
+        VStack(spacing: 0) {
+            header
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) { content }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .roomAboveKeyboard()
         }
-        .roomAboveKeyboard()
         .foregroundStyle(Palette.ink)
         .background { EnamelBackground() }
-        .safeAreaInset(edge: .top, spacing: 0) { header }
         .toolbar(.hidden, for: .navigationBar)
     }
 

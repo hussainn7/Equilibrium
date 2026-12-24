@@ -3,6 +3,7 @@ import SwiftUI
 /// The exact text, letter by letter. Not a description of it.
 struct SentPage: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showsInstructions = false
 
     var body: some View {
@@ -14,7 +15,7 @@ struct SentPage: View {
                 Opening("Nothing yet", "There is no day to summarise, so there is nothing that could be sent. Come back once your data is in.")
             }
             EngravedRule()
-            Button { withAnimation(.easeOut(duration: 0.25)) { showsInstructions.toggle() } } label: {
+            Button { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.25)) { showsInstructions.toggle() } } label: {
                 LineLabel(title: "The instructions before it", detail: "the same for everyone", showsArrow: false) {
                     Icon(.down).foregroundStyle(Palette.tick).rotationEffect(.degrees(showsInstructions ? 180 : 0))
                 }

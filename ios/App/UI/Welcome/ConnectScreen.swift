@@ -79,7 +79,11 @@ struct ConnectScreen: View {
 
     @ViewBuilder private var actions: some View {
         if model.isSyncing {
-            if isFirstRun { demo }
+            if isFirstRun {
+                demo
+            } else {
+                Button("Carry on in the background", action: finish).buttonStyle(QuietButtonStyle())
+            }
         } else {
             switch stage {
             case .steps, .waiting:

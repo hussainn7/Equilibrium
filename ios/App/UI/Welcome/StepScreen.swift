@@ -14,22 +14,25 @@ struct StepScreen<Content: View, Actions: View>: View {
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                content
-                // Very large buttons would leave no room for the text above them.
-                if textSize.isAccessibilitySize { buttons }
+        // Above the content and not laid over it, so VoiceOver reads the header first.
+        VStack(spacing: 0) {
+            header
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    content
+                    // Very large buttons would leave no room for the text above them.
+                    if textSize.isAccessibilitySize { buttons }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .id(page)
+            .onChange(of: page) { AccessibilityNotification.ScreenChanged().post() }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollDismissesKeyboard(.interactively)
+            .roomAboveKeyboard()
         }
-        .id(page)
-        .onChange(of: page) { AccessibilityNotification.ScreenChanged().post() }
-        .scrollBounceBehavior(.basedOnSize)
-        .scrollDismissesKeyboard(.interactively)
-        .roomAboveKeyboard()
         .foregroundStyle(Palette.ink)
         .background { EnamelBackground() }
-        .safeAreaInset(edge: .top, spacing: 0) { header }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if !textSize.isAccessibilitySize {
                 buttons
