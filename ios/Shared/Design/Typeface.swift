@@ -140,7 +140,7 @@ struct DurationText: View {
             if total < 60 {
                 Text("\(total)") + Text(" min").font(unit)
             } else {
-                Text("\(total / 60)") + Text(" h ").font(unit) + Text(String(format: "%02d", total % 60))
+                Text("\(total / 60)") + Text(" h  ").font(unit) + Text(String(format: "%02d", total % 60))
             }
         }
         .type(role, weight: weight)
