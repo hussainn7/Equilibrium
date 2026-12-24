@@ -3,7 +3,6 @@ package com.hussainn7.equilibrium.ui.ask
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
@@ -84,7 +83,7 @@ fun HandoffPage(day: String, question: String) {
             Exact(prompt, Modifier.padding(top = 12.dp, bottom = 24.dp))
         }
         Column(
-            Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = margin, vertical = 20.dp), Arrangement.spacedBy(4.dp),
+            Modifier.fillMaxWidth().padding(start = margin, end = margin, top = 20.dp), Arrangement.spacedBy(4.dp),
             Alignment.CenterHorizontally,
         ) {
             PrimaryButton(

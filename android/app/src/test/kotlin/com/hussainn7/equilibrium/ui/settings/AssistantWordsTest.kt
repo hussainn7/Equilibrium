@@ -71,5 +71,6 @@ class AssistantWordsTest {
         assertEquals(models, matching(models, " "))
         assertEquals(listOf("maker/small"), matching(models, "MAKER").map { it.id })
         assertEquals(listOf("other/large"), matching(models, "large ").map { it.id })
+        assertEquals(listOf("other/large"), matching(models, "large other").map { it.id })
     }
 }

@@ -114,7 +114,10 @@ fun AskScreen(day: String, topic: Sheet.Topic, close: () -> Unit) {
                         }
                         LineRow(
                             "Ask in another app",
-                            { navigator.open(Route.Setting(SettingsPage.Handoff(day, exchanges.lastOrNull()?.question.orEmpty()))) },
+                            {
+                                val question = draft.text.trim().toString().ifEmpty { exchanges.lastOrNull()?.question.orEmpty() }
+                                navigator.open(Route.Setting(SettingsPage.Handoff(day, question)))
+                            },
                             detail = "ChatGPT, Claude or Gemini",
                         )
                     }

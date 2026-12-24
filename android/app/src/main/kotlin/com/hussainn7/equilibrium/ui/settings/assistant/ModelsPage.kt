@@ -111,8 +111,8 @@ fun ModelsPage() {
 private const val MANY = 12
 
 internal fun matching(models: List<AiModel>, search: String): List<AiModel> {
-    val words = search.trim()
-    return if (words.isEmpty()) models else models.filter { it.name.contains(words, true) || it.id.contains(words, true) }
+    val words = search.split(' ').filter { it.isNotEmpty() }
+    return models.filter { model -> words.all { model.name.contains(it, true) || model.id.contains(it, true) } }
 }
 
 @Composable
