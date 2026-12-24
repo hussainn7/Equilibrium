@@ -131,3 +131,11 @@ struct BubbleShape: Shape {
         return p
     }
 }
+
+extension VialReading {
+    /// The words under the vial, for people who switched scores off.
+    var loadWord: String {
+        let position = BalanceScale(typical: typical).position(load ?? 0)
+        return position < 0.35 ? "Light" : (position < 0.65 ? "Typical" : "Hard")
+    }
+}

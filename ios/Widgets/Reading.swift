@@ -51,7 +51,7 @@ struct Reading: TimelineEntry {
 
     var load: String {
         guard let s = today else { return "–" }
-        return s.hidesScores ? Words.day(s.state, isToday: true) : "\(Int(s.load.rounded()))"
+        return s.hidesScores ? vial.loadWord : "\(Int(s.load.rounded()))"
     }
 
     var spoken: String { "\(headline). \(today == nil ? "" : vial.spoken()) \(time)" }
