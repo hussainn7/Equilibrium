@@ -3,8 +3,9 @@ import Foundation
 /// Everything the app keeps on disk: one JSON file for synced days and one for the
 /// journal. Nothing here ever leaves the phone.
 public actor DayStore {
-    /// Minute-by-minute heart rate is dropped after this many days.
-    public static let heartRateDays = 60
+    /// Minute-by-minute heart rate is dropped after this many days. Longer than any chart
+    /// reaches back, because a day without it falls back to an estimated load.
+    public static let heartRateDays = 100
 
     private let daysURL: URL
     private let journalURL: URL

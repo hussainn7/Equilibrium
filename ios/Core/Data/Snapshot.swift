@@ -70,6 +70,10 @@ public struct Snapshot: Codable, Hashable, Sendable {
     }
 
     public func write(to directory: URL) throws {
-        try DayStore.encoder.encode(self).write(to: directory.appendingPathComponent(Self.fileName), options: .atomic)
+        var url = directory.appendingPathComponent(Self.fileName)
+        try DayStore.encoder.encode(self).write(to: url, options: .atomic)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? url.setResourceValues(values)
     }
 }
