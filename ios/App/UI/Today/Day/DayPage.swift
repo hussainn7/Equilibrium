@@ -5,6 +5,8 @@ struct DayPage {
     let key: String
     let isToday: Bool
     let isEvening: Bool
+    /// Last night may still arrive. By the evening it won't.
+    var isWaiting: Bool { isToday && !isEvening }
     /// nil when nothing has arrived for the day yet.
     let day: DaySummary?
     let brief: Brief
@@ -43,7 +45,7 @@ struct DayPage {
         isToday = key == source.today
         isEvening = isToday && source.isEvening
         day = source.summaries[key]
-        brief = model.brief(for: key) ?? Self.empty(isToday: isToday, hasData: model.hasData)
+        brief = Self.brief(day, model.brief(for: key), isToday: isToday, isEvening: isEvening, hasData: model.hasData)
         let earlier = source.summaries.keys.filter { $0 < key }.max()
         reading = day.map(VialReading.init) ?? VialReading(
             load: nil, low: 0, high: 0,
@@ -55,20 +57,27 @@ struct DayPage {
         after = isToday ? nil : source.summaries.keys.filter { $0 > key }.min() ?? source.today
     }
 
-    private static func empty(isToday: Bool, hasData: Bool) -> Brief {
+    /// The engine's words, and others for days it knows nothing about.
+    private static func brief(_ day: DaySummary?, _ brief: Brief?, isToday: Bool, isEvening: Bool, hasData: Bool) -> Brief {
         guard hasData else {
             return Brief(headline: "Nothing here yet", detail: "Wear your band for a night. Your first day shows up here after it syncs.")
         }
-        return isToday
-            ? Brief(headline: "Waiting for last night", detail: "Your day starts here once your band has synced.")
-            : Brief(headline: "No data", detail: "Your band sent nothing for this day.")
+        guard let day, let brief else {
+            guard isToday else { return Brief(headline: "No data", detail: "Your band sent nothing for this day.") }
+            return isEvening
+                ? Brief(headline: "No data yet today", detail: "Your day shows up here once your band has synced.")
+                : Brief(headline: "Waiting for last night", detail: "Your day starts here once your band has synced.")
+        }
+        if isEvening, day.recovery == nil, day.sleep?.hasData != true {
+            return Brief(headline: "No night recorded", detail: "So there is no recovery and no range today. Your load still counts.")
+        }
+        return brief
     }
 
     /// What suits the rest of the day, unless it only repeats the range on the vial.
     var action: String? {
-        guard let action = brief.action, let day else { return nil }
+        guard let action = brief.action, let day, day.recovery?.isCalibrating == false else { return nil }
         if isEvening { return action }
-        guard day.recovery?.isCalibrating == false else { return nil }
         return day.balance.state == .room && day.flagged.isEmpty ? nil : action
     }
 

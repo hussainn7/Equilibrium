@@ -54,8 +54,8 @@ struct HeartPart: View {
             .accessibilityLabel("Heart rate through the day")
             .accessibilityValue(spoken)
             ChartKey(items: key)
-            if let gap {
-                Text(gap).type(.axis).foregroundStyle(Palette.ink2)
+            if let note = gap ?? learning {
+                Text(note).type(.axis).foregroundStyle(Palette.ink2)
             }
         }
     }
@@ -69,7 +69,7 @@ struct HeartPart: View {
 
     private var key: [(mark: KeyMark, label: String)] {
         var items: [(mark: KeyMark, label: String)] = [(.lines, "Heart rate, bpm")]
-        if let heart { items.append(heart.usual == nil ? (.band, "Learning your usual") : (.band, "Your usual")) }
+        if heart?.usual != nil { items.append((.band, "Your usual")) }
         if !workouts.isEmpty { items.append((.bracket, "Workout")) }
         return items
     }
@@ -92,6 +92,11 @@ struct HeartPart: View {
         guard page.isToday, let last = heart?.lastMinute, let now = minuteNow, now - last > 180,
               let midnight = DayKey.date(from: page.key) else { return nil }
         return "No heart rate since \(DayLabel.time(midnight.addingTimeInterval(last * 60)))."
+    }
+
+    private var learning: String? {
+        guard let heart, heart.usual == nil else { return nil }
+        return "Learning your usual. It joins the chart after a few more days."
     }
 
     private var spoken: String {

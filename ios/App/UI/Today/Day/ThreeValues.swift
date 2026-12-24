@@ -99,7 +99,7 @@ struct ThreeValues: View {
 
     private var recovery: Item {
         var value = Item.Value.none
-        var words = page.isToday ? "not in yet" : "not recorded"
+        var words = page.isWaiting ? "not in yet" : "not recorded"
         if let day = page.day, let recovery = day.recovery {
             // Without three nights to compare with, a score would be made up.
             let isKnown = recovery.components.contains { $0.normal != nil }
@@ -120,7 +120,7 @@ struct ThreeValues: View {
 
     private var sleep: Item {
         guard let sleep = page.day?.sleep, sleep.hasData else {
-            return Item(title: "Sleep", value: .none, comparison: page.isToday ? "not in yet" : "not recorded", route: .sleep(page.key))
+            return Item(title: "Sleep", value: .none, comparison: page.isWaiting ? "not in yet" : "not recorded", route: .sleep(page.key))
         }
         return Item(
             title: "Sleep", value: .minutes(sleep.sleptMinutes),
@@ -134,7 +134,7 @@ struct ThreeValues: View {
         }
         return Item(
             title: "Load", value: .text(model.settings.hideScores ? page.reading.loadWord : "\(Int(load.rounded()))"),
-            comparison: Words.load(day.balance, isToday: page.isToday), route: .balance(page.key)
+            comparison: day.loadWord(isToday: page.isToday), route: .balance(page.key)
         )
     }
 }

@@ -119,7 +119,7 @@ private struct VitalsRow: View {
     }
 
     private var words: String {
-        guard let day = page.day, !measured.isEmpty else { return page.isToday ? "Not in yet" : "None that night" }
+        guard let day = page.day, !measured.isEmpty else { return page.isWaiting ? "Not in yet" : (page.isToday ? "None last night" : "None that night") }
         return Words.vitals(day.vitals)
     }
 }

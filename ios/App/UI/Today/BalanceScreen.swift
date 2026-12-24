@@ -239,7 +239,7 @@ private struct DaysPart: View {
 
     @State private var selection: String?
 
-    private var summary: String { Words.week(content.days.compactMap(\.day), today: today) }
+    private var summary: String { content.days.compactMap(\.day).rangeSummary(today: today) }
 
     var body: some View {
         Part(title: "Two weeks", trailing: { Text(selection.map(reading) ?? summary) }) {
@@ -260,7 +260,7 @@ private struct DaysPart: View {
     private func reading(_ key: String) -> String {
         let name = DayLabel.short(key, today: today)
         guard let day = content.days.first(where: { $0.key == key })?.day else { return "\(name), no data" }
-        guard showsNumbers else { return "\(name), \(Words.day(day.balance.state, isToday: key == today).lowercased())" }
+        guard showsNumbers else { return "\(name), \(day.rangeWord(isToday: key == today).lowercased())" }
         let load = Int(day.load.score.rounded())
         guard let range = range(day) else { return "\(name), \(load), no range" }
         return "\(name), \(load), range \(Int(range.lowerBound.rounded()))–\(Int(range.upperBound.rounded()))"

@@ -12,7 +12,7 @@ struct WeekPart: View {
     private var days: [DaySummary] { page.week.compactMap(\.day) }
 
     var body: some View {
-        Part(page.isToday ? "This week" : "That week", trailing: Words.week(days, today: page.isToday ? page.key : "")) {
+        Part(page.isToday ? "This week" : "That week", trailing: days.rangeSummary(today: page.isToday ? page.key : "")) {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(spacing: 0) {
                     ForEach(page.week) { row($0) }
@@ -55,7 +55,7 @@ struct WeekPart: View {
     }
 
     private func word(_ item: DayPage.WeekDay, _ isShown: Bool) -> some View {
-        Text(item.day.map { Words.day($0.balance.state, isToday: page.isToday && isShown) } ?? "No data")
+        Text(item.day?.rangeWord(isToday: page.isToday && isShown) ?? "No data")
             .type(.label, weight: isShown ? 650 : 500).foregroundStyle(Palette.ink2).lineLimit(1)
     }
 
@@ -65,7 +65,7 @@ struct WeekPart: View {
 
     private func spoken(_ item: DayPage.WeekDay) -> String {
         guard let day = item.day else { return "No data" }
-        let word = Words.day(day.balance.state, isToday: page.isToday && item.id == page.key)
+        let word = day.rangeWord(isToday: page.isToday && item.id == page.key)
         guard day.balance.state != .unknown else { return "\(word), load \(Int(day.load.score.rounded()))" }
         return "\(word), load \(Int(day.load.score.rounded())), range \(Int(day.balance.targetLow.rounded())) to \(Int(day.balance.targetHigh.rounded()))"
     }

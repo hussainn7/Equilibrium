@@ -18,8 +18,8 @@ struct NightPart: View {
             .accessibilityLabel(title)
             .accessibilityValue(spoken(session, sleep))
         } else {
-            Part(title, trailing: page.isToday ? "Not in yet" : "Not recorded") {
-                Text(page.isToday ? "It shows up here after your band has synced." : "Your band didn’t record this night.")
+            Part(title, trailing: page.isWaiting ? "Not in yet" : "Not recorded") {
+                Text(page.isWaiting ? "It shows up here after your band has synced." : "Your band didn’t record this night.")
                     .type(.row).foregroundStyle(Palette.ink2)
             }
         }
@@ -118,7 +118,11 @@ private struct StageLengths: View {
                         cell(stage)
                     }
                 }
-                Flow(spacing: 24, lineSpacing: 12) { ForEach(SleepStage.shown, id: \.self, content: cell) }
+                Grid(alignment: .leading, horizontalSpacing: 40, verticalSpacing: 12) {
+                    ForEach([0, 2], id: \.self) { i in
+                        GridRow { ForEach(SleepStage.shown[i..<i + 2], id: \.self, content: cell) }
+                    }
+                }
             }
         }
     }

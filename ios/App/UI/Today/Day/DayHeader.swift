@@ -51,7 +51,7 @@ struct DayHeader: View {
             Text("Updating").foregroundStyle(Palette.ink2)
         } else if model.isDemo {
             Text("Demo data").foregroundStyle(Palette.ink2)
-        } else if model.lastSync != nil {
+        } else if model.lastSync != nil, model.hasData {
             let time = Clock.moment(model.dataTime, today: model.today)
             ViewThatFits(in: .horizontal) {
                 Text("Data from \(time)")
