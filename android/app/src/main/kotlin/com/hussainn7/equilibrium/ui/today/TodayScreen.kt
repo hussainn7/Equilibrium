@@ -31,6 +31,7 @@ import com.hussainn7.equilibrium.core.model.DayKey
 import com.hussainn7.equilibrium.data.AppProblem
 import com.hussainn7.equilibrium.ui.design.EngravedRule
 import com.hussainn7.equilibrium.ui.design.QuietButton
+import com.hussainn7.equilibrium.ui.design.lightTick
 import com.hussainn7.equilibrium.ui.design.tick
 import com.hussainn7.equilibrium.ui.shell.LocalApp
 import com.hussainn7.equilibrium.ui.shell.LocalDay
@@ -101,6 +102,7 @@ fun TodayScreen() {
             isRefreshing,
             onRefresh = {
                 isRefreshing = true
+                view.lightTick()
                 scope.launch {
                     repository.sync().join()
                     // Long enough to see that something happened, also when there was nothing to fetch.
