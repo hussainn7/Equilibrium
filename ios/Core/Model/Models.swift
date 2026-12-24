@@ -231,6 +231,23 @@ public enum JournalFactor: String, Codable, CaseIterable, Sendable, Identifiable
     case alcohol, lateCaffeine, lateMeal, stress, sick, screens, travel, sauna, meditation
 
     public var id: String { rawValue }
+
+    public var label: String {
+        switch self {
+        case .alcohol: return "Alcohol"
+        case .lateCaffeine: return "Late caffeine"
+        case .lateMeal: return "Late meal"
+        case .stress: return "Stress"
+        case .sick: return "Feeling unwell"
+        case .screens: return "Screens in bed"
+        case .travel: return "Travel"
+        case .sauna: return "Sauna"
+        case .meditation: return "Meditation"
+        }
+    }
+
+    /// For the middle of a sentence.
+    public var words: String { label.lowercased() }
 }
 
 /// What happened the evening and day *before* waking up on `date`.

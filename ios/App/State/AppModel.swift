@@ -41,6 +41,8 @@ final class AppModel {
     private(set) var today = DayKey.today()
     var selectedDay = DayKey.today()
 
+    let assistant = Assistant()
+
     private let store: DayStore
     private let auth: GoogleAuth
     private let endpoints: GoogleEndpoints
@@ -82,6 +84,20 @@ final class AppModel {
     func series(_ count: Int, endingAt key: String? = nil, _ value: (DaySummary) -> Double?) -> [(day: String, value: Double)] {
         DayKey.last(count, endingAt: key ?? today).compactMap { day in
             summaries[day].flatMap(value).map { (day, $0) }
+        }
+    }
+
+    /// Days before `key`, oldest first.
+    func history(before key: String, _ count: Int = 35) -> [DaySummary] {
+        DayKey.last(count, endingAt: DayKey.addDays(key, -1)).compactMap { summaries[$0] }
+    }
+
+    /// What a model gets to see about a day: finished statements, never raw samples.
+    func context(for key: String) -> DailyContext? {
+        summaries[key].map {
+            DailyContextBuilder.build(
+                $0, history: history(before: key), journal: journal[key]?.factors ?? [], effects: factorEffects
+            )
         }
     }
 
@@ -285,6 +301,7 @@ final class AppModel {
     /// Removes everything the app has stored on this phone.
     func eraseEverything() async {
         auth.disconnect()
+        assistant.eraseEverything()
         await store.wipe()
         days = [:]
         journal = [:]
