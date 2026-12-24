@@ -2,9 +2,7 @@ package com.hussainn7.equilibrium.widget.face
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.translate
 import com.hussainn7.equilibrium.ui.design.VialSize
-import com.hussainn7.equilibrium.ui.design.staticVial
 import com.hussainn7.equilibrium.widget.Reading
 import com.hussainn7.equilibrium.widget.face.Board.Companion.MARGIN
 import com.hussainn7.equilibrium.widget.face.Board.Companion.grooveHeight
@@ -37,10 +35,11 @@ class WeekFace(private val reading: Reading) : Face {
 
     private fun Board.days(top: Float, bottom: Float) {
         val row = (bottom - top) / reading.week.size
+        val zoom = (row / 30).coerceIn(1f, 1.35f)
         class Words(day: Reading.Day) {
             private val weight = if (day.isToday) 650 else 500
-            val name = pen.fit(day.name, 14f, weight, colors.ink, width * 0.2f, row * 0.55f)
-            val word = pen.fit(day.word, 14f, weight, if (day.isToday) colors.ink else colors.ink2, width * 0.3f, row * 0.55f)
+            val name = pen.fit(day.name, 14 * zoom.coerceAtMost(1.1f), weight, colors.ink, width * 0.2f, row * 0.55f)
+            val word = pen.fit(day.word, 14 * zoom.coerceAtMost(1.1f), weight, if (day.isToday) colors.ink else colors.ink2, width * 0.3f, row * 0.55f)
         }
 
         val words = reading.week.map(::Words)
@@ -54,7 +53,7 @@ class WeekFace(private val reading: Reading) : Face {
         reading.week.forEachIndexed { i, day ->
             val y = top + (i + 0.5f) * row
             words[i].name.at(MARGIN, y)
-            scope.translate(left, crisp(y - 11)) { staticVial(day.vial, VialSize.ROW, colors, right - left) }
+            vial(day.vial, VialSize.ROW, left, crisp(y - 11 * zoom), right - left, zoom)
             words[i].word.endingAt(width - MARGIN, y)
         }
     }

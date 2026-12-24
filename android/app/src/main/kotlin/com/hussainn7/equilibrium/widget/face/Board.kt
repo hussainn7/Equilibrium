@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import com.hussainn7.equilibrium.ui.design.Palette
+import com.hussainn7.equilibrium.ui.design.VialReading
 import com.hussainn7.equilibrium.ui.design.VialSize
 import com.hussainn7.equilibrium.ui.design.groove
 import com.hussainn7.equilibrium.ui.design.staticVial
@@ -49,22 +50,19 @@ class Board(val scope: DrawScope, val width: Float, val height: Float, val color
         scope.scale(zoom, Offset(0f, top)) {
             translate(top = top) { groove(colors, 0f, grooveHeight(size), width / zoom) }
         }
-        vial(reading, size, margin, top, width - 2 * margin, zoom)
+        vialOf(reading, size, margin, top, width - 2 * margin, zoom)
     }
 
-    /** Only the vial with its scale. Data that is hours old lets it step back. */
-    fun vial(reading: Reading, size: VialSize, left: Float, top: Float, width: Float, zoom: Float = 1f) {
-        val drawing: DrawScope.() -> Unit = {
-            scale(zoom, Offset(left, top)) {
-                translate(left, top) { staticVial(reading.vial, size, colors, width / zoom) }
-            }
-        }
-        if (reading.isStale) faded(drawing) else scope.drawing()
-    }
+    /** Today's vial with its scale. Data that is hours old lets it step back. */
+    fun vialOf(reading: Reading, size: VialSize, left: Float, top: Float, width: Float, zoom: Float = 1f) =
+        if (reading.isStale) faded { vial(reading.vial, size, left, top, width, zoom) } else vial(reading.vial, size, left, top, width, zoom)
 
-    private fun faded(drawing: DrawScope.() -> Unit) = scope.drawIntoCanvas {
+    fun vial(vial: VialReading, size: VialSize, left: Float, top: Float, width: Float, zoom: Float) =
+        scope.scale(zoom, Offset(left, top)) { translate(left, top) { staticVial(vial, size, colors, width / zoom, step = 10) } }
+
+    private fun faded(drawing: () -> Unit) = scope.drawIntoCanvas {
         it.saveLayer(Rect(0f, 0f, width, height), Paint().apply { alpha = 0.6f })
-        scope.drawing()
+        drawing()
         it.restore()
     }
 

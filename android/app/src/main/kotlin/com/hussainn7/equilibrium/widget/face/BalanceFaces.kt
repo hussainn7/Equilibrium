@@ -22,13 +22,9 @@ class BalanceSmall(private val reading: Reading) : Face {
         grooveAndVial(reading, VialSize.SMALL, top, zoom)
 
         val middle = (top + groove + height) / 2 + 1
-        val gap = if (reading.range.isEmpty()) 0f else 8f
-        // Both shrink together, so neither looks like an afterthought.
-        val wanted = pen.write(reading.range, 15f, 600, colors.ink).width + gap + pen.write(reading.time, 13f, 500, colors.ink2).width
-        val size = (space / wanted).coerceAtMost(1f)
-        pen.write(reading.range, 15 * size, 600, colors.ink).at(MARGIN, middle)
-        val time = pen.write(reading.time, 13 * size, 500, colors.ink2)
-        if (gap == 0f) time.at(MARGIN, middle) else time.endingAt(width - MARGIN, middle)
+        val (range, time) = rangeAndTime(reading, 15 * zoom, 13 * zoom, space)
+        range.at(MARGIN, middle)
+        if (reading.range.isEmpty()) time.at(MARGIN, middle) else time.endingAt(width - MARGIN, middle + (range.height - time.height) / 2)
     }
 }
 
@@ -45,7 +41,7 @@ class BalanceWide(private val reading: Reading) : Face {
         val top = crisp((height - groove) * if (hasValues) 0.44f else 0.5f)
         verdictAndTime(reading, 21 * zoom.coerceAtMost(1.2f), top * 0.53f, top - 12)
         grooveAndVial(reading, VialSize.MEDIUM, top, zoom)
-        if (hasValues) values((top + groove + 8 + height) / 2, isTall = height - top - groove > 74)
+        if (hasValues) values((top + groove + 8 + height) / 2, isTall = height - top - groove > 68)
     }
 
     private fun Board.values(middle: Float, isTall: Boolean) {
@@ -81,25 +77,42 @@ class BalanceWide(private val reading: Reading) : Face {
     }
 }
 
-/** One row high: the verdict beside the vial. */
+/** One row high: the words, and the vial beside them. */
 class BalanceStrip(private val reading: Reading) : Face {
     override fun zoom(width: Float, height: Float) = (height / 84).coerceIn(0.75f, 1.25f)
 
     override fun draw(board: Board) = with(board) {
         housing()
         val left = 18f
-        val space = width * 0.4f - left
-        val verdict = pen.fit(reading.headline, 18f, 600, colors.ink, space, height * 0.42f, maxLines = 2)
-        val note = pen.fit(listOf(reading.range, reading.time).filter { it.isNotEmpty() }.joinToString("  "), 13f, 500, colors.ink2, space)
-        val gap = if (reading.time.isEmpty()) 0f else 9f
-        val block = verdict.height + if (gap == 0f) 0f else gap + note.height
-        val top = (height - block) / 2
+        val most = width * 0.42f - left
+        val verdict = pen.fit(reading.headline, 18f, 600, colors.ink, most, height * 0.42f, maxLines = 2)
+        val (range, time) = rangeAndTime(reading, 14f, 13f, most)
+        val hasNote = reading.time.isNotEmpty()
+        val note = maxOf(range.height, time.height)
+        val top = (height - verdict.height - if (hasNote) 9 + note else 0f) / 2
         verdict.under(left, top)
-        if (gap > 0) note.under(left, top + verdict.height + gap)
+        val foot = top + verdict.height + 9 + note
+        range.under(left, foot - range.height)
+        val timeLeft = left + if (reading.range.isEmpty()) 0f else range.width + GAP
+        if (hasNote) time.under(timeLeft, foot - time.height)
 
-        val start = left + space + 14
-        vial(reading, VialSize.SMALL, start, crisp((height - 58) / 2), width - start - 14)
+        // The vial takes everything the words leave.
+        val start = maxOf(left + verdict.width, timeLeft + time.width) + 14
+        vialOf(reading, VialSize.SMALL, start, crisp((height - 58) / 2), width - start - 14)
     }
+}
+
+/** Space between the range and the time, at least. */
+private const val GAP = 8f
+
+/** Both shrink together, so neither looks like an afterthought. */
+private fun Board.rangeAndTime(reading: Reading, rangeSize: Float, timeSize: Float, space: Float): Pair<Lettering, Lettering> {
+    fun write(scale: Float) =
+        pen.write(reading.range, rangeSize * scale, 600, colors.ink) to pen.write(reading.time, timeSize * scale, 500, colors.ink2)
+
+    val (range, time) = write(1f)
+    val scale = (space - GAP) / (range.width + time.width).coerceAtLeast(1f)
+    return if (scale >= 1) range to time else write(scale)
 }
 
 /** "Room to push" on the left, "07:10" on the right. */

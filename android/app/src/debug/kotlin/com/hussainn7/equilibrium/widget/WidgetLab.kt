@@ -54,12 +54,13 @@ class WidgetLab : BroadcastReceiver() {
         }
     }
 
+    /** Small phones, the Pixel launcher, tablets, and what comes from resizing. */
     private val sizes = mapOf(
-        WidgetKind.BALANCE to listOf(SizeF(142f, 142f), SizeF(158f, 158f), SizeF(177f, 200f), SizeF(177f, 320f)),
-        WidgetKind.BALANCE_WIDE to listOf(SizeF(272f, 160f), SizeF(272f, 210f), SizeF(338f, 158f), SizeF(370f, 200f), SizeF(480f, 200f), SizeF(370f, 320f)),
-        WidgetKind.BALANCE_STRIP to listOf(SizeF(215f, 80f), SizeF(272f, 70f), SizeF(338f, 74f), SizeF(370f, 95f), SizeF(480f, 95f)),
-        WidgetKind.SLEEP to listOf(SizeF(142f, 142f), SizeF(158f, 158f), SizeF(177f, 200f), SizeF(272f, 200f), SizeF(370f, 200f)),
-        WidgetKind.WEEK to listOf(SizeF(272f, 210f), SizeF(338f, 354f), SizeF(370f, 200f), SizeF(370f, 300f), SizeF(370f, 430f)),
+        WidgetKind.BALANCE to listOf(SizeF(142f, 142f), SizeF(158f, 158f), SizeF(174f, 225f), SizeF(174f, 345f)),
+        WidgetKind.BALANCE_WIDE to listOf(SizeF(270f, 145f), SizeF(270f, 225f), SizeF(338f, 158f), SizeF(366f, 225f), SizeF(480f, 200f), SizeF(366f, 345f)),
+        WidgetKind.BALANCE_STRIP to listOf(SizeF(215f, 80f), SizeF(272f, 70f), SizeF(338f, 74f), SizeF(366f, 105f), SizeF(480f, 95f)),
+        WidgetKind.SLEEP to listOf(SizeF(142f, 142f), SizeF(158f, 158f), SizeF(174f, 225f), SizeF(270f, 225f), SizeF(366f, 225f)),
+        WidgetKind.WEEK to listOf(SizeF(272f, 210f), SizeF(338f, 354f), SizeF(366f, 225f), SizeF(366f, 345f), SizeF(366f, 465f)),
     )
 
     /** The day from the design, and what can become of it. */

@@ -1,5 +1,7 @@
 package com.hussainn7.equilibrium.widget.face
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.translate
 import com.hussainn7.equilibrium.ui.design.duration
 import com.hussainn7.equilibrium.ui.design.nightRuler
@@ -13,22 +15,24 @@ class SleepFace(private val reading: Reading) : Face {
     override fun draw(board: Board) = with(board) {
         housing()
         val space = width - 2 * MARGIN
+        // Height to spare goes to the words first, then to the ruler.
+        val zoom = (height / 170).coerceIn(1f, 1.2f)
         val slept = reading.slept
         val bottom: Float
         if (slept == null) {
-            val verdict = pen.fit(reading.sleepVerdict, 19f, 600, colors.ink, space, height * 0.5f, maxLines = 2)
+            val verdict = pen.fit(reading.sleepVerdict, 19 * zoom, 600, colors.ink, space, height * 0.5f, maxLines = 2)
             verdict.under(MARGIN, 20f)
             bottom = 20 + verdict.height
         } else {
-            val hours = pen.fit(duration(slept, 0.56), 28f, 550, colors.ink, space, height * 0.25f)
+            val hours = pen.fit(duration(slept, 0.56), 28 * zoom, 550, colors.ink, space, height * 0.25f)
             hours.under(MARGIN, 19f)
             // Beside the hours when there is room, under them when there is not.
-            val beside = pen.write(reading.sleepVerdict, 15f, 500, colors.ink2)
+            val beside = pen.write(reading.sleepVerdict, 15 * zoom, 500, colors.ink2)
             if (hours.width + 14 + beside.width <= space) {
                 beside.under(width - MARGIN - beside.width, 19 + hours.height - beside.height)
                 bottom = 19 + hours.height
             } else {
-                val under = pen.fit(reading.sleepVerdict, 14f, 500, colors.ink2, space)
+                val under = pen.fit(reading.sleepVerdict, 14 * zoom, 500, colors.ink2, space)
                 under.under(MARGIN, 19 + hours.height + 10)
                 bottom = 19 + hours.height + 10 + under.height
             }
@@ -40,6 +44,9 @@ class SleepFace(private val reading: Reading) : Face {
         if (night == null || times == null) {
             val time = pen.fit(reading.time, 13f, 500, colors.ink2, space)
             time.under(MARGIN, foot - time.height)
+            // An empty ruler: this is where the night will stand.
+            val line = crisp((bottom + foot - time.height) / 2)
+            scope.drawRect(colors.tick, Offset(MARGIN, line), Size(space, 1.5f))
             return@with
         }
         val bed = pen.fit(times.first, 13f, 500, colors.ink2, space / 2 - 4)
