@@ -13,7 +13,7 @@ struct ReasonText: View {
     var body: some View {
         if keepsRoom {
             ZStack(alignment: .topLeading) {
-                Text(rules).padding(.bottom, 36)
+                Text(rules.keepingUnits).padding(.bottom, 36)
                 Text(textSize.isAccessibilitySize ? " \n \n \n \n " : " \n \n ").padding(.bottom, 20)
             }
             .hidden()
@@ -21,18 +21,26 @@ struct ReasonText: View {
             .overlay(alignment: .topLeading) {
                 // Too long for the room: the rules' sentences stay.
                 ViewThatFits(in: .vertical) {
-                    if let written { Text(written).padding(.bottom, 8) }
-                    Text(rules)
+                    if let written { Text(written.keepingUnits).padding(.bottom, 8) }
+                    Text(rules.keepingUnits)
                 }
                 .id(written)
                 .transition(.opacity)
             }
             .animation(.easeOut(duration: 0.25), value: written)
         } else {
-            Text(rules)
+            Text(rules.keepingUnits)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .topLeading)
                 .padding(.bottom, 36)
         }
+    }
+}
+
+extension String {
+    /// Numbers stay on one line with their units: "13 %", "7 h 40 min".
+    var keepingUnits: String {
+        replacing(/(\d) (%|h\b|min\b|bpm\b|ms\b)/) { "\($0.1)\u{00A0}\($0.2)" }
+            .replacing(/(\d\u{00A0}h) (\d)/) { "\($0.1)\u{00A0}\($0.2)" }
     }
 }

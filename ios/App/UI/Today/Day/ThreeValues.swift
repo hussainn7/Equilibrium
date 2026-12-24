@@ -47,11 +47,13 @@ struct ThreeValues: View {
                 Button { router.open(item.route) } label: {
                     HStack(spacing: 14) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(item.title).type(.row, weight: 600)
+                            HStack(alignment: .firstTextBaseline, spacing: 14) {
+                                Text(item.title).type(.row, weight: 600).lineLimit(1)
+                                Spacer(minLength: 0)
+                                value(item).layoutPriority(1)
+                            }
                             Text(item.comparison).type(.label).foregroundStyle(Palette.ink2)
                         }
-                        Spacer(minLength: 0)
-                        value(item).layoutPriority(1)
                         Icon(.right).foregroundStyle(Palette.tick)
                     }
                     .padding(.vertical, 12)

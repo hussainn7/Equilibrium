@@ -62,7 +62,7 @@ struct TodayScreen: View {
         if model.hasData {
             ThreeValues(page: page)
             EngravedRule()
-            if let action = page.action { ActionPart(text: action) }
+            if let action = page.action { ActionPart(text: action.keepingUnits) }
             if model.isDemo { DemoNotice() }
             ForEach(layout.shown) { part($0, page, onSelect) }
             Button("Edit Today") { isEditing = true }
