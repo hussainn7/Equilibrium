@@ -7,7 +7,8 @@ class LastWordsTest {
     @Test
     fun `keeps short last words with the ones before`() {
         assertEquals("Your average over 30 days\u00A0was\u00A068.", "Your average over 30 days was 68.".keepingLastWords)
-        assertEquals("Your heart rate stayed at\u00A063\u00A0ms.", "Your heart rate stayed at 63\u00A0ms.".keepingLastWords)
+        assertEquals("It is an estimate, so watch the\u00A0direction.", "It is an estimate, so watch the direction.".keepingLastWords)
+        assertEquals("Your heart rate stayed\u00A0at\u00A063\u00A0ms.", "Your heart rate stayed at 63\u00A0ms.".keepingLastWords)
     }
 
     @Test

@@ -105,7 +105,7 @@ internal val String.keepingLastWords: String
         val words = split(' ')
         var end = words.last()
         for (word in words.dropLast(1).asReversed()) {
-            if (end.length >= 9 || word.length + end.length > 15) break
+            if (end.length >= 11 || word.length + end.length > 15) break
             end = "$word\u00A0$end"
         }
         return dropLast(end.length) + end
