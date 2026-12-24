@@ -105,9 +105,13 @@ public enum VitalsEngine {
                 low = max(90, low)
                 high = 100
             }
+            // Compared as they are shown: 15.2 is inside a range of 13.6–15.2.
+            func shown(_ value: Double) -> Double {
+                (vital.isRelative ? value - baseline.mean : value).rounded(toPlaces: vital.fractionDigits)
+            }
             let state: VitalState
-            if let value {
-                state = value < low ? .low : (value > high ? .high : .normal)
+            if let value = value.map(shown) {
+                state = value < shown(low) ? .low : (value > shown(high) ? .high : .normal)
             } else {
                 state = .missing
             }

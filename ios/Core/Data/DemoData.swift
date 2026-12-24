@@ -193,7 +193,7 @@ public struct DemoData: Sendable {
     }
 }
 
-private extension Double {
+extension Double {
     func rounded(toPlaces places: Int) -> Double {
         let scale = pow(10, Double(places))
         return (self * scale).rounded() / scale

@@ -1316,7 +1316,7 @@
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
-      "restingHR" : "high",
+      "restingHR" : "normal",
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
@@ -1328,7 +1328,7 @@
       "pastLoad" : "below usual",
       "recovery" : "below usual",
       "sleep" : "all you needed",
-      "vitals" : "Resting HR above usual",
+      "vitals" : "All five usual",
       "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
@@ -1345,27 +1345,27 @@
   },
   "2026-05-09" : {
     "brief" : {
-      "action" : "Keep today light and see how tomorrow looks.",
-      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
-      "headline" : "Not your usual night"
+      "action" : "A load of 35–53 suits you today.",
+      "detail" : "Your HRV is 16 % below usual. Resting heart rate is 6 bpm above usual.",
+      "headline" : "Ease off today"
     },
     "consistency" : 58.6806,
     "debtMinutes" : 3,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
-      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
-      "headline" : "Not your usual night"
+      "detail" : "Your HRV is 16 % below usual. Resting heart rate is 6 bpm above usual.",
+      "headline" : "An easy day"
     },
     "flagged" : [
-      "restingHR"
+
     ],
     "load" : 12.7564,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 456.6,
     "pastBrief" : {
-      "detail" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or feeling run-down can do that.",
-      "headline" : "Not your usual night"
+      "detail" : "Your HRV is 16 % below usual. Resting heart rate is 6 bpm above usual.",
+      "headline" : "An easy day"
     },
     "pulls" : {
       "hrv" : -0.1307,

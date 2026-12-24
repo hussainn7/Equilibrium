@@ -1,6 +1,7 @@
 package com.hussainn7.equilibrium.core.engine
 
 import com.hussainn7.equilibrium.core.model.DayRecord
+import com.hussainn7.equilibrium.core.model.rounded
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlin.math.max
@@ -75,10 +76,12 @@ object VitalsEngine {
             low = max(90.0, low)
             high = 100.0
         }
+        // Compared as they are shown: 15.2 is inside a range of 13.6–15.2.
+        fun shown(x: Double) = (if (vital.isRelative) x - baseline.mean else x).rounded(vital.fractionDigits)
         val state = when {
             value == null -> VitalState.MISSING
-            value < low -> VitalState.LOW
-            value > high -> VitalState.HIGH
+            shown(value) < shown(low) -> VitalState.LOW
+            shown(value) > shown(high) -> VitalState.HIGH
             else -> VitalState.NORMAL
         }
         return VitalReading(vital, value, state, low, high, baseline.mean)
