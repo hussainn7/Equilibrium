@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import com.hussainn7.equilibrium.core.engine.BalanceState
 import com.hussainn7.equilibrium.core.engine.DaySummary
 import com.hussainn7.equilibrium.core.model.DayKey
+import com.hussainn7.equilibrium.core.model.rounded
 import com.hussainn7.equilibrium.ui.shell.DayLabel
 import java.time.DayOfWeek
 import java.time.YearMonth
@@ -49,11 +50,13 @@ class PickerMonth(val id: String, val title: String, val summary: String, val we
             )
         }
 
+        /** Whole numbers, as the state compares them, so a load right at the edge sits where its word says. */
         private val DaySummary.level: Double?
             get() {
                 if (balance.state == BalanceState.UNKNOWN || isLearning) return null
-                val half = (balance.targetHigh - balance.targetLow) / 2
-                return if (half > 0) (balance.load - (balance.targetLow + half)) / half else null
+                val low = balance.targetLow.rounded()
+                val half = (balance.targetHigh.rounded() - low) / 2
+                return if (half > 0) (balance.load.rounded() - (low + half)) / half else null
             }
     }
 }

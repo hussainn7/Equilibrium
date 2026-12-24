@@ -55,6 +55,20 @@ class PickerMonthTest {
     }
 
     @Test
+    fun `a load right at the edge is drawn where its word says`() {
+        fun level(load: Double): Double {
+            val days = days(30)
+            val day = days.getValue(TODAY)
+            val changed = day.copy(balance = day.balance.copy(load = load, targetLow = 55.9, targetHigh = 73.9))
+            return PickerMonth.all(days + (TODAY to changed), TODAY, DayOfWeek.MONDAY).last().day(24).level!!
+        }
+        assertEquals(1.0, level(74.3))
+        assertEquals(-1.0, level(55.5))
+        assertTrue(level(74.6) > 1)
+        assertTrue(level(55.4) < -1)
+    }
+
+    @Test
     fun `a bubble is clearly inside or outside the band`() {
         val half = 6f
         for (level in listOf(-1.0, -0.4, 0.0, 1.0)) assertTrue(abs(bubbleOffset(level, half)) <= half - 4)

@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Path
 import com.hussainn7.equilibrium.core.engine.BalanceEngine
 import com.hussainn7.equilibrium.core.engine.DaySummary
 import com.hussainn7.equilibrium.core.engine.VitalReading
+import com.hussainn7.equilibrium.core.model.rounded
 import kotlin.math.ln
 import kotlin.math.pow
 import kotlin.math.roundToInt
@@ -65,12 +66,13 @@ data class VialReading(val load: Double?, val low: Double, val high: Double, val
     companion object {
         val Empty = VialReading(null, 0.0, 0.0, BalanceEngine.DEFAULT_TYPICAL_LOAD, State.UNKNOWN)
 
+        /** Whole numbers, as they are written and as the state compares them. So a bubble never contradicts its word. */
         fun of(day: DaySummary): VialReading {
             val measured = with(day.record) { hrSamples.isNotEmpty() || steps != null || workouts.isNotEmpty() }
             return VialReading(
-                load = day.load.score.takeIf { measured || it > 0 },
-                low = day.balance.targetLow,
-                high = day.balance.targetHigh,
+                load = day.load.score.takeIf { measured || it > 0 }?.rounded(),
+                low = day.balance.targetLow.rounded(),
+                high = day.balance.targetHigh.rounded(),
                 typical = day.balance.typicalLoad ?: BalanceEngine.DEFAULT_TYPICAL_LOAD,
                 state = when (day.recovery?.isCalibrating) {
                     null -> State.UNKNOWN
