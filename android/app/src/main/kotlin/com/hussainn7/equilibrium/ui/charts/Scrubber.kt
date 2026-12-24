@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.PointerInputChange
@@ -18,7 +19,7 @@ private const val HOLD_MILLIS = 180L
 
 /**
  * Follows a finger along a chart: hold, or move sideways. Moving up or down still scrolls
- * the page.
+ * the page. The chart gets a layer of its own, so that a finger redraws it and not the whole page.
  *
  * @param target what is under a point, in dp from the left of a chart that is so wide:
  * anything that changes when the finger reaches the next thing. Each change is a light tick.
@@ -29,7 +30,7 @@ fun Modifier.scrub(target: (x: Float, width: Float) -> Int, onChange: (x: Float?
     val view = LocalView.current
     val currentTarget by rememberUpdatedState(target)
     val currentOnChange by rememberUpdatedState(onChange)
-    return pointerInput(view) {
+    return graphicsLayer().pointerInput(view) {
         awaitEachGesture {
             val down = awaitFirstDown()
             var finger = awaitScrub(down) ?: return@awaitEachGesture

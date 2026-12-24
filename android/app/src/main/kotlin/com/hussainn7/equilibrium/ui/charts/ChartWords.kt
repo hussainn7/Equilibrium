@@ -70,7 +70,8 @@ fun ChartTitle(
                 }
             }
         },
-        modifier = modifier,
+        // Changes with every step of a finger, so it is drawn on its own.
+        modifier = modifier.graphicsLayer(),
     )
 }
 
