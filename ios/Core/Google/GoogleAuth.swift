@@ -107,6 +107,12 @@ public enum AuthError: Error, LocalizedError, Sendable, Equatable {
     case rejected(String)
     case network(String)
 
+    /// Signing in again would help. Without a connection it wouldn't.
+    public var needsSignIn: Bool {
+        if case .network = self { return false }
+        return true
+    }
+
     public var errorDescription: String? {
         switch self {
         case .notConnected: return "Google Health isn’t connected yet."
@@ -134,16 +140,23 @@ public final class GoogleAuth: @unchecked Sendable {
 
     public init(
         endpoints: GoogleEndpoints = .production,
-        transport: HTTPTransport = URLSession.shared,
+        transport: HTTPTransport = URLSession.traceless,
         secrets: SecretStore = Keychain(service: "com.hussainn7.equilibrium.oauth")
     ) {
         self.endpoints = endpoints
         self.transport = transport
         self.secrets = secrets
-        current = secrets.read(Self.account).flatMap { try? JSONDecoder().decode(TokenSet.self, from: $0) }
     }
 
-    public var tokens: TokenSet? { lock.withLock { current } }
+    /// Read when needed: right after a restart, the keychain stays closed until the phone is unlocked.
+    public var tokens: TokenSet? {
+        lock.withLock {
+            if current == nil {
+                current = secrets.read(Self.account).flatMap { try? JSONDecoder().decode(TokenSet.self, from: $0) }
+            }
+            return current
+        }
+    }
     public var isConnected: Bool { tokens != nil }
 
     public func authorizationURL(config: GoogleOAuthConfig, pkce: PKCE, state: String) -> URL? {
@@ -183,12 +196,13 @@ public final class GoogleAuth: @unchecked Sendable {
             "grant_type": "authorization_code",
             "redirect_uri": redirect,
         ])
-        store(TokenSet(
+        let new = TokenSet(
             accessToken: reply.access_token,
             refreshToken: reply.refresh_token,
             expiry: Date().addingTimeInterval(reply.expires_in ?? 3600),
             scope: reply.scope
-        ))
+        )
+        lock.withLock { store(new) }
     }
 
     /// A usable access token. `forceRefresh` is for tokens the API has just turned down.
@@ -217,8 +231,12 @@ public final class GoogleAuth: @unchecked Sendable {
                     expiry: Date().addingTimeInterval(reply.expires_in ?? 3600),
                     scope: reply.scope ?? old.scope
                 )
-                store(new)
-                return new
+                // Disconnected or signed in again meanwhile: these tokens are over.
+                return try lock.withLock {
+                    guard current == old else { throw AuthError.notConnected }
+                    store(new)
+                    return new
+                }
             }
             refreshTask = task
             return task
@@ -228,20 +246,23 @@ public final class GoogleAuth: @unchecked Sendable {
 
     /// Forgets the tokens here and asks Google to forget them too.
     public func disconnect() {
-        let token = lock.withLock {
-            defer { current = nil }
-            return current?.refreshToken ?? current?.accessToken
+        let old = tokens
+        lock.withLock {
+            refreshTask?.cancel()
+            refreshTask = nil
+            current = nil
+            secrets.delete(Self.account)
         }
-        secrets.delete(Self.account)
-        guard let token else { return }
+        guard let token = old?.refreshToken ?? old?.accessToken else { return }
         let request = Self.formRequest(endpoints.revoke, ["token": token])
         Task { [transport] in _ = try? await transport.send(request) }
     }
 
     // MARK: Internals
 
+    /// Only while holding the lock, so that the keychain and memory never disagree.
     private func store(_ tokens: TokenSet) {
-        lock.withLock { current = tokens }
+        current = tokens
         if let data = try? JSONEncoder().encode(tokens) { secrets.write(Self.account, data) }
     }
 
@@ -265,6 +286,9 @@ public final class GoogleAuth: @unchecked Sendable {
             throw AuthError.network(error.localizedDescription)
         }
         guard (200..<300).contains(response.statusCode) else {
+            if response.statusCode == 429 || response.statusCode >= 500 {
+                throw AuthError.network("it answered with error \(response.statusCode). Try again in a minute.")
+            }
             let failure = try? JSONDecoder().decode(TokenFailure.self, from: data)
             if failure?.error == "invalid_grant" { throw AuthError.expired }
             throw AuthError.rejected(failure?.error_description ?? failure?.error ?? "HTTP \(response.statusCode)")

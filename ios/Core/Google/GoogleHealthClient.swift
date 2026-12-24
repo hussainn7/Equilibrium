@@ -41,7 +41,7 @@ public struct GoogleHealthClient: Sendable {
 
     public init(
         base: URL = GoogleEndpoints.production.health,
-        transport: HTTPTransport = URLSession.shared,
+        transport: HTTPTransport = URLSession.traceless,
         sleep: @escaping @Sendable (TimeInterval) async throws -> Void = { try await Task.sleep(for: .seconds($0)) },
         token: @escaping TokenProvider
     ) {

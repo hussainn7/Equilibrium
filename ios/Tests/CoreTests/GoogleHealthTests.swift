@@ -130,6 +130,47 @@ final class GoogleHealthTests: XCTestCase {
         } catch { XCTAssertEqual(error as? AuthError, .expired) }
     }
 
+    func testABusyTokenServerIsNotALostSignIn() async throws {
+        let stub = StubTransport { _, index in
+            index == 0 ? (200, #"{"access_token":"a1","refresh_token":"r1","expires_in":1}"#) : (503, "busy")
+        }
+        let auth = GoogleAuth(transport: stub, secrets: MemorySecretStore())
+        try await auth.exchange(code: "c", pkce: PKCE(), config: config)
+        do {
+            _ = try await auth.accessToken(config: config)
+            XCTFail("should throw")
+        } catch { XCTAssertEqual((error as? AuthError)?.needsSignIn, false) }
+        XCTAssertNotNil(auth.tokens)
+    }
+
+    func testDisconnectingDuringARefreshIsFinal() async throws {
+        final class Box: @unchecked Sendable { var auth: GoogleAuth? }
+        let box = Box(), secrets = MemorySecretStore()
+        let stub = StubTransport { request, index in
+            if index == 1 { box.auth?.disconnect() }
+            return (200, #"{"access_token":"a\#(index)","refresh_token":"r1","expires_in":1}"#)
+        }
+        let auth = GoogleAuth(transport: stub, secrets: secrets)
+        box.auth = auth
+        try await auth.exchange(code: "c", pkce: PKCE(), config: config)
+        do {
+            _ = try await auth.accessToken(config: config)
+            XCTFail("should throw")
+        } catch {}
+        XCTAssertNil(auth.tokens)
+        XCTAssertNil(secrets.read("google"))
+        box.auth = nil
+    }
+
+    func testTokensAreReadOnceTheKeychainOpens() async throws {
+        let secrets = MemorySecretStore()
+        let early = GoogleAuth(secrets: secrets)
+        XCTAssertNil(early.tokens)
+        let tokens = TokenSet(accessToken: "a", refreshToken: "r", expiry: .distantFuture, scope: nil)
+        secrets.write("google", try JSONEncoder().encode(tokens))
+        XCTAssertEqual(early.tokens, tokens)
+    }
+
     func testNanosecondTimestamps() {
         XCTAssertNotNil(Timestamp.parse("2026-05-12T15:59:07Z"))
         XCTAssertNotNil(Timestamp.parse("2026-05-12T15:59:07.123Z"))

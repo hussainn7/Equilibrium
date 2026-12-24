@@ -18,7 +18,7 @@ public enum LoginError: Error, Equatable, LocalizedError {
 public struct OpenRouterLogin: Sendable {
     public var page = URL(string: "https://openrouter.ai/auth")!
     public var api = URL(string: "https://openrouter.ai/api/v1")!
-    public var session: URLSession = .shared
+    public var session: URLSession = .traceless
 
     public init() {}
 
@@ -67,7 +67,7 @@ public struct ChatGPTLogin: Sendable {
 
     public var page = URL(string: "https://auth.openai.com/api/accounts/authorize")!
     public var tokenURL = URL(string: "https://auth.openai.com/api/accounts/oauth/token")!
-    public var session: URLSession = .shared
+    public var session: URLSession = .traceless
 
     public init() {}
 

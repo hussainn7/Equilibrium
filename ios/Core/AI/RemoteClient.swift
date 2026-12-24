@@ -112,9 +112,9 @@ public struct RemoteClient: Sendable {
     public let provider: Provider
     /// Nil for a local server without a key.
     public let credential: String?
-    public var session: URLSession = .shared
+    public var session: URLSession = .traceless
 
-    public init(provider: Provider, credential: String?, session: URLSession = .shared) {
+    public init(provider: Provider, credential: String?, session: URLSession = .traceless) {
         self.provider = provider
         self.credential = credential
         self.session = session
