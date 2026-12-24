@@ -1,114 +1,115 @@
 package com.hussainn7.equilibrium
 
+import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
+import android.text.format.DateFormat
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.hussainn7.equilibrium.core.engine.DaySummary
-import com.hussainn7.equilibrium.core.model.DayKey
-import com.hussainn7.equilibrium.data.AppProblem
 import com.hussainn7.equilibrium.data.AppRepository
-import com.hussainn7.equilibrium.data.health.HealthConnectAccess
-import java.util.Locale
+import com.hussainn7.equilibrium.data.Theme
+import com.hussainn7.equilibrium.ui.design.EquilibriumTheme
+import com.hussainn7.equilibrium.ui.design.enamel
+import com.hussainn7.equilibrium.ui.shell.AppState
+import com.hussainn7.equilibrium.ui.shell.DayLabel
+import com.hussainn7.equilibrium.ui.shell.DaySelection
+import com.hussainn7.equilibrium.ui.shell.LocalApp
+import com.hussainn7.equilibrium.ui.shell.LocalDay
+import com.hussainn7.equilibrium.ui.shell.LocalNavigator
+import com.hussainn7.equilibrium.ui.shell.LocalRepository
+import com.hussainn7.equilibrium.ui.shell.MainScreen
+import com.hussainn7.equilibrium.ui.shell.Navigator
+import com.hussainn7.equilibrium.ui.welcome.WelcomeFlow
 
-/** A bare screen to check the data layer with. The real interface replaces this file. */
 class MainActivity : ComponentActivity() {
     private val repository get() = (application as EquilibriumApp).repository
 
+    /** Where a widget or notification wants to go; `equilibrium://sleep` and so on. */
+    private var link by mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent { MaterialTheme { Surface(Modifier.fillMaxSize()) { DataCheck(repository) } } }
+        if (savedInstanceState == null) link = intent.link()
+        setContent { Root(repository, link) { link = null } }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        link = intent.link()
     }
 
     override fun onStart() {
         super.onStart()
+        DayLabel.is24Hour = DateFormat.is24HourFormat(this)
         repository.refresh()
+    }
+
+    private fun Intent.link(): String? = data?.takeIf { it.scheme == "equilibrium" }?.host
+
+    @Composable
+    private fun Root(repository: AppRepository, link: String?, onLinkOpened: () -> Unit) {
+        val isLoading by repository.isLoading.collectAsStateWithLifecycle()
+        val app = appState(repository)
+        val dark = when (app.settings.theme) {
+            Theme.SYSTEM -> isSystemInDarkTheme()
+            Theme.LIGHT -> false
+            Theme.DARK -> true
+        }
+        LaunchedEffect(dark) {
+            val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+            enableEdgeToEdge(bars, bars)
+        }
+        val navigator = rememberSaveable(saver = Navigator.Saver) { Navigator() }
+        LaunchedEffect(link, app.settings.onboarded, isLoading) {
+            if (link != null && app.settings.onboarded && !isLoading) {
+                navigator.open(link, app.today)
+                onLinkOpened()
+            }
+        }
+        EquilibriumTheme(dark) {
+            CompositionLocalProvider(
+                LocalRepository provides repository, LocalApp provides app, LocalNavigator provides navigator,
+                LocalDay provides remember { DaySelection() },
+            ) {
+                // Reading the days takes a moment; an empty housing is calmer than a spinner.
+                Box(Modifier.fillMaxSize().enamel()) {
+                    if (!isLoading) {
+                        Crossfade(app.settings.onboarded, animationSpec = tween(250), label = "welcome") {
+                            if (it) MainScreen() else WelcomeFlow()
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DataCheck(repository: AppRepository) {
+private fun appState(repository: AppRepository): AppState {
     val settings by repository.settings.collectAsStateWithLifecycle()
     val summaries by repository.summaries.collectAsStateWithLifecycle()
+    val journal by repository.journal.collectAsStateWithLifecycle()
     val sync by repository.sync.collectAsStateWithLifecycle()
     val problem by repository.problem.collectAsStateWithLifecycle()
     val today by repository.today.collectAsStateWithLifecycle()
-    var daysBack by remember { mutableIntStateOf(0) }
-    val ask = rememberLauncherForActivityResult(HealthConnectAccess.requestContract()) { repository.connect() }
-    val permissions = repository.health.permissions
-    val context = LocalContext.current
-    val key = DayKey.addDays(today, -daysBack)
-
-    Column(
-        Modifier.verticalScroll(rememberScrollState()).safeDrawingPadding().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button({ repository.startDemo() }) { Text("Demo") }
-            Button({ ask.launch(permissions.data) }) { Text("Connect") }
-            Button({ ask.launch(permissions.history) }) { Text("History") }
-            Button({ ask.launch(permissions.background) }) { Text("Background") }
-            Button({ repository.sync() }) { Text("Sync") }
-            Button({ repository.wipe() }) { Text("Wipe") }
-            Button({ daysBack += 1 }) { Text("Earlier") }
-            Button({ daysBack = (daysBack - 1).coerceAtLeast(0) }) { Text("Later") }
-        }
-        Text("Health Connect ${repository.health.status}, source ${settings.source}, ${summaries.size} days")
-        Text("Syncing ${sync.isSyncing} ${sync.progress?.run { "$done/$total" }.orEmpty()}, last ${sync.lastSync}")
-        problem?.let { Text("Problem: ${it.message}", color = MaterialTheme.colorScheme.error) }
-        when (problem?.fix) {
-            AppProblem.Fix.INSTALL_HEALTH_CONNECT -> HealthConnectAccess.installIntent(context)
-            AppProblem.Fix.OPEN_HEALTH_CONNECT -> HealthConnectAccess.manageIntent()
-            null -> null
-        }?.let { intent -> Button({ context.startActivity(intent) }) { Text("Fix") } }
-        Text(key, style = MaterialTheme.typography.titleLarge)
-        remember(summaries, key) { repository.brief(key) }?.let {
-            Text(it.headline, style = MaterialTheme.typography.titleMedium)
-            Text(it.detail)
-            it.action?.let { action -> Text(action) }
-        }
-        summaries[key]?.let { Text(numbers(it)) }
-        for (entry in sync.log) Text("${entry.metric.label}: ${entry.outcome} ${entry.days} ${entry.message.orEmpty()}")
-    }
-}
-
-private fun numbers(day: DaySummary): String = buildString {
-    fun line(name: String, vararg values: Any?) = appendLine(
-        "$name: " + values.joinToString(" / ") { if (it is Double) String.format(Locale.US, "%.2f", it) else "$it" },
-    )
-    with(day.record) {
-        line("Recovery, load, target", day.recovery?.score, day.load.score, day.balance.targetLow, day.balance.targetHigh)
-        line("Sleep score, slept, need", day.sleep?.score, day.sleep?.sleptMinutes, day.sleep?.needMinutes)
-        line("HRV, resting HR", hrv, restingHR)
-        line("Breathing, SpO₂, skin", respiratoryRate, spo2, skinTemp)
-        line("Steps, meters, kcal", steps, distanceMeters, activeCalories)
-        line("VO₂ max, HR samples", vo2Max, hrSamples.size)
-        for (sleep in sleepSessions) line("Sleep", sleep.start, sleep.end, "${sleep.stages.size} stages")
-        for (it in workouts) line(it.name, it.durationMinutes, it.averageHR, it.calories, it.distanceMeters, it.load)
+    return remember(settings, summaries, journal, sync, problem, today) {
+        AppState(settings, summaries, journal, sync, problem, today)
     }
 }
