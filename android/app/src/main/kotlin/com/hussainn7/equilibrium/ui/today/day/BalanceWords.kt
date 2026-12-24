@@ -32,9 +32,8 @@ class BalanceWords(private val day: DaySummary, private val isToday: Boolean, pr
         get() {
             val recovery = day.recovery ?: return "The range comes from your recovery, and that needs a night with your band on."
             if (recovery.isCalibrating) return "The range is a first estimate. It gets personal after a few more nights."
-            val typical = balance.typicalLoad
-                ?: return "${recovered(recovery.zone)}. There are too few days yet to know a typical one for you."
-            val place = if (typical < balance.targetLow) "above" else if (typical > balance.targetHigh) "below" else "around"
+            if (balance.typicalLoad == null) return "${recovered(recovery.zone)}. There are too few days yet to know a typical one for you."
+            val place = if (balance.isRangeAboveTypical) "above" else if (balance.isRangeBelowTypical) "below" else "around"
             return "${recovered(recovery.zone)}, so $range ${if (isToday) "sits" else "sat"} $place a typical day."
         }
 

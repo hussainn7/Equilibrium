@@ -22,8 +22,8 @@ class DayPageTest {
     @get:Rule
     val phone = PhoneSettings()
 
-    private fun app(summaries: Map<String, DaySummary>, isSyncing: Boolean = false) = AppState(
-        Settings(source = DataSource.HEALTH_CONNECT), summaries, emptyMap(), SyncState(isSyncing = isSyncing), null, TODAY,
+    private fun app(summaries: Map<String, DaySummary>, isSyncing: Boolean = false, hidesScores: Boolean = false) = AppState(
+        Settings(source = DataSource.HEALTH_CONNECT, hideScores = hidesScores), summaries, emptyMap(), SyncState(isSyncing = isSyncing), null, TODAY,
     )
 
     @Test
@@ -62,6 +62,13 @@ class DayPageTest {
     fun `an app without data says whether it is reading`() {
         assertEquals("Reading your days", DayPage.of(app(emptyMap(), isSyncing = true), TODAY, hour = 9).brief.headline)
         assertEquals("Nothing here yet", DayPage.of(app(emptyMap()), TODAY, hour = 9).brief.headline)
+    }
+
+    @Test
+    fun `hidden scores leave no number in what suits today`() {
+        fun action(hidesScores: Boolean) = DayPage.of(app(days(30), hidesScores = hidesScores), TODAY, hour = 9).brief.action!!
+        assertTrue(action(hidesScores = false).any(Char::isDigit))
+        assertTrue(action(hidesScores = true).none(Char::isDigit))
     }
 
     @Test

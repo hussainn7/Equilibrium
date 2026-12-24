@@ -136,7 +136,7 @@ private fun rememberPage(key: String, now: Instant): DayPage {
     val app = LocalApp.current
     val hour = now.atZone(ZoneId.systemDefault()).hour
     val isReading = app.sync.isSyncing && !app.hasData
-    return remember(app.summaries, app.today, key, hour, isReading) { DayPage.of(app, key, hour) }
+    return remember(app.summaries, app.today, app.settings.hideScores, key, hour, isReading) { DayPage.of(app, key, hour) }
 }
 
 /** The open tab was tapped again: up first, then back to today. */

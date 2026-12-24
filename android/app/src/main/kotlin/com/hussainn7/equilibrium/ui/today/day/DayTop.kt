@@ -71,13 +71,16 @@ private fun rememberReason(page: DayPage): WrittenReason {
     val assistant = (LocalContext.current.applicationContext as EquilibriumApp).assistant
     val state by assistant.state.collectAsStateWithLifecycle()
     val mayWrite = page.isExplainable && state.isReady && state.settings.writesBrief
-    val written by produceState<Pair<String, String>?>(null, page.key, page.day?.recovery?.score, page.reading, mayWrite, state.settings.choice) {
+    val subject = page.key to app.settings.hideScores
+    val written by produceState<Pair<Pair<String, Boolean>, String>?>(
+        null, subject, page.day?.recovery?.score, page.reading, mayWrite, state.settings.choice,
+    ) {
         if (!mayWrite) return@produceState
         // Leafing through old days should not ask a model about each of them.
         if (!page.isToday) delay(800)
         val day = page.day ?: return@produceState
         val context = withContext(Dispatchers.Default) { app.context(page.key) } ?: return@produceState
-        assistant.explanation(day, context)?.let { value = page.key to it }
+        assistant.explanation(day, context)?.let { value = subject to it }
     }
-    return WrittenReason(written?.takeIf { it.first == page.key }?.second, mayWrite)
+    return WrittenReason(written?.takeIf { it.first == subject }?.second, mayWrite)
 }

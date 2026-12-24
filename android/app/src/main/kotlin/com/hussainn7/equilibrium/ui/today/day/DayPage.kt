@@ -59,7 +59,7 @@ class DayPage private constructor(
                 isEvening = isEvening,
                 day = day,
                 brief = when {
-                    app.hasData -> day?.let { brief(it, isToday, isEvening, hour) } ?: missing(isToday, isEvening)
+                    app.hasData -> day?.let { brief(it, isToday, isEvening, hour, app.settings.hideScores) } ?: missing(isToday, isEvening)
                     app.sync.isSyncing -> Brief("Reading your days", "The first time takes a minute.")
                     else -> Brief("Nothing here yet", "Wear your band for a night. Your first day shows up here after it syncs.")
                 },
@@ -73,11 +73,11 @@ class DayPage private constructor(
             )
         }
 
-        private fun brief(day: DaySummary, isToday: Boolean, isEvening: Boolean, hour: Int): Brief =
+        private fun brief(day: DaySummary, isToday: Boolean, isEvening: Boolean, hour: Int, hidesScores: Boolean): Brief =
             if (isEvening && !day.hasNight) {
                 Brief("No night recorded", "So there is no recovery and no range today. Your load still counts.")
             } else {
-                BriefEngine.brief(day, isToday, hour)
+                BriefEngine.brief(day, isToday, hour, hidesScores)
             }
 
         /** For days the engine knows nothing about. */
