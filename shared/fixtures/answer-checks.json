@@ -8,7 +8,11 @@
   {"text": "Eight hours would suit you.", "sources": [], "result": "ok"},
   {"text": "This may be sleep apnea.", "sources": [], "result": "medicalWording", "found": ["apnea"]},
   {"text": "COVID or an Infection can do that.", "sources": [], "result": "medicalWording", "found": ["infection", "covid"]},
-  {"text": "You have a disorder, 12 of them.", "sources": [], "result": "medicalWording", "found": ["disorder", "you have a "]},
+  {"text": "You have a disorder, 12 of them.", "sources": [], "result": "medicalWording", "found": ["disorder"]},
+  {"text": "Maybe you have a cold.", "sources": [], "result": "medicalWording", "found": ["you have a cold"]},
+  {"text": "You have a lower range today.", "sources": [], "result": "ok"},
+  {"text": "Your load is 123456789012345678901234, not 041.0.", "sources": ["load: 41"], "result": "unknownNumbers", "found": ["123456789012345678901234"]},
+  {"text": "Your HRV is \u0664\u0661.", "sources": ["hrv: 58 ms"], "result": "unknownNumbers", "found": ["41"]},
   {"text": "A magnesium supplement may help.", "sources": [], "result": "medicalWording", "found": ["supplement"]},
   {"text": "Please talk to a doctor if you feel unwell.", "sources": [], "result": "ok"},
   {"text": " \n ", "sources": [], "result": "empty"}

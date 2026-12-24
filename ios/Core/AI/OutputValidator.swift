@@ -13,7 +13,8 @@ public enum OutputValidator {
     static let blocked = [
         "diagnos", "disease", "disorder", "syndrome", "apnea", "apnoea", "arrhythmi", "fibrillation", "afib",
         "infection", "covid", "influenza", "anemi", "hypertension", "depress", "burnout", "medication", "dosage",
-        "prescri", "supplement", "you are sick", "you are ill", "you have a ", "heart attack", "stroke",
+        "prescri", "supplement", "you are sick", "you are ill", "you have a cold", "you have a fever",
+        "you have a virus", "you have the flu", "heart attack", "stroke",
     ]
 
     /// Numbers every answer may use: seven day rows, thirty nights of history, scores out of 100.
@@ -34,13 +35,20 @@ public enum OutputValidator {
         return unknown.isEmpty ? .ok : .unknownNumbers(unknown.sorted())
     }
 
-    /// "58", "58.0" and "58,0" count as the same number.
+    /// "58", "58.0" and "58,0" count as the same number. Compares digits instead of values,
+    /// so nothing a model writes is too long to check or silently left out.
     static func numbers(in text: String) -> Set<String> {
-        let regex = try! NSRegularExpression(pattern: "\\d+(?:[.,]\\d+)?")
-        return Set(regex.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { match in
-            guard let range = Range(match.range, in: text),
-                  let value = Double(text[range].replacingOccurrences(of: ",", with: ".")) else { return nil }
-            return value == value.rounded() ? String(Int(value)) : String(value)
+        let regex = try! NSRegularExpression(pattern: "(\\p{Nd}+)(?:[.,](\\p{Nd}+))?")
+        return Set(regex.matches(in: text, range: NSRange(text.startIndex..., in: text)).map { match in
+            // Digits of every script become 0 to 9.
+            func digits(_ group: Int) -> String {
+                guard let range = Range(match.range(at: group), in: text) else { return "" }
+                return text[range].unicodeScalars.compactMap { $0.properties.numericValue }.map { String(Int($0)) }.joined()
+            }
+            let whole = digits(1).drop { $0 == "0" }
+            var fraction = digits(2)
+            while fraction.last == "0" { fraction.removeLast() }
+            return (whole.isEmpty ? "0" : whole) + (fraction.isEmpty ? "" : "." + fraction)
         })
     }
 }

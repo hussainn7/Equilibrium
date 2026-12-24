@@ -16,7 +16,8 @@ object OutputValidator {
     private val blocked = listOf(
         "diagnos", "disease", "disorder", "syndrome", "apnea", "apnoea", "arrhythmi", "fibrillation", "afib",
         "infection", "covid", "influenza", "anemi", "hypertension", "depress", "burnout", "medication", "dosage",
-        "prescri", "supplement", "you are sick", "you are ill", "you have a ", "heart attack", "stroke",
+        "prescri", "supplement", "you are sick", "you are ill", "you have a cold", "you have a fever",
+        "you have a virus", "you have the flu", "heart attack", "stroke",
     ).associateWith { Regex("\\b" + Regex.escape(it), RegexOption.IGNORE_CASE) }
 
     /** Numbers every answer may use: seven day rows, thirty nights of history, scores out of 100. */
