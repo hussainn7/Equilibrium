@@ -146,20 +146,24 @@ class Assistant(
         val recovery = day.recovery
         if (!now.settings.writesBrief || !now.isReady || recovery == null || recovery.isCalibrating) return null
         val style = if (context.hidesScores) "words" else "scores"
-        val key = listOf(day.date, recovery.score, day.balance.state, now.settings.choice, style).joinToString("|")
-        store.load().briefs[key]?.let { return it }
+        val choice = now.settings.choice
+        val key = listOf(day.date, recovery.score, day.balance.state, choice, now.settings.models[choice].orEmpty(), style)
+            .joinToString("|")
+        store.load().briefs[key]?.let { return it.ifEmpty { null } }
         val before = erasures
-        val text = try {
+        val answer = try {
             checkedAnswer(listOf(ChatMessage.user(Prompts.brief(context))), listOf(context.rendered())) { ask(it) }
-        } catch (_: AiException) {
-            return null
+        } catch (e: AiException) {
+            if (e.problem != AiProblem.UNRELIABLE) return null
+            ""
         }
-        if (text.length >= LONGEST_EXPLANATION) return null
+        // A failure is remembered as empty, so that nobody pays for it again.
+        val text = answer.takeIf { it.length < LONGEST_EXPLANATION }.orEmpty()
         val oldest = DayKey.addDays(day.date, -3)
         store.update { memory ->
             if (erasures == before) memory.copy(briefs = memory.briefs.filterKeys { it > oldest } + (key to text)) else memory
         }
-        return text
+        return text.ifEmpty { null }
     }
 
     // Questions
