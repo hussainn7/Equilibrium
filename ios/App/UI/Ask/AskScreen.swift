@@ -30,7 +30,7 @@ struct AskScreen: View {
                     if let summary = model.summary(day) {
                         content(summary)
                     } else {
-                        Opening("Nothing to ask yet", "There is no data for this day.")
+                        Opening("Nothing to ask yet", "There is no data for this day. Once a night has arrived, you can ask about it here.")
                     }
                 }
                 .scrollDismissesKeyboard(.interactively)
