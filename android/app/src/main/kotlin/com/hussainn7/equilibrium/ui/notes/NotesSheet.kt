@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.hussainn7.equilibrium.core.model.DayKey
 import com.hussainn7.equilibrium.ui.design.EngravedRule
+import com.hussainn7.equilibrium.ui.design.enamel
 import com.hussainn7.equilibrium.ui.shell.HeaderRule
 import com.hussainn7.equilibrium.ui.shell.LocalApp
 import com.hussainn7.equilibrium.ui.shell.SheetHeader
@@ -34,7 +35,7 @@ fun NotesSheet(day: String, close: () -> Unit) {
     var shown by rememberSaveable { mutableStateOf(day) }
     val current = shown.coerceIn(days)
     val scroll = rememberScrollState()
-    Column(Modifier.fillMaxHeight().imePadding()) {
+    Column(Modifier.fillMaxHeight().enamel().imePadding()) {
         SheetHeader("Notes", close)
         HeaderRule(scroll)
         Column(Modifier.verticalScroll(scroll)) {

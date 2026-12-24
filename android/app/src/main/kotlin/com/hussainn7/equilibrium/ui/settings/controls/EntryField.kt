@@ -80,7 +80,7 @@ fun EntryField(
     onSubmit: () -> Unit = {},
 ) {
     val context = LocalContext.current
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier.fillMaxWidth().aboveKeyboard(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(label, Role.LABEL, Modifier.clearAndSetSemantics {}, color = palette.ink2)
         val offersPaste = onPaste != null && state.text.isEmpty()
         Sunken(state, label, example, entry, action, limit, onSubmit, isTall = offersPaste && isLargeText) {

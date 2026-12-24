@@ -33,6 +33,7 @@ import com.hussainn7.equilibrium.ui.design.tick
 import com.hussainn7.equilibrium.ui.settings.controls.EntryField
 import com.hussainn7.equilibrium.ui.settings.controls.Opening
 import com.hussainn7.equilibrium.ui.settings.controls.SmallPrint
+import com.hussainn7.equilibrium.ui.settings.controls.aboveKeyboard
 import com.hussainn7.equilibrium.ui.settings.controls.oneParagraph
 import com.hussainn7.equilibrium.ui.shell.AppState
 import com.hussainn7.equilibrium.ui.shell.DayLabel
@@ -76,7 +77,7 @@ internal fun DayNotes(day: String) {
             },
         )
     }
-    Column(Modifier.padding(horizontal = margin, vertical = 26.dp), Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.aboveKeyboard().padding(horizontal = margin, vertical = 26.dp), Arrangement.spacedBy(10.dp)) {
         EntryField(
             "Anything else", if (isLargeText) "Late flight" else "New mattress, late flight, a wedding", line,
             limit = remember { oneParagraph(LONGEST) },

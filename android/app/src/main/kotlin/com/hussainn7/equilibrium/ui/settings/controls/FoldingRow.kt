@@ -18,10 +18,13 @@ import com.hussainn7.equilibrium.ui.design.LineRow
 /** A row that opens in place, below itself. */
 @Composable
 fun FoldingRow(title: String, detail: String?, isOpen: Boolean, onToggle: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    LineRow(
-        title, onToggle, Modifier.semantics { stateDescription = if (isOpen) "Open" else "Closed" }, detail, showsArrow = false,
-    ) { OpenMark(isOpen) }
-    AnimatedVisibility(
-        isOpen, enter = expandVertically(tween(250)) + fadeIn(tween(200, 50)), exit = shrinkVertically(tween(250)) + fadeOut(tween(120)),
-    ) { Column(Modifier.fillMaxWidth(), content = content) }
+    Column(Modifier.inViewOnceOpen(isOpen)) {
+        LineRow(
+            title, onToggle, Modifier.semantics { stateDescription = if (isOpen) "Open" else "Closed" }, detail, showsArrow = false,
+        ) { OpenMark(isOpen) }
+        AnimatedVisibility(
+            isOpen, enter = expandVertically(tween(OPENING.toInt())) + fadeIn(tween(200, 50)),
+            exit = shrinkVertically(tween(OPENING.toInt())) + fadeOut(tween(120)),
+        ) { Column(Modifier.fillMaxWidth(), content = content) }
+    }
 }

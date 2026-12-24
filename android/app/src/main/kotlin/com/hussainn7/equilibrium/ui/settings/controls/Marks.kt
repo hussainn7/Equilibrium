@@ -108,7 +108,7 @@ fun Notice(text: String, modifier: Modifier = Modifier) {
 fun ConfirmButton(title: String, explanation: String, onConfirm: () -> Unit, modifier: Modifier = Modifier) {
     var isAsking by rememberSaveable { mutableStateOf(false) }
     AnimatedContent(
-        isAsking, modifier.fillMaxWidth(), transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(120)) }, label = "confirm",
+        isAsking, modifier.fillMaxWidth().inViewOnceOpen(isAsking), transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(120)) }, label = "confirm",
     ) { asks ->
         if (!asks) {
             Row { QuietButton(title, { isAsking = true }) }
