@@ -79,5 +79,6 @@ class LoginTest {
     @Test
     fun fieldsKeepAPlus() {
         assertEquals(mapOf("code" to "a+b c/d", "state" to ""), queryFields("/auth/callback?code=a+b%20c%2Fd&state="))
+        assertEquals(mapOf("code" to "%zz"), queryFields("/auth/callback?code=%zz"))
     }
 }

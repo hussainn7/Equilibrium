@@ -9,6 +9,7 @@ import com.hussainn7.equilibrium.core.ai.RemoteClient
 import com.hussainn7.equilibrium.core.ai.checkedAnswer
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
+import org.junit.Before
 import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -19,8 +20,15 @@ class ProvidersTest {
     private val context = TestDay.context
     private val choices = listOf(AiChoice.OPENROUTER, AiChoice.OPENAI, AiChoice.ANTHROPIC, AiChoice.GEMINI)
 
+    private lateinit var endpoints: Endpoints
+
+    @Before
+    fun findTheMock() {
+        endpoints = Endpoints(mockAi())
+    }
+
     private fun client(choice: AiChoice, key: String = "test-key") =
-        RemoteClient(Endpoints(mockAi()).provider(choice)!!, key, UrlConnectionHttp())
+        RemoteClient(endpoints.provider(choice)!!, key, UrlConnectionHttp())
 
     private suspend fun RemoteClient.pieces(question: String): List<String> {
         val model = provider.defaultModel(models())!!.id

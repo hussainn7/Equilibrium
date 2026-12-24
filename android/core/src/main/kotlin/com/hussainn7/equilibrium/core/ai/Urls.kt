@@ -18,4 +18,9 @@ fun queryFields(url: String): Map<String, String> =
         it.substringBefore('=').urlDecoded() to it.substringAfter('=', "").urlDecoded()
     }
 
-private fun String.urlDecoded(): String = URLDecoder.decode(replace("+", "%2B"), "UTF-8")
+/** Any app on the phone can call the sign-in address, so broken escapes stay as they are. */
+private fun String.urlDecoded(): String = try {
+    URLDecoder.decode(replace("+", "%2B"), "UTF-8")
+} catch (_: IllegalArgumentException) {
+    this
+}

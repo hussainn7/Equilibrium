@@ -11,6 +11,7 @@ import java.net.URI
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.concurrent.thread
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 
 /** The address of tools/mock-ai. Tests that need it are skipped when MOCK_AI isn't set. */
 fun mockAi(): String {
@@ -45,7 +46,7 @@ class OneReplyServer(private val reply: String, private val staysOpen: Boolean =
     val requests = CopyOnWriteArrayList<List<String>>()
     val address = "http://127.0.0.1:${server.localPort}"
 
-    private val worker = thread {
+    private val worker = thread(isDaemon = true) {
         try {
             while (true) serve(server.accept())
         } catch (_: IOException) {
@@ -63,7 +64,8 @@ class OneReplyServer(private val reply: String, private val staysOpen: Boolean =
 
     override fun close() {
         server.close()
-        worker.join()
+        worker.join(5_000)
+        assertFalse(worker.isAlive, "A client stopped without closing its connection")
         connections.forEach(Socket::close)
     }
 }

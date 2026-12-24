@@ -33,7 +33,7 @@ class UrlConnectionHttp : Http {
         try {
             connection.prepare(request)
             connection.connect()
-            // Until here there was nothing to disconnect, so a cancellation would go unnoticed.
+            // Until here there was nothing to close, so a cancellation would have had no effect.
             ensureActive()
             request.body?.let { body -> connection.outputStream.use { it.write(body.toByteArray()) } }
             read(HttpReply(connection.responseCode, connection.lines()))
@@ -43,6 +43,7 @@ class UrlConnectionHttp : Http {
             throw e
         } finally {
             closer.cancel()
+            connection.disconnect()
         }
     }
 
