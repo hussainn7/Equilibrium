@@ -5,7 +5,10 @@ xcuserdata/
 .build/
 .swiftpm/
 *.ipa
+ios/build/
 ios/App/Info.plist
+# Apple's artwork may be used in the app, but not handed on. See docs/BUILD.md.
+ios/App/Assets.xcassets/AppleHealth.imageset/
 ios/Local.xcconfig
 ios/Widgets/Info.plist
 

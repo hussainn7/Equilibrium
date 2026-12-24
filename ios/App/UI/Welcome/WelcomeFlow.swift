@@ -10,14 +10,25 @@ struct WelcomeFlow: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            IntroScreen(next: { path.append(.source) }, finish: finish)
+            IntroScreen(next: next, finish: finish)
                 .navigationDestination(for: Step.self) { step in
                     switch step {
                     case .source: SourceScreen(choose: { path.append(.connect($0)) }, finish: finish)
-                    case .connect(let source): ConnectScreen(source: source, isFirstRun: true, finish: finish)
+                    case .connect(let source):
+                        ConnectScreen(
+                            source: source, isFirstRun: true,
+                            useGoogle: source == .appleHealth ? { path.append(.connect(.google)) } : nil,
+                            finish: finish
+                        )
                     }
                 }
         }
+    }
+
+    /// With one way to connect there is nothing to pick.
+    private func next() {
+        let offered = DataSource.offered
+        path.append(offered.count == 1 ? .connect(offered[0]) : .source)
     }
 
     private func finish() {

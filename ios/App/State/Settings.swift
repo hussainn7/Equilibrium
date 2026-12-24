@@ -24,6 +24,7 @@ struct Settings: Codable, Equatable, Sendable {
     /// Show words instead of scores.
     var hideScores = false
     var morningSummary = false
+    /// Empty means the one in the build.
     var googleClientID = ""
 
     var analysis: AnalysisConfig {

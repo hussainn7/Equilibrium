@@ -50,6 +50,8 @@ struct FoundScreen: View {
 /// Apple Health answered with nothing. It never says why.
 struct NothingFound: View {
     let source: DataSource
+    /// Asks for the account again, for people who have several.
+    let signIn: () -> Void
     /// Opens the app without data. Only during the first run.
     var finish: (() -> Void)?
     @Environment(\.openURL) private var openURL
@@ -73,8 +75,14 @@ struct NothingFound: View {
                     }
                 }
             } else {
-                Opening("Nothing found yet", "The sign-in worked, but Google has no data for this account. Is it the same account as in the Google Health app, and has your band synced there?")
+                Opening("Nothing found yet", "The sign-in worked, but this account has no data.")
                 EngravedRule()
+                Part("Is it the right account?") {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("It has to be the one you use in the Google Health app.").type(.reason)
+                        Button("Use another account", action: signIn).buttonStyle(QuietButtonStyle())
+                    }
+                }
             }
             if let finish {
                 Part("New band?") {

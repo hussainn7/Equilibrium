@@ -264,8 +264,14 @@ final class AppModel {
         }
     }
 
+    /// A client ID of one's own goes before the one in the build.
+    private var googleConfig: GoogleOAuthConfig {
+        let own = GoogleOAuthConfig(clientID: settings.googleClientID)
+        return own.isValid ? own : GoogleOAuthConfig.builtIn ?? own
+    }
+
     func connectGoogle() async {
-        let config = GoogleOAuthConfig(clientID: settings.googleClientID)
+        let config = googleConfig
         guard let scheme = config.callbackScheme else {
             problem = AppProblem(message: AuthError.invalidClientID.localizedDescription)
             return
@@ -324,7 +330,7 @@ final class AppModel {
                 progress = nil
             }
         }
-        let config = GoogleOAuthConfig(clientID: settings.googleClientID)
+        let config = googleConfig
         let client = GoogleHealthClient(base: endpoints.health) { [auth] in
             try await auth.accessToken(config: config, forceRefresh: $0)
         }

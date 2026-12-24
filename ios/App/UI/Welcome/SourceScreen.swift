@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Where the data comes from, and what happens to it.
+/// Where the data comes from: one logo, one press.
 struct SourceScreen: View {
     let choose: (DataSource) -> Void
     let finish: () -> Void
@@ -8,22 +8,13 @@ struct SourceScreen: View {
     var body: some View {
         StepScreen {
             VStack(alignment: .leading, spacing: 0) {
-                Opening("Where your data comes from", "Your band keeps syncing with the Google Health app, as it does now. Equilibrium reads a copy.")
+                Opening("Connect your data", "Pick one. You can change it later.")
                 EngravedRule()
-                ForEach([DataSource.appleHealth, .google], id: \.self) { source in
+                ForEach(DataSource.offered, id: \.self) { source in
                     Button { choose(source) } label: { SourceRowLabel(source: source) }.buttonStyle(RowButtonStyle())
                     EngravedRule()
                 }
-                Part("What stays on this iPhone") {
-                    VStack(alignment: .leading, spacing: 14) {
-                        Statements(items: [
-                            "Your data and every score made from it",
-                            "Your notes",
-                        ])
-                        Text("There is no account and no server, no ads and no tracking. Nobody else sees your numbers, unless you connect an online AI yourself. The app then asks first and shows you the exact text.")
-                            .type(.label).foregroundStyle(Palette.ink2)
-                    }
-                }
+                StaysHere()
             }
         } actions: {
             DemoButton(finish: finish)
@@ -31,7 +22,33 @@ struct SourceScreen: View {
     }
 }
 
-/// One way to real data: what it is called, what it takes and what it brings.
+extension DataSource {
+    /// What the first run offers. Without a client ID in the build, Google asks for a setup
+    /// on a computer, which only belongs in Settings.
+    static var offered: [DataSource] {
+        GoogleOAuthConfig.builtIn == nil ? [.appleHealth] : [.appleHealth, .google]
+    }
+}
+
+extension GoogleOAuthConfig {
+    /// The client ID this build was made with, see Config.xcconfig.
+    static let builtIn: GoogleOAuthConfig? = {
+        let id = Bundle.main.object(forInfoDictionaryKey: "EQGoogleClientID") as? String
+        return id.map(GoogleOAuthConfig.init).flatMap { $0.isValid ? $0 : nil }
+    }()
+}
+
+/// What happens to the data. The title says it, the rest is for those who want to know more.
+struct StaysHere: View {
+    var body: some View {
+        FoldingRow("Your data stays on this iPhone") {
+            Text("No account, no server, no ads, no tracking. If you connect an online AI yourself, the app asks first and shows you exactly what it sends.")
+                .type(.label).foregroundStyle(Palette.ink2)
+        }
+    }
+}
+
+/// One way to real data: its logo, its name and what it brings.
 struct SourceRowLabel: View {
     let source: DataSource
     /// What is connected now. Apple Health is only recommended as a first source.
@@ -39,10 +56,11 @@ struct SourceRowLabel: View {
 
     var body: some View {
         HStack(spacing: 16) {
-            VStack(alignment: .leading, spacing: 5) {
+            SourceMark(source: source)
+            VStack(alignment: .leading, spacing: 4) {
                 TaggedTitle(
-                    title: source == .google ? "Google directly" : "Apple Health",
-                    tag: source == current ? "Connected" : source == .appleHealth && current == nil ? "Recommended" : nil
+                    title: source.name,
+                    tag: source == current ? "Connected" : source == .appleHealth && current == nil ? "Easiest" : nil
                 )
                 Text(text).type(.label).foregroundStyle(Palette.ink2)
             }
@@ -55,8 +73,30 @@ struct SourceRowLabel: View {
     }
 
     private var text: String {
-        source == .google
-            ? "About five minutes. Adds heart rate variability and skin temperature. You make a free client ID for it."
-            : "Two short steps, no account. Brings sleep, heart rate, breathing, blood oxygen and activity."
+        guard source == .google else { return "Fitbit, Apple Watch and more" }
+        return GoogleOAuthConfig.builtIn == nil ? "Fitbit, with your own client ID" : "Fitbit, with heart rate variability"
+    }
+}
+
+/// The logo a source is known by.
+struct SourceMark: View {
+    let source: DataSource
+    @ScaledMetric(relativeTo: .title3) private var scale = 1.0
+
+    var body: some View {
+        let size = 48 * min(scale, 1.5)
+        Group {
+            if let logo = UIImage(named: source == .google ? "Google" : "AppleHealth") {
+                Image(uiImage: logo).resizable().scaledToFit()
+            } else {
+                // Apple's artwork can't be part of a public repository, see docs/BUILD.md.
+                Icon(.heart, scale: size / 44)
+                    .foregroundStyle(Palette.ink)
+                    .frame(width: size, height: size)
+                    .overlay { RoundedRectangle(cornerRadius: size * 0.22).strokeBorder(Palette.tick) }
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }

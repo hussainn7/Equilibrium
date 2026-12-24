@@ -40,6 +40,42 @@ struct RowSection<Content: View>: View {
     }
 }
 
+/// A row that opens in place, for what only some people want to read.
+struct FoldingRow<Content: View>: View {
+    let title: String
+    @ViewBuilder var content: Content
+    @State private var isOpen = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    init(_ title: String, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button {
+                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.25)) { isOpen.toggle() }
+            } label: {
+                LineLabel(title: title, showsArrow: false) {
+                    Icon(.down).foregroundStyle(Palette.tick).rotationEffect(.degrees(isOpen ? 180 : 0))
+                }
+            }
+            .buttonStyle(RowButtonStyle())
+            .accessibilityValue(isOpen ? "Open" : "Closed")
+            if isOpen {
+                VStack(alignment: .leading, spacing: 14) { content }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, margin)
+                    .padding(.top, 2)
+                    .padding(.bottom, 24)
+                    .transition(.opacity)
+            }
+        }
+        .overlay(alignment: .bottom) { EngravedRule() }
+    }
+}
+
 /// The start of a screen: what is the case, then why.
 struct Opening<Extra: View>: View {
     let title: String

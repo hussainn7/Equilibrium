@@ -6,6 +6,8 @@ struct ConnectScreen: View {
     let source: DataSource
     /// The first run also asks for the age and offers the demo.
     var isFirstRun = false
+    /// The way out where Apple Health can't be used, such as in a copy signed by AltStore.
+    var useGoogle: (() -> Void)?
     let finish: () -> Void
 
     @Environment(AppModel.self) private var model
@@ -29,7 +31,7 @@ struct ConnectScreen: View {
                     switch stage {
                     case .steps, .waiting: steps
                     case .found: FoundScreen(found: found, source: source, asksAge: isFirstRun)
-                    case .nothing: NothingFound(source: source, finish: isFirstRun ? finish : nil)
+                    case .nothing: NothingFound(source: source, signIn: connect, finish: isFirstRun ? finish : nil)
                     case .failed(let message): Opening("That didn’t work", message)
                     }
                 }
@@ -98,17 +100,25 @@ struct ConnectScreen: View {
                             WorkingMark(color: Palette.enamel)
                             Text(source == .google ? "Waiting for Google" : "Waiting for Apple Health")
                         }
+                    } else if source == .google {
+                        HStack(spacing: 12) {
+                            Image("Google").resizable().frame(width: 28, height: 28).accessibilityHidden(true)
+                            Text("Sign in with Google")
+                        }
                     } else {
-                        Text(source == .google ? "Sign in with Google" : "Allow reading")
+                        Text("Allow reading")
                     }
                 }
                 .buttonStyle(PrimaryButtonStyle())
-                .disabled((stage == .waiting && !isSlow) || (source == .google && clientID.isEmpty))
+                .disabled((stage == .waiting && !isSlow) || (source == .google && clientID.isEmpty && GoogleOAuthConfig.builtIn == nil))
                 if isFirstRun { demo }
             case .found:
                 Button(isFirstRun ? "Open Today" : "Done", action: finish).buttonStyle(PrimaryButtonStyle())
             case .nothing, .failed:
                 Button("Try again", action: again).buttonStyle(PrimaryButtonStyle())
+                if case .failed = stage, let useGoogle {
+                    Button("Use Google instead", action: useGoogle).buttonStyle(QuietButtonStyle())
+                }
                 if isFirstRun { demo }
             }
         }
@@ -123,11 +133,12 @@ struct ConnectScreen: View {
         // Makes room, so that an answer never covers the field it is about.
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         if source == .google {
-            guard GoogleOAuthConfig(clientID: clientID).isValid else {
+            let own = GoogleOAuthConfig(clientID: clientID)
+            guard own.isValid || (own.clientID.isEmpty && GoogleOAuthConfig.builtIn != nil) else {
                 remark = AuthError.invalidClientID.localizedDescription
                 return
             }
-            model.settings.googleClientID = clientID.trimmingCharacters(in: .whitespacesAndNewlines)
+            model.settings.googleClientID = own.clientID
         }
         stage = .waiting
         run { source == .google ? await model.connectGoogle() : await model.connectAppleHealth() }

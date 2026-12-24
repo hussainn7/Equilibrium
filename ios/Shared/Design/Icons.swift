@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Line icons cut like the lettering: even strokes, round ends.
 struct IconShape: Shape {
-    enum Kind { case today, trends, body, settings, down, right, back, close, check, ask, plus, share }
+    enum Kind { case today, trends, body, settings, down, right, back, close, check, ask, plus, share, heart }
 
     let kind: Kind
 
@@ -10,7 +10,7 @@ struct IconShape: Shape {
     var box: CGSize {
         switch kind {
         case .today, .trends, .body: return CGSize(width: 26, height: 24)
-        case .settings, .close, .check, .ask, .plus, .share: return CGSize(width: 24, height: 24)
+        case .settings, .close, .check, .ask, .plus, .share, .heart: return CGSize(width: 24, height: 24)
         case .down: return CGSize(width: 12, height: 8)
         case .right: return CGSize(width: 9, height: 15)
         case .back: return CGSize(width: 12, height: 19)
@@ -87,6 +87,13 @@ struct IconShape: Shape {
             lines([(12, 14.5), (12, 3.5)])
             lines([(8, 7), (12, 3.2), (16, 7)])
             lines([(8, 10.5), (5, 10.5), (5, 20.5), (19, 20.5), (19, 10.5), (16, 10.5)])
+        case .heart:
+            p.move(to: pt(12, 20))
+            p.addCurve(to: pt(3, 9.3), control1: pt(7.4, 16.6), control2: pt(3, 13.2))
+            p.addCurve(to: pt(12, 7.6), control1: pt(3, 3.9), control2: pt(9.6, 3))
+            p.addCurve(to: pt(21, 9.3), control1: pt(14.4, 3), control2: pt(21, 3.9))
+            p.addCurve(to: pt(12, 20), control1: pt(21, 13.2), control2: pt(16.6, 16.6))
+            p.closeSubpath()
         }
         return p.applying(
             CGAffineTransform(scaleX: rect.width / box.width, y: rect.height / box.height)
