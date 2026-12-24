@@ -12,3 +12,7 @@ fun LargestText(scale: Float, content: @Composable () -> Unit) {
     val capped = if (density.fontScale > scale) Density(density.density, scale) else density
     CompositionLocalProvider(LocalDensity provides capped, content)
 }
+
+/** Text so large that things side by side need lines of their own. */
+val isLargeText: Boolean
+    @Composable get() = LocalDensity.current.fontScale >= 1.6f
