@@ -112,13 +112,14 @@ private fun Parts(layout: TodayLayout, onChange: (TodayLayout) -> Unit) {
                 }
             }
             PartRow(
-                item, isDragged, handle,
+                item, isDragged,
                 Modifier.height(rowHeight).zIndex(if (isDragged) 1f else 0f).graphicsLayer { translationY = place }.semantics {
                     customActions = listOfNotNull(
                         CustomAccessibilityAction("Move up") { move(item.part, index - 1).let { true } }.takeIf { index > 0 },
                         CustomAccessibilityAction("Move down") { move(item.part, index + 1).let { true } }.takeIf { index < layout.items.lastIndex },
                     )
                 },
+                handle,
             ) {
                 view.tick()
                 onChange(layout.toggled(item.part))
@@ -128,7 +129,7 @@ private fun Parts(layout: TodayLayout, onChange: (TodayLayout) -> Unit) {
 }
 
 @Composable
-private fun PartRow(item: TodayLayout.Item, isDragged: Boolean, handle: Modifier, modifier: Modifier, onToggle: () -> Unit) {
+private fun PartRow(item: TodayLayout.Item, isDragged: Boolean, modifier: Modifier, handle: Modifier, onToggle: () -> Unit) {
     val color = if (item.isShown) palette.ink else palette.ink2
     Column(modifier.fillMaxWidth().background(if (isDragged) palette.lit else palette.enamel)) {
         if (isDragged) EngravedRule()

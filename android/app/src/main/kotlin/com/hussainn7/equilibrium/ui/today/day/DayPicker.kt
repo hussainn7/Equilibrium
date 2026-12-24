@@ -29,6 +29,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -48,7 +49,6 @@ import com.hussainn7.equilibrium.ui.shell.LocalApp
 import com.hussainn7.equilibrium.ui.shell.SheetHeader
 import java.time.format.TextStyle
 import java.time.temporal.WeekFields
-import java.util.Locale
 import com.hussainn7.equilibrium.ui.design.Role as Type
 
 /**
@@ -58,10 +58,11 @@ import com.hussainn7.equilibrium.ui.design.Role as Type
 @Composable
 fun DayPicker(selected: String, onSelect: (String) -> Unit, onDismiss: () -> Unit) {
     val app = LocalApp.current
-    val firstWeekday = WeekFields.of(Locale.getDefault()).firstDayOfWeek
+    val locale = LocalLocale.current.platformLocale
+    val firstWeekday = WeekFields.of(locale).firstDayOfWeek
     // Newest first in a list that starts at the bottom, so it opens with the chosen month
     // there and the ones before it above.
-    val months = remember(app.summaries, app.today) { PickerMonth.all(app.summaries, app.today, firstWeekday).asReversed() }
+    val months = remember(app.summaries, app.today, locale) { PickerMonth.all(app.summaries, app.today, firstWeekday).asReversed() }
     val list = rememberLazyListState(months.indexOfFirst { it.id == selected.take(7) }.coerceAtLeast(0))
     EnamelSheet(onDismiss) { close ->
         Column(Modifier.fillMaxHeight(0.86f)) {
@@ -69,7 +70,7 @@ fun DayPicker(selected: String, onSelect: (String) -> Unit, onDismiss: () -> Uni
             LargestText(1.3f) {
                 Row(Modifier.padding(horizontal = margin - 6.dp).padding(bottom = 8.dp).clearAndSetSemantics {}) {
                     for (i in 0L..6L) {
-                        val name = firstWeekday.plus(i).getDisplayName(TextStyle.SHORT_STANDALONE, Locale.getDefault())
+                        val name = firstWeekday.plus(i).getDisplayName(TextStyle.SHORT_STANDALONE, locale)
                         Text(name, Type.AXIS, Modifier.weight(1f), color = palette.ink2, align = TextAlign.Center, maxLines = 1)
                     }
                 }
