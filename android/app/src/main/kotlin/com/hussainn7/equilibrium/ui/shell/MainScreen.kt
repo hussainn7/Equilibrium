@@ -128,7 +128,7 @@ private fun TabBar(navigator: Navigator) {
     Column(Modifier.fillMaxWidth().background(colors.enamel)) {
         EngravedRule()
         Row(
-            Modifier.fillMaxWidth().drawBehind {
+            Modifier.fillMaxWidth().sideInsets().drawBehind {
                 val width = size.width / Tab.entries.size
                 drawRect(colors.ink, Offset((position + 0.5f) * width - 1.2.dp.toPx(), -2.dp.toPx()), Size(2.4.dp.toPx(), 9.dp.toPx()))
             }.navigationBarsPadding(),
