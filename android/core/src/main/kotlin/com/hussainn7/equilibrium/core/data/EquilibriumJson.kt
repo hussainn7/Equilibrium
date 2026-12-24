@@ -12,9 +12,12 @@ val EquilibriumJson = Json {
     encodeDefaults = true
 }
 
-/** Either the old or the new file survives a crash, never half of one. */
+/** Either the old or the new file survives a crash or an empty battery, never half of one. */
 internal fun File.writeAtomically(text: String) {
     val temporary = resolveSibling("$name.tmp")
-    temporary.writeText(text)
+    temporary.outputStream().use {
+        it.write(text.toByteArray())
+        it.fd.sync()
+    }
     Files.move(temporary.toPath(), toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
 }

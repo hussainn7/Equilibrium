@@ -10,6 +10,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
 import java.io.File
 import java.io.IOException
 
@@ -21,9 +23,9 @@ class DayStore(private val directory: File) {
     private val daysFile = File(directory, "days.json")
     private val journalFile = File(directory, "journal.json")
 
-    suspend fun loadDays(): Map<String, DayRecord> = read(daysFile) ?: emptyMap()
+    suspend fun loadDays(): Map<String, DayRecord> = read(daysFile)
 
-    suspend fun loadJournal(): Map<String, JournalEntry> = read(journalFile) ?: emptyMap()
+    suspend fun loadJournal(): Map<String, JournalEntry> = read(journalFile)
 
     suspend fun saveDays(days: Map<String, DayRecord>, today: String = DayKey.today(), config: LoadConfig = LoadConfig()) {
         val cutoff = DayKey.addDays(today, -HEART_RATE_DAYS)
@@ -37,20 +39,47 @@ class DayStore(private val directory: File) {
     suspend fun saveJournal(journal: Map<String, JournalEntry>) = write(journal, journalFile)
 
     suspend fun wipe() = withContext(Dispatchers.IO) {
-        daysFile.delete()
-        journalFile.delete()
-        Unit
+        for (file in listOf(daysFile, journalFile)) {
+            file.delete()
+            file.damaged.delete()
+        }
     }
 
-    private suspend inline fun <reified T> read(file: File): T? = withContext(Dispatchers.IO) {
+    /**
+     * An entry that can't be read never takes the others with it. The file it was in is
+     * kept next to the new one.
+     */
+    private suspend inline fun <reified T> read(file: File): Map<String, T> = withContext(Dispatchers.IO) {
+        if (!file.exists()) return@withContext emptyMap()
         try {
-            EquilibriumJson.decodeFromString<T>(file.readText())
+            EquilibriumJson.decodeFromString<Map<String, T>>(file.readText())
         } catch (_: IOException) {
-            null
+            file.renameTo(file.damaged)
+            emptyMap()
+        } catch (_: SerializationException) {
+            file.copyTo(file.damaged, overwrite = true)
+            readableEntries(file.readText())
+        }
+    }
+
+    private inline fun <reified T> readableEntries(text: String): Map<String, T> {
+        val all = try {
+            EquilibriumJson.parseToJsonElement(text) as? JsonObject
         } catch (_: SerializationException) {
             null
         }
+        return buildMap {
+            for ((key, value) in all.orEmpty()) {
+                try {
+                    put(key, EquilibriumJson.decodeFromJsonElement<T>(value))
+                } catch (_: SerializationException) {
+                    // The next save leaves it out.
+                }
+            }
+        }
     }
+
+    private val File.damaged get() = resolveSibling("$nameWithoutExtension.damaged.json")
 
     private suspend inline fun <reified T> write(value: Map<String, T>, file: File) = withContext(Dispatchers.IO) {
         directory.mkdirs()

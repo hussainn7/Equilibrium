@@ -19,6 +19,7 @@ import kotlinx.serialization.json.doubleOrNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.io.File
 import java.time.Instant
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -55,6 +56,27 @@ class StorageTest {
         store.wipe()
         assertEquals(emptyMap(), store.loadDays())
         assertEquals(emptyMap(), store.loadJournal())
+    }
+
+    @Test
+    fun aDamagedFileLosesAsLittleAsPossible() = runTest {
+        val store = DayStore(folder.root)
+        val file = File(folder.root, "journal.json")
+        // From a newer version, which knows more factors.
+        val newer = """{"2026-06-01":{"date":"2026-06-01","factors":["sauna","moonlight"],"note":"late"},"2026-06-02":{"day":"?"}}"""
+        file.writeText(newer)
+        val left = mapOf("2026-06-01" to JournalEntry("2026-06-01", setOf(JournalFactor.SAUNA), "late"))
+        assertEquals(left, store.loadJournal())
+        assertEquals(left, store.loadJournal(), "also when nothing was saved in between")
+        assertEquals(newer, File(folder.root, "journal.damaged.json").readText())
+
+        val days = File(folder.root, "days.json")
+        days.writeText("""{"2026-06-01":{"date":"2026-06-01","steps":5},"2026-06-02":{"date":"2026-06-02","syncedAt":"soon"}}""")
+        assertEquals(mapOf("2026-06-01" to DayRecord("2026-06-01", steps = 5)), store.loadDays())
+        days.writeText("{\"2026")
+        assertEquals(emptyMap(), store.loadDays())
+        store.wipe()
+        assertEquals(emptyList(), folder.root.list().orEmpty().toList())
     }
 
     @Test
