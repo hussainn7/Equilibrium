@@ -8,6 +8,8 @@ These are wellness estimates. They are not medical advice and cannot diagnose an
 
 Most numbers mean little on their own, so Equilibrium compares you with yourself: the average and spread of your last 30 nights. It starts comparing after 3 nights and trusts the result after 5. Until then the app says it is still learning.
 
+The band called "your usual" in charts covers the middle of your last 30 days: from the 20th to the 80th percentile, once there is a week of values. Vitals use a wider one, your average ± 1.65 standard deviations, so that only unusual nights stand out.
+
 ## Recovery (1–99)
 
 How last night compares with your usual.
