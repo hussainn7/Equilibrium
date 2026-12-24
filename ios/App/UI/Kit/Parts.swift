@@ -212,9 +212,13 @@ struct Segments<Value: Hashable>: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                         .foregroundStyle(isOn ? Palette.ink : Palette.ink2)
-                        .frame(maxWidth: .infinity, minHeight: 38)
+                        .frame(maxWidth: .infinity, minHeight: 44)
                         .background {
-                            if isOn { RoundedRectangle(cornerRadius: 7).fill(Palette.lit).matchedGeometryEffect(id: "on", in: space) }
+                            if isOn {
+                                RoundedRectangle(cornerRadius: 7).fill(Palette.lit)
+                                    .matchedGeometryEffect(id: "on", in: space)
+                                    .padding(.vertical, 3)
+                            }
                         }
                         .contentShape(.rect)
                 }
@@ -222,7 +226,7 @@ struct Segments<Value: Hashable>: View {
                 .accessibilityAddTraits(isOn ? .isSelected : [])
             }
         }
-        .padding(3)
+        .padding(.horizontal, 3)
         .background(Palette.recess2, in: .rect(cornerRadius: 9))
         .sensoryFeedback(.selection, trigger: selection)
     }
