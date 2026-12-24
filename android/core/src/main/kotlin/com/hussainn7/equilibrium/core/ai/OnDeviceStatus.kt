@@ -9,6 +9,9 @@ enum class OnDeviceStatus(val message: String) {
     READY("Runs on this phone, and your health data stays here. Google’s library sends Google technical diagnostics."),
     CAN_DOWNLOAD("This phone can run it. The model has to be downloaded once and is large, so use Wi-Fi."),
     DOWNLOADING("The model is still downloading. Try again later."),
-    NEEDS_UPDATE("Needs an update of Android or of Google’s AICore app first."),
-    NOT_SUPPORTED("This phone doesn’t offer Google’s model. Only some recent ones do, such as Pixel 9 and Galaxy S25."),
+    NEEDS_UPDATE("Needs a newer version of Android first."),
+    NOT_SUPPORTED(
+        "Google’s model isn’t available on this phone. It needs a recent one, such as Pixel 9 or Galaxy S25. " +
+            "On a new phone it can take a few hours to show up.",
+    ),
 }

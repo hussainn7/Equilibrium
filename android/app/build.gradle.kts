@@ -19,7 +19,16 @@ android {
         versionName = "1.0"
     }
 
-    buildFeatures { compose = true }
+    buildFeatures {
+        buildConfig = true
+        compose = true
+    }
+
+    buildTypes {
+        // `-PmockAI=http://10.0.2.2:8788` points a debug build at tools/mock-ai.
+        debug { buildConfigField("String", "MOCK_AI", "\"${providers.gradleProperty("mockAI").getOrElse("")}\"") }
+        release { buildConfigField("String", "MOCK_AI", "\"\"") }
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -28,6 +37,11 @@ android {
 
     // Health Connect records check the Android version when they are created.
     testOptions { unitTests.isReturnDefaultValues = true }
+}
+
+// Results from a run without the mock server don't count for a run with it.
+tasks.withType<Test>().configureEach {
+    inputs.property("mockAi", providers.environmentVariable("MOCK_AI").orElse(""))
 }
 
 kotlin {
@@ -39,6 +53,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.core)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.browser)
     implementation(libs.androidx.lifecycle.compose)
     implementation(libs.androidx.work)
     implementation(libs.androidx.datastore)
@@ -48,6 +63,7 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)
+    implementation(libs.mlkit.genai.prompt)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test.junit)

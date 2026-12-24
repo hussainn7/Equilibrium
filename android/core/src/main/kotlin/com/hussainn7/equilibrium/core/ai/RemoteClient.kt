@@ -11,7 +11,7 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 
 /** @param credential null for a local server without a key. */
-class RemoteClient(private val provider: Provider, private val credential: String?, private val http: Http) {
+class RemoteClient(val provider: Provider, private val credential: String?, private val http: Http) {
     // Answers
 
     /** Emits the answer piece by piece. */

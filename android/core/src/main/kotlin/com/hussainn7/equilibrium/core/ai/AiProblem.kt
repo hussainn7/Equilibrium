@@ -18,6 +18,7 @@ enum class AiProblem(val message: String) {
     SIGN_IN_CANCELLED("Sign-in was cancelled."),
     SIGN_IN_FAILED("The sign-in didn’t finish. Try again."),
     NO_PLAN_ACCESS("ChatGPT didn’t allow this app to use your plan."),
+    NOT_STORED("This phone couldn’t store the sign-in safely. Try again."),
     NO_BROWSER("Signing in needs a browser, and none was found on this phone."),
 
     // From the model on the phone
