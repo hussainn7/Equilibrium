@@ -2,6 +2,7 @@ package com.hussainn7.equilibrium.data.health
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import androidx.core.net.toUri
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.HealthConnectFeatures
@@ -57,6 +58,14 @@ class HealthConnectAccess(private val context: Context) : HealthAccess {
          * for the person without showing anything; then only [manageIntent] helps.
          */
         fun requestContract() = PermissionController.createRequestPermissionResultContract()
+
+        /** False on Android 13 and older until someone installs it. Later versions have it built in. */
+        fun isInstalled(context: Context): Boolean = try {
+            context.packageManager.getPackageInfo(PROVIDER, 0)
+            true
+        } catch (_: PackageManager.NameNotFoundException) {
+            false
+        }
 
         /** Where Health Connect can be installed or updated. */
         fun installIntent(context: Context): Intent = Intent(Intent.ACTION_VIEW)
