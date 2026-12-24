@@ -121,13 +121,15 @@ class MainActivity : ComponentActivity() {
                 onLinkOpened()
             }
         }
+        // Whoever starts the app with a value in a widget sees that screen at once, without passing Today.
+        val isReady = !isLoading && (hasScreen || link == null || !app.settings.onboarded)
         EquilibriumTheme(dark) {
             CompositionLocalProvider(
                 LocalRepository provides repository, LocalApp provides app, LocalNavigator provides navigator,
                 LocalDay provides remember { DaySelection() },
             ) {
                 Box(Modifier.fillMaxSize().enamel()) {
-                    if (!isLoading) {
+                    if (isReady) {
                         SideEffect { hasScreen = true }
                         Crossfade(app.settings.onboarded, animationSpec = tween(250), label = "welcome") {
                             if (it) MainScreen() else WelcomeFlow()
