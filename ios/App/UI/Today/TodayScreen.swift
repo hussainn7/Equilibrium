@@ -145,9 +145,7 @@ private struct FirstSteps: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            if model.isSyncing {
-                Text("Reading your days. The first time takes a minute.").type(.row).foregroundStyle(Palette.ink2).frame(minHeight: 44)
-            } else {
+            if !model.isSyncing {
                 if model.isConnected { Button("Look again") { Task { await model.sync() } } }
                 Button("Connections") { router.sheet = .settings }
             }

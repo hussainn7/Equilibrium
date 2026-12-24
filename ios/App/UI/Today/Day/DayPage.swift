@@ -28,6 +28,8 @@ struct DayPage {
         let key: String
         let today: String
         let isEvening: Bool
+        /// The first sync is under way.
+        let isReading: Bool
         let summaries: [String: DaySummary]
     }
 
@@ -35,6 +37,7 @@ struct DayPage {
         Source(
             key: model.selectedDay, today: model.today,
             isEvening: Calendar.current.component(.hour, from: AppModel.now) >= BriefEngine.eveningHour,
+            isReading: model.isSyncing && !model.hasData,
             summaries: model.summaries
         )
     }
@@ -45,7 +48,9 @@ struct DayPage {
         isToday = key == source.today
         isEvening = isToday && source.isEvening
         day = source.summaries[key]
-        brief = Self.brief(day, model.brief(for: key), isToday: isToday, isEvening: isEvening, hasData: model.hasData)
+        brief = source.isReading
+            ? Brief(headline: "Reading your days", detail: "The first time takes a minute.")
+            : Self.brief(day, model.brief(for: key), isToday: isToday, isEvening: isEvening, hasData: model.hasData)
         let earlier = source.summaries.keys.filter { $0 < key }.max()
         reading = day.map(VialReading.init) ?? VialReading(
             load: nil, low: 0, high: 0,

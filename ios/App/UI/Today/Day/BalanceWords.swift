@@ -71,7 +71,7 @@ struct BalanceWords {
     var method: [String] {
         var parts = [
             "Load adds up every minute your heart worked. A minute counts more the closer your heart rate comes to its maximum, and every further point is harder to earn than the last.",
-            "The range starts from your average load over the last 28 days, rest days included. Good recovery moves it up, low recovery moves it down. It reaches 9 points to either side.",
+            "The range starts from your average load over the last 28 days, rest days included. Good recovery moves it up, low recovery moves it down." + (showsNumbers ? " It reaches 9 points to either side." : ""),
         ]
         if let recovery = day.recovery, showsNumbers {
             let middle = Int(((balance.targetLow + balance.targetHigh) / 2).rounded())
