@@ -10,7 +10,15 @@ struct DayTop: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shift: CGFloat = 0
     @State private var isTurning = false
-    @State private var written: (day: String, text: String)?
+    @State private var written: (subject: Subject, text: String)?
+
+    /// What a written sentence is about. Switching scores off asks for a new one.
+    private struct Subject: Equatable {
+        let day: String
+        let hidesScores: Bool
+    }
+
+    private var subject: Subject { Subject(day: page.key, hidesScores: model.settings.hideScores) }
 
     private var mayWrite: Bool {
         page.isExplainable && model.assistant.isReady && model.assistant.settings.writesBrief
@@ -34,7 +42,7 @@ struct DayTop: View {
         .accessibilityElement(children: .contain)
         .accessibilityAction(named: "Day before") { turn(to: page.before) }
         .accessibilityAction(named: "Day after") { turn(to: page.after) }
-        .task(id: WriteRequest(day: page.key, recovery: page.day?.recovery?.score, state: page.reading, mayWrite: mayWrite)) { await write() }
+        .task(id: WriteRequest(subject: subject, recovery: page.day?.recovery?.score, state: page.reading, mayWrite: mayWrite)) { await write() }
     }
 
     private var words: some View {
@@ -43,7 +51,7 @@ struct DayTop: View {
                 .type(.verdict)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            ReasonText(rules: page.brief.detail, written: written?.day == page.key ? written?.text : nil, keepsRoom: mayWrite)
+            ReasonText(rules: page.brief.detail, written: written?.subject == subject ? written?.text : nil, keepsRoom: mayWrite)
                 .type(.reason)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -93,18 +101,19 @@ struct DayTop: View {
     // MARK: Better wording
 
     private struct WriteRequest: Equatable {
-        let day: String
+        let subject: Subject
         let recovery: Int?
         let state: VialReading
         let mayWrite: Bool
     }
 
     private func write() async {
+        let subject = subject
         guard mayWrite, let day = page.day, let context = model.context(for: page.key) else { return }
         // Leafing through old days should not ask a model about each of them.
         if !page.isToday { try? await Task.sleep(for: .seconds(0.8)) }
         guard !Task.isCancelled, let text = await model.assistant.explanation(for: day, context: context),
               !Task.isCancelled else { return }
-        written = (page.key, text)
+        written = (subject, text)
     }
 }

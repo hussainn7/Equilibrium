@@ -10,10 +10,12 @@ extension DaySummary {
         return isToday ? "So far" : "Learning"
     }
 
-    /// The words under Load.
-    func loadWord(isToday: Bool) -> String {
-        guard isLearning else { return Words.load(balance, isToday: isToday) }
-        return isToday ? "so far" : "learning"
+    /// The words under Load. Beside "Typical" there is only its range to compare with.
+    func loadWord(isToday: Bool, hidesScores: Bool) -> String {
+        if isLearning { return isToday ? "so far" : "learning" }
+        if hidesScores, !isToday, balance.state == .room { return "under range" }
+        if hidesScores, !isToday, balance.state == .unknown { return "no range" }
+        return Words.load(balance, isToday: isToday)
     }
 }
 

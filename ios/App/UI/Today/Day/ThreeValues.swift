@@ -134,7 +134,7 @@ struct ThreeValues: View {
         }
         return Item(
             title: "Load", value: .text(model.settings.hideScores ? page.reading.loadWord : "\(Int(load.rounded()))"),
-            comparison: day.loadWord(isToday: page.isToday), route: .balance(page.key)
+            comparison: day.loadWord(isToday: page.isToday, hidesScores: model.settings.hideScores), route: .balance(page.key)
         )
     }
 }

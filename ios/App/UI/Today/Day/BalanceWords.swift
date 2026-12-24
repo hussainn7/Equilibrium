@@ -28,10 +28,10 @@ struct BalanceWords {
             return "The range comes from your recovery, and that needs a night with your band on."
         }
         if recovery.isCalibrating { return "The range is a first estimate. It gets personal after a few more nights." }
-        guard let typical = balance.typicalLoad else {
+        if balance.typicalLoad == nil {
             return "\(recovered(recovery.zone)). There are too few days yet to know a typical one for you."
         }
-        let place = typical < balance.targetLow ? "above" : (typical > balance.targetHigh ? "below" : "around")
+        let place = balance.isRangeAboveTypical ? "above" : (balance.isRangeBelowTypical ? "below" : "around")
         return "\(recovered(recovery.zone)), so \(range) \(isToday ? "sits" : "sat") \(place) a typical day."
     }
 
