@@ -4,8 +4,8 @@
     phone. Address ranges can't be written here, so UrlConnectionHttp refuses http to anything
     outside the private ones. Providers only ever get https.
 -->
-<network-security-config>
-    <base-config cleartextTrafficPermitted="true" />
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config cleartextTrafficPermitted="true" tools:ignore="InsecureBaseConfiguration" />
     <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">openrouter.ai</domain>
         <domain includeSubdomains="true">openai.com</domain>

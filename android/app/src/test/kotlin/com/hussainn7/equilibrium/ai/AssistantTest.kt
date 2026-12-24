@@ -226,7 +226,7 @@ class AssistantTest {
     }
 
     @Test
-    fun signInsSurviveARestartAndCanBeUndone() = runBlocking {
+    fun signInsSurviveARestartAndCanBeUndone() = runBlocking<Unit> {
         val mock = mockAi()
         assistant(mock).run {
             signIn(AiChoice.OPENROUTER).join()
@@ -238,12 +238,14 @@ class AssistantTest {
         assertEquals(setOf(AiChoice.OPENROUTER, AiChoice.CHATGPT), assistant.state.value.connected)
         assertTrue(assistant.answerTo("How am I?").answer.startsWith(good))
         assertEquals(AiProblem.PLAN_LIMIT, assistant.answerTo("limit").problem)
+        assertEquals(OnDeviceStatus.CHECKING, assistant.state.value.onDevice)
 
         assistant.disconnect(AiChoice.CHATGPT).join()
         val state = assistant.state.value
         assertEquals(AiSettings(), state.settings)
         assertEquals(setOf(AiChoice.OPENROUTER), state.connected)
         assertNull(secrets.read(AiChoice.CHATGPT.name))
+        assistant.until { it.onDevice == OnDeviceStatus.READY }
     }
 
     @Test

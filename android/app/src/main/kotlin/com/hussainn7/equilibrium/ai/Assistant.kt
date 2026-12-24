@@ -9,6 +9,7 @@ import com.hussainn7.equilibrium.core.ai.ChatMessage
 import com.hussainn7.equilibrium.core.ai.DailyContext
 import com.hussainn7.equilibrium.core.ai.Exchange
 import com.hussainn7.equilibrium.core.ai.Http
+import com.hussainn7.equilibrium.core.ai.OnDeviceStatus
 import com.hussainn7.equilibrium.core.ai.Prompts
 import com.hussainn7.equilibrium.core.ai.Provider
 import com.hussainn7.equilibrium.core.ai.RemoteClient
@@ -58,8 +59,7 @@ class Assistant(
         val local = setOfNotNull(AiChoice.LOCAL.takeIf { settings.localAddress.isNotEmpty() })
         val connected = accounts.connected() + local
         _state.update { it.copy(settings = settings, connected = connected) }
-        // Google's library reports to Google when it is used, so it is left alone unless it is wanted.
-        if (settings.choice == AiChoice.ON_DEVICE) refreshStatus()
+        checkPhoneIfWanted()
     }
 
     // Settings
@@ -206,6 +206,7 @@ class Assistant(
         accounts.removeAll()
         store.update { AssistantMemory() }
         _state.update { AssistantState(onDevice = it.onDevice) }
+        checkPhoneIfWanted()
     }
 
     // Changing
@@ -222,7 +223,14 @@ class Assistant(
             // Another provider has other models.
             it.copy(settings = new, models = if (new.choice == it.settings.choice) it.models else emptyList())
         }
+        checkPhoneIfWanted()
         store.update { it.copy(settings = _state.value.settings) }
+    }
+
+    /** Google's library reports to Google when it is used, so it is left alone until someone wants its model. */
+    private fun checkPhoneIfWanted() {
+        val now = _state.value
+        if (now.settings.choice == AiChoice.ON_DEVICE && now.onDevice == OnDeviceStatus.CHECKING) refreshStatus()
     }
 
     /** One at a time; joins the one that is already running. */
