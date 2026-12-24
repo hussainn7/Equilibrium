@@ -53,8 +53,9 @@ extension View {
         safeAreaPadding(.top, 8).roomAboveKeyboard().toolbar(.hidden, for: .navigationBar)
     }
 
-    /// iOS scrolls a focused field just far enough for its text. This shows its frame too.
-    func roomAboveKeyboard() -> some View { safeAreaPadding(.bottom, 26) }
+    /// iOS scrolls a focused field just far enough for its text. This shows its frame too,
+    /// and lets a finger pull the keyboard down to reach what is below it.
+    func roomAboveKeyboard() -> some View { safeAreaPadding(.bottom, 26).scrollDismissesKeyboard(.interactively) }
 }
 
 /// Closes the whole sheet, however deep inside it someone is. `dismiss` would only go

@@ -28,7 +28,6 @@ struct StepScreen<Content: View, Actions: View>: View {
             .id(page)
             .onChange(of: page) { AccessibilityNotification.ScreenChanged().post() }
             .scrollBounceBehavior(.basedOnSize)
-            .scrollDismissesKeyboard(.interactively)
             .roomAboveKeyboard()
         }
         .foregroundStyle(Palette.ink)
