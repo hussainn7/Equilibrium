@@ -5,6 +5,8 @@ import SwiftUI
 struct StepScreen<Content: View, Actions: View>: View {
     var title = ""
     var showsBack = true
+    /// Changes when a step shows something else, which then starts at its top.
+    var page = 0
     @ViewBuilder var content: Content
     @ViewBuilder var actions: Actions
 
@@ -20,6 +22,8 @@ struct StepScreen<Content: View, Actions: View>: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .id(page)
+        .onChange(of: page) { AccessibilityNotification.ScreenChanged().post() }
         .scrollBounceBehavior(.basedOnSize)
         .scrollDismissesKeyboard(.interactively)
         .roomAboveKeyboard()

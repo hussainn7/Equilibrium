@@ -21,8 +21,8 @@ struct ConnectScreen: View {
     enum Stage: Equatable { case steps, waiting, found, nothing, failed(String) }
 
     var body: some View {
-        StepScreen(title: isFirstRun ? "" : name, showsBack: !model.isSyncing) {
-            VStack(alignment: .leading, spacing: 0) {
+        StepScreen(title: isFirstRun ? "" : name, showsBack: !model.isSyncing, page: page) {
+            Group {
                 if model.isSyncing {
                     reading
                 } else {
@@ -34,7 +34,6 @@ struct ConnectScreen: View {
                     }
                 }
             }
-            .transition(.opacity)
         } actions: {
             actions
         }
@@ -47,6 +46,16 @@ struct ConnectScreen: View {
         }
         .onChange(of: clientID) { remark = nil }
         .task(id: attempt) { await watch() }
+    }
+
+    private var page: Int {
+        if model.isSyncing { return 1 }
+        switch stage {
+        case .steps, .waiting: return 0
+        case .found: return 2
+        case .nothing: return 3
+        case .failed: return 4
+        }
     }
 
     private var name: String { source == .google ? "Google" : "Apple Health" }

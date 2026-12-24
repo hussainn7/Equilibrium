@@ -17,7 +17,11 @@ struct DialEditor<Value: View>: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            shown(draft ?? value).frame(maxWidth: .infinity).accessibilityHidden(true)
+            shown(draft ?? value)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, margin)
+                .frame(maxWidth: .infinity)
+                .accessibilityHidden(true)
             ScaleDial(
                 name: name, value: Binding(get: { draft ?? value }, set: { draft = $0 }),
                 range: range, step: step, major: major, label: label, spoken: spoken
@@ -42,7 +46,7 @@ struct AgeDial: View {
 
     var body: some View {
         DialEditor(
-            name: "Age", value: model.settings.age, range: 12...100, spoken: { "\($0) years" },
+            name: "Age", value: model.settings.age, range: 12...100, spoken: spoken,
             save: { model.settings.age = $0; model.settings.ageIsManual = true }
         ) { age in
             VStack(spacing: 2) {
@@ -50,6 +54,11 @@ struct AgeDial: View {
                 Text(remark(age)).type(.label).foregroundStyle(Palette.ink2)
             }
         }
+    }
+
+    private func spoken(_ age: Int) -> String {
+        let remark = remark(age)
+        return remark == "years" ? "\(age) years" : "\(age) years, \(remark)"
     }
 
     private func remark(_ age: Int) -> String {
