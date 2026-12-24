@@ -64,7 +64,7 @@ object Words {
         }
         if (counted.isEmpty()) return ""
         val over = counted.count { it.balance.state == BalanceState.OVER }
-        return if (over == 0) "Never over your range" else "Over on $over of ${counted.size} days"
+        return if (over == 0) "Never over your range" else "Over on $over of ${counted.size} day${if (counted.size == 1) "" else "s"}"
     }
 
     private val numbers = listOf("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")

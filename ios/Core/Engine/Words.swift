@@ -57,7 +57,7 @@ public enum Words {
         let counted = days.filter { $0.balance.state != .unknown && ($0.date != today || $0.balance.state == .over) }
         guard !counted.isEmpty else { return "" }
         let over = counted.filter { $0.balance.state == .over }.count
-        return over == 0 ? "Never over your range" : "Over on \(over) of \(counted.count) days"
+        return over == 0 ? "Never over your range" : "Over on \(over) of \(counted.count) day\(counted.count == 1 ? "" : "s")"
     }
 
     public static func number(_ n: Int) -> String {
