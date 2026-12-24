@@ -2,6 +2,7 @@ package com.hussainn7.equilibrium.ui.design
 
 import android.graphics.BlurMaskFilter
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -205,7 +206,7 @@ fun StaticVial(reading: VialReading, size: VialSize, modifier: Modifier = Modifi
         VialSize.SMALL -> if (showsScale) 60 else 54
         VialSize.ROW -> 22
     }
-    Canvas(modifier.height(height.dp)) { inDp { width, _ -> staticVial(reading, size, colors, width, showsScale) } }
+    Canvas(modifier.fillMaxWidth().height(height.dp)) { inDp { width, _ -> staticVial(reading, size, colors, width, showsScale) } }
 }
 
 /** Also draws the vial in widgets, where there is no composition. */
