@@ -175,6 +175,8 @@ public struct DayRecord: Codable, Hashable, Sendable {
     public var sleepSessions: [SleepSession]
     public var workouts: [Workout]
     public var hrSamples: [HRSample]
+    /// Minutes per heart rate zone, kept when the samples of an old day are dropped.
+    public var zoneMinutes: [Double]?
 
     public var syncedAt: Date?
     public var hrSyncedAt: Date?
@@ -203,6 +205,7 @@ public struct DayRecord: Codable, Hashable, Sendable {
         sleepSessions = try c.decodeIfPresent([SleepSession].self, forKey: .sleepSessions) ?? []
         workouts = try c.decodeIfPresent([Workout].self, forKey: .workouts) ?? []
         hrSamples = try c.decodeIfPresent([HRSample].self, forKey: .hrSamples) ?? []
+        zoneMinutes = try c.decodeIfPresent([Double].self, forKey: .zoneMinutes)
         syncedAt = try c.decodeIfPresent(Date.self, forKey: .syncedAt)
         hrSyncedAt = try c.decodeIfPresent(Date.self, forKey: .hrSyncedAt)
     }

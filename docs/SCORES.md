@@ -40,7 +40,7 @@ How much work your heart did today. Each minute counts by how far your heart rat
 | 72–85 % | Very hard | 8 |
 | 85 % and up | Max | 11 |
 
-The sum becomes `100 × (1 − e^(−points / 450))`, so each extra point is harder to earn. Maximum heart rate is `208 − 0.7 × age` unless you set your own. Days without minute-by-minute heart rate are estimated from workouts and steps, and marked as an estimate.
+The sum becomes `100 × (1 − e^(−points / 450))`, so each extra point is harder to earn. Maximum heart rate is `208 − 0.7 × age` unless you set your own. Days without minute-by-minute heart rate are estimated from workouts and steps, plus the everyday movement your measured days usually show. The app marks them as an estimate.
 
 Code: [`LoadEngine.swift`](../ios/Core/Engine/LoadEngine.swift)
 

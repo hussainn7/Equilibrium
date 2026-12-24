@@ -1,5 +1,7 @@
 package com.hussainn7.equilibrium.core.data
 
+import com.hussainn7.equilibrium.core.engine.LoadConfig
+import com.hussainn7.equilibrium.core.engine.LoadEngine
 import com.hussainn7.equilibrium.core.model.DayKey
 import com.hussainn7.equilibrium.core.model.DayRecord
 import com.hussainn7.equilibrium.core.model.JournalEntry
@@ -23,9 +25,13 @@ class DayStore(private val directory: File) {
 
     suspend fun loadJournal(): Map<String, JournalEntry> = read(journalFile) ?: emptyMap()
 
-    suspend fun saveDays(days: Map<String, DayRecord>, today: String = DayKey.today()) {
+    suspend fun saveDays(days: Map<String, DayRecord>, today: String = DayKey.today(), config: LoadConfig = LoadConfig()) {
         val cutoff = DayKey.addDays(today, -HEART_RATE_DAYS)
-        write(days.mapValues { (_, day) -> if (day.date < cutoff) day.copy(hrSamples = emptyList()) else day }, daysFile)
+        val trimmed = days.mapValues { (_, day) ->
+            if (day.date >= cutoff || day.hrSamples.isEmpty()) return@mapValues day
+            day.copy(hrSamples = emptyList(), zoneMinutes = LoadEngine.day(day, config).zoneMinutes)
+        }
+        write(trimmed, daysFile)
     }
 
     suspend fun saveJournal(journal: Map<String, JournalEntry>) = write(journal, journalFile)
@@ -52,7 +58,7 @@ class DayStore(private val directory: File) {
     }
 
     companion object {
-        /** Minute-by-minute heart rate is dropped after this many days. */
-        const val HEART_RATE_DAYS = 60
+        /** Minute-by-minute heart rate is dropped after this many days. What the load needs of it stays. */
+        const val HEART_RATE_DAYS = 100
     }
 }

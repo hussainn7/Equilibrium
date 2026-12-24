@@ -72,6 +72,13 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(days["2026-06-16"]?.sleepSessions.first?.stages.count, demo.days["2026-06-16"]?.sleepSessions.first?.stages.count)
         XCTAssertEqual(journal, demo.journal)
 
+        // Old samples go, the load they gave stays.
+        try await store.save(days: demo.days, today: "2026-12-24")
+        let later = await DayStore(directory: dir).loadDays()
+        XCTAssertEqual(later["2026-06-16"]?.hrSamples, [])
+        XCTAssertEqual(LoadEngine.day(later["2026-06-16"]!).score, LoadEngine.day(demo.days["2026-06-16"]!).score, accuracy: 0.001)
+        XCTAssertFalse(LoadEngine.day(later["2026-06-16"]!).isEstimate)
+
         let all = Analyzer.run(days)
         let brief = BriefEngine.brief(for: all["2026-06-17"]!, isToday: true, hour: 15)
         let snapshot = try XCTUnwrap(Snapshot(summaries: all, today: "2026-06-17", brief: brief, isDemo: true, now: Date(timeIntervalSince1970: 1_781_000_000)))

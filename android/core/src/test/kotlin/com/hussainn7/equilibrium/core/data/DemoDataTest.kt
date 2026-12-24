@@ -44,13 +44,13 @@ class DemoDataTest {
     fun demoIsTheSameAsOnIos() {
         val bent = setOf(
             "2026-05-24", "2026-05-28", "2026-06-02", "2026-06-03", "2026-06-05", "2026-06-08", "2026-06-10",
-        )
+        ) + DayKey.last(7, "2026-05-14")
         val now = at("2026-06-17", 22.0, Fixtures.zone)
         val demo = DemoData.generate(count = 60, seed = 7uL, now = now, zone = Fixtures.zone).days
         // Through JSON, because files hold whole seconds.
         val stored: Map<String, DayRecord> = EquilibriumJson.decodeFromString(EquilibriumJson.encodeToString(demo))
         val compared = Fixtures.days.filterKeys { it !in bent }
-        assertEquals(52, compared.size)
+        assertEquals(45, compared.size)
         for ((key, want) in compared) {
             val got = stored.getValue(key)
             assertEquals(want, if (want.hrSamples.isEmpty()) got.copy(hrSamples = emptyList()) else got, key)

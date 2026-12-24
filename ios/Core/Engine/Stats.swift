@@ -40,6 +40,12 @@ public enum Stats {
         return Baseline(mean: mean(values), sd: standardDeviation(values), count: values.count)
     }
 
+    public static func median(_ values: [Double]) -> Double {
+        guard !values.isEmpty else { return 0 }
+        let sorted = values.sorted(), middle = sorted.count / 2
+        return sorted.count % 2 == 1 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2
+    }
+
     /// Where most days fall: from the 20th to the 80th percentile. Needs a week of values.
     public static func usualRange(_ values: [Double]) -> ClosedRange<Double>? {
         guard values.count >= 7 else { return nil }

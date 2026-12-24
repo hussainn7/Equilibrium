@@ -42,6 +42,8 @@ data class DayRecord(
     val sleepSessions: List<SleepSession> = emptyList(),
     val workouts: List<Workout> = emptyList(),
     val hrSamples: List<HRSample> = emptyList(),
+    /** Minutes per heart rate zone, kept when the samples of an old day are dropped. */
+    val zoneMinutes: List<Double>? = null,
 
     val syncedAt: IsoInstant? = null,
     val hrSyncedAt: IsoInstant? = null,

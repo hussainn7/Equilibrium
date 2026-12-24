@@ -166,12 +166,17 @@ final class FixtureTests: XCTestCase {
         for (key, value) in want.sorted(by: { $0.key < $1.key }) { XCTAssertEqual(got[key], value, key) }
         XCTAssertEqual(Set(want.values.map(\.state)), ["room", "balanced", "over", "unknown"], "fixtures should cover every state")
         XCTAssertTrue(want.values.contains { !$0.flagged.isEmpty })
+        XCTAssertTrue(Set(want.values.compactMap(\.trend)).isSuperset(of: ["easing", "steady", "building"]))
     }
 
     /// Demo days, bent to cover the awkward cases.
     private func makeDays() -> [String: DayRecord] {
         var days = DemoData.generate(count: 60, seed: 7, now: DayKey.date(from: "2026-06-17")!.addingTimeInterval(22 * 3600)).days
         for key in days.keys where key < "2026-06-13" { days[key]!.hrSamples = [] }
+        for key in days.keys where ("2026-05-08"..."2026-05-14").contains(key) {
+            days[key]!.workouts = []                              // a week off, then back to normal
+            days[key]!.steps = 3000
+        }
         days["2026-05-20"] = nil                                  // a missing day
         days["2026-05-24"]!.sleepSessions = []                    // band off at night
         days["2026-05-24"]!.hrv = nil

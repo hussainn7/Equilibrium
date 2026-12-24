@@ -61,7 +61,7 @@ class StorageTest {
     fun oldHeartRateIsDropped() = runTest {
         val samples = listOf(HRSample(Instant.ofEpochSecond(1_780_000_000), 60.0))
         val store = DayStore(folder.root)
-        val days = listOf("2026-04-17", "2026-04-18").associateWith { DayRecord(it, hrSamples = samples) }
+        val days = listOf("2026-03-08", "2026-03-09").associateWith { DayRecord(it, hrSamples = samples) }
         store.saveDays(days, today = "2026-06-17")
         assertEquals(listOf(0, 1), store.loadDays().values.map { it.hrSamples.size })
     }

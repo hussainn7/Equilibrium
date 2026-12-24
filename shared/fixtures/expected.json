@@ -14,7 +14,7 @@
     "flagged" : [
 
     ],
-    "load" : 3.0649,
+    "load" : 27.2836,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 458.4,
@@ -78,7 +78,7 @@
     "flagged" : [
 
     ],
-    "load" : 52.512,
+    "load" : 68.5709,
     "loadIsEstimate" : true,
     "needMinutes" : 458.4,
     "nextNeedMinutes" : 456,
@@ -94,7 +94,7 @@
     },
     "recovery" : 64,
     "sleepScore" : 100,
-    "state" : "balanced",
+    "state" : "over",
     "targetHigh" : 59.4,
     "targetLow" : 41.4,
     "vitals" : {
@@ -105,14 +105,14 @@
       "spo2" : "calibrating"
     },
     "words" : {
-      "day" : "In range",
-      "load" : "in your range",
-      "pastDay" : "In range",
-      "pastLoad" : "in your range",
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
       "recovery" : "first estimate",
       "sleep" : "all you needed",
       "vitals" : "Learning your usual",
-      "week" : "Never over your range"
+      "week" : "Over on 1 of 2 days"
     },
     "workoutLoads" : [
       50.3415
@@ -142,7 +142,7 @@
     "flagged" : [
 
     ],
-    "load" : 26.21,
+    "load" : 44.9496,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 466.4,
@@ -158,7 +158,7 @@
     },
     "recovery" : 61,
     "sleepScore" : 88.5965,
-    "state" : "room",
+    "state" : "balanced",
     "targetHigh" : 57.6,
     "targetLow" : 39.6,
     "vitals" : {
@@ -169,14 +169,14 @@
       "spo2" : "calibrating"
     },
     "words" : {
-      "day" : "So far",
-      "load" : "so far",
-      "pastDay" : "Under",
-      "pastLoad" : "below usual",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "first estimate",
       "sleep" : "a little short",
       "vitals" : "Learning your usual",
-      "week" : "Never over your range"
+      "week" : "Over on 1 of 2 days"
     },
     "workoutLoads" : [
       23.8315
@@ -206,7 +206,7 @@
     "flagged" : [
 
     ],
-    "load" : 26.7716,
+    "load" : 46.4102,
     "loadIsEstimate" : true,
     "needMinutes" : 466.4,
     "nextNeedMinutes" : 470.24,
@@ -236,11 +236,11 @@
       "day" : "So far",
       "load" : "so far",
       "pastDay" : "Under",
-      "pastLoad" : "below usual",
+      "pastLoad" : "above usual",
       "recovery" : "first estimate",
       "sleep" : "a little short",
       "vitals" : "Learning your usual",
-      "week" : "Never over your range"
+      "week" : "Over on 1 of 3 days"
     },
     "workoutLoads" : [
       24.2535
@@ -270,7 +270,7 @@
     "flagged" : [
 
     ],
-    "load" : 61.3553,
+    "load" : 75.8172,
     "loadIsEstimate" : true,
     "needMinutes" : 470.24,
     "nextNeedMinutes" : 462.904,
@@ -286,7 +286,7 @@
     },
     "recovery" : 87,
     "sleepScore" : 100,
-    "state" : "balanced",
+    "state" : "over",
     "targetHigh" : 73.2,
     "targetLow" : 55.2,
     "vitals" : {
@@ -297,14 +297,14 @@
       "spo2" : "calibrating"
     },
     "words" : {
-      "day" : "In range",
-      "load" : "in your range",
-      "pastDay" : "In range",
-      "pastLoad" : "in your range",
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
       "recovery" : "first estimate",
       "sleep" : "all you needed",
       "vitals" : "Learning your usual",
-      "week" : "Never over your range"
+      "week" : "Over on 2 of 5 days"
     },
     "workoutLoads" : [
       59.343
@@ -320,7 +320,7 @@
   },
   "2026-04-24" : {
     "brief" : {
-      "action" : "A load of 33–51 suits you today.",
+      "action" : "A load of 56–74 suits you today.",
       "detail" : "Your HRV is right where it usually is. You slept 7 h 8 min, 35 min short of your need.",
       "headline" : "A steady day"
     },
@@ -334,7 +334,7 @@
     "flagged" : [
 
     ],
-    "load" : 3.6028,
+    "load" : 31.3093,
     "loadIsEstimate" : true,
     "needMinutes" : 462.904,
     "nextNeedMinutes" : 467.4684,
@@ -351,8 +351,8 @@
     "recovery" : 62,
     "sleepScore" : 92.4598,
     "state" : "room",
-    "targetHigh" : 50.7988,
-    "targetLow" : 32.7988,
+    "targetHigh" : 73.7058,
+    "targetLow" : 55.7058,
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -368,7 +368,7 @@
       "recovery" : "out of 100",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Never over your range"
+      "week" : "Over on 2 of 5 days"
     },
     "workoutLoads" : [
 
@@ -384,27 +384,27 @@
   },
   "2026-04-25" : {
     "brief" : {
-      "action" : "You’re past today’s range. An early night will help most.",
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
       "detail" : "Your HRV is 6 % above usual. You got the sleep you needed.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "consistency" : 67.7083,
     "debtMinutes" : 6.7407,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
       "detail" : "Your HRV is 6 % above usual. You got the sleep you needed.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "flagged" : [
 
     ],
-    "load" : 55.0843,
+    "load" : 70.3099,
     "loadIsEstimate" : true,
     "needMinutes" : 467.4684,
     "nextNeedMinutes" : 457.3481,
     "pastBrief" : {
       "detail" : "Your HRV is 6 % above usual. You got the sleep you needed.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "pulls" : {
       "hrv" : 0.1095,
@@ -414,9 +414,9 @@
     },
     "recovery" : 78,
     "sleepScore" : 100,
-    "state" : "over",
-    "targetHigh" : 51.5116,
-    "targetLow" : 33.5116,
+    "state" : "balanced",
+    "targetHigh" : 81.1135,
+    "targetLow" : 63.1135,
     "vitals" : {
       "hrv" : "normal",
       "respiratoryRate" : "normal",
@@ -425,14 +425,14 @@
       "spo2" : "normal"
     },
     "words" : {
-      "day" : "Over",
-      "load" : "past your range",
-      "pastDay" : "Over",
-      "pastLoad" : "past your range",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "out of 100",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 1 of 7 days"
+      "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
       53.025
@@ -463,7 +463,7 @@
       "hrv",
       "restingHR"
     ],
-    "load" : 3.1295,
+    "load" : 27.7781,
     "loadIsEstimate" : true,
     "needMinutes" : 457.3481,
     "nextNeedMinutes" : 461.1459,
@@ -480,8 +480,8 @@
     "recovery" : 29,
     "sleepScore" : 95.3322,
     "state" : "room",
-    "targetHigh" : 33.0031,
-    "targetLow" : 15.0031,
+    "targetHigh" : 47.2883,
+    "targetLow" : 29.2883,
     "usualRecovery" : [
       62.2,
       82
@@ -501,7 +501,7 @@
       "recovery" : "below usual",
       "sleep" : "a little short",
       "vitals" : "Two outside usual",
-      "week" : "Over on 1 of 6 days"
+      "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
 
@@ -517,27 +517,27 @@
   },
   "2026-04-27" : {
     "brief" : {
-      "action" : "You’re past today’s range. An early night will help most.",
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
       "detail" : "Your HRV is 22 % above usual. Resting heart rate is 3 bpm below usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "consistency" : 76.25,
     "debtMinutes" : 49.8702,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
       "detail" : "Your HRV is 22 % above usual. Resting heart rate is 3 bpm below usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "flagged" : [
 
     ],
-    "load" : 59.7061,
+    "load" : 72.7367,
     "loadIsEstimate" : true,
     "needMinutes" : 461.1459,
     "nextNeedMinutes" : 465.974,
     "pastBrief" : {
       "detail" : "Your HRV is 22 % above usual. Resting heart rate is 3 bpm below usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "pulls" : {
       "hrv" : 0.1256,
@@ -547,9 +547,9 @@
     },
     "recovery" : 84,
     "sleepScore" : 92.8123,
-    "state" : "over",
-    "targetHigh" : 54.1874,
-    "targetLow" : 36.1874,
+    "state" : "balanced",
+    "targetHigh" : 85.5236,
+    "targetLow" : 67.5236,
     "usualRecovery" : [
       61.4,
       81
@@ -562,14 +562,14 @@
       "spo2" : "normal"
     },
     "words" : {
-      "day" : "Over",
-      "load" : "past your range",
-      "pastDay" : "Over",
-      "pastLoad" : "past your range",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "above usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 7 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
       57.965
@@ -585,7 +585,7 @@
   },
   "2026-04-28" : {
     "brief" : {
-      "action" : "A load of 32–50 suits you today.",
+      "action" : "A load of 57–75 suits you today.",
       "detail" : "You slept 7 h 25 min, 21 min short of your need. Resting heart rate is 1 bpm below usual.",
       "headline" : "Room to push"
     },
@@ -599,7 +599,7 @@
     "flagged" : [
 
     ],
-    "load" : 24.8811,
+    "load" : 46.1765,
     "loadIsEstimate" : true,
     "needMinutes" : 465.974,
     "nextNeedMinutes" : 466.6779,
@@ -616,8 +616,8 @@
     "recovery" : 65,
     "sleepScore" : 95.4989,
     "state" : "room",
-    "targetHigh" : 50.2868,
-    "targetLow" : 32.2868,
+    "targetHigh" : 74.8984,
+    "targetLow" : 56.8984,
     "usualRecovery" : [
       61.6,
       83.4
@@ -637,7 +637,7 @@
       "recovery" : "as usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
       22.1199
@@ -653,7 +653,7 @@
   },
   "2026-04-29" : {
     "brief" : {
-      "action" : "A load of 27–45 suits you today.",
+      "action" : "A load of 49–67 suits you today.",
       "detail" : "Your HRV is 12 % below usual. You slept 6 h 49 min, 58 min short of your need.",
       "headline" : "A steady day"
     },
@@ -667,7 +667,7 @@
     "flagged" : [
 
     ],
-    "load" : 26.3908,
+    "load" : 46.3147,
     "loadIsEstimate" : true,
     "needMinutes" : 466.6779,
     "nextNeedMinutes" : 474.4762,
@@ -684,8 +684,8 @@
     "recovery" : 56,
     "sleepScore" : 87.6407,
     "state" : "room",
-    "targetHigh" : 45.0602,
-    "targetLow" : 27.0602,
+    "targetHigh" : 67.293,
+    "targetLow" : 49.293,
     "usualRecovery" : [
       61.8,
       83.2
@@ -705,7 +705,7 @@
       "recovery" : "below usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
       23.8315
@@ -721,27 +721,27 @@
   },
   "2026-04-30" : {
     "brief" : {
-      "action" : "You’re past today’s range. An early night will help most.",
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
       "detail" : "Your HRV is 14 % above usual. Resting heart rate is at your usual 55.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "consistency" : 70.4861,
     "debtMinutes" : 107.524,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 8 h.",
       "detail" : "Your HRV is 14 % above usual. Resting heart rate is at your usual 55.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "flagged" : [
 
     ],
-    "load" : 59.8026,
+    "load" : 73.3983,
     "loadIsEstimate" : true,
     "needMinutes" : 474.4762,
     "nextNeedMinutes" : 477.5048,
     "pastBrief" : {
       "detail" : "Your HRV is 14 % above usual. Resting heart rate is at your usual 55.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "pulls" : {
       "hrv" : 0.0921,
@@ -751,9 +751,9 @@
     },
     "recovery" : 74,
     "sleepScore" : 89.994,
-    "state" : "over",
-    "targetHigh" : 52.929,
-    "targetLow" : 34.929,
+    "state" : "balanced",
+    "targetHigh" : 80.4815,
+    "targetLow" : 62.4815,
     "usualRecovery" : [
       61,
       83
@@ -766,14 +766,14 @@
       "spo2" : "normal"
     },
     "words" : {
-      "day" : "Over",
-      "load" : "past your range",
-      "pastDay" : "Over",
-      "pastLoad" : "past your range",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "as usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 7 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
       57.965
@@ -789,7 +789,7 @@
   },
   "2026-05-01" : {
     "brief" : {
-      "action" : "A load of 31–49 suits you today.",
+      "action" : "A load of 54–72 suits you today.",
       "detail" : "You slept 7 h 32 min, 26 min short of your need.",
       "headline" : "A steady day"
     },
@@ -803,7 +803,7 @@
     "flagged" : [
 
     ],
-    "load" : 3.2737,
+    "load" : 28.8703,
     "loadIsEstimate" : true,
     "needMinutes" : 477.5048,
     "nextNeedMinutes" : 475.0791,
@@ -820,8 +820,8 @@
     "recovery" : 60,
     "sleepScore" : 94.6587,
     "state" : "room",
-    "targetHigh" : 49.2511,
-    "targetLow" : 31.2511,
+    "targetHigh" : 72.1055,
+    "targetLow" : 54.1055,
     "usualRecovery" : [
       61.2,
       82
@@ -841,7 +841,7 @@
       "recovery" : "below usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
 
@@ -871,7 +871,7 @@
     "flagged" : [
 
     ],
-    "load" : 58.5092,
+    "load" : 72.9605,
     "loadIsEstimate" : true,
     "needMinutes" : 475.0791,
     "nextNeedMinutes" : 477.6172,
@@ -888,8 +888,8 @@
     "recovery" : 61,
     "sleepScore" : 90.3008,
     "state" : "over",
-    "targetHigh" : 46.9253,
-    "targetLow" : 28.9253,
+    "targetHigh" : 70.6776,
+    "targetLow" : 52.6776,
     "usualRecovery" : [
       60.4,
       81
@@ -909,7 +909,7 @@
       "recovery" : "as usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 7 days"
+      "week" : "Over on 1 of 7 days"
     },
     "workoutLoads" : [
       56.5402
@@ -925,7 +925,7 @@
   },
   "2026-05-03" : {
     "brief" : {
-      "action" : "A load of 32–50 suits you today.",
+      "action" : "A load of 55–73 suits you today.",
       "detail" : "You slept 7 h 27 min, 31 min short of your need. Resting heart rate is 1 bpm below usual.",
       "headline" : "A steady day"
     },
@@ -939,7 +939,7 @@
     "flagged" : [
 
     ],
-    "load" : 2.5643,
+    "load" : 23.3471,
     "loadIsEstimate" : true,
     "needMinutes" : 477.6172,
     "nextNeedMinutes" : 476.1746,
@@ -956,8 +956,8 @@
     "recovery" : 62,
     "sleepScore" : 93.5896,
     "state" : "room",
-    "targetHigh" : 49.7915,
-    "targetLow" : 31.7915,
+    "targetHigh" : 73.3893,
+    "targetLow" : 55.3893,
     "trend" : "steady",
     "usualRecovery" : [
       60.6,
@@ -970,7 +970,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0153,
+    "weekRatio" : 1.0049,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -979,7 +979,7 @@
       "recovery" : "as usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
 
@@ -995,27 +995,27 @@
   },
   "2026-05-04" : {
     "brief" : {
-      "action" : "You’re past today’s range. An early night will help most.",
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
       "detail" : "Your HRV is 12 % above usual. You slept 7 h 30 min, 26 min short of your need.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "consistency" : 74.5833,
     "debtMinutes" : 91.7422,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 55 min.",
       "detail" : "Your HRV is 12 % above usual. You slept 7 h 30 min, 26 min short of your need.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "flagged" : [
 
     ],
-    "load" : 58.0525,
+    "load" : 72.7044,
     "loadIsEstimate" : true,
     "needMinutes" : 476.1746,
     "nextNeedMinutes" : 474.3484,
     "pastBrief" : {
       "detail" : "Your HRV is 12 % above usual. You slept 7 h 30 min, 26 min short of your need.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "pulls" : {
       "hrv" : 0.0916,
@@ -1025,9 +1025,9 @@
     },
     "recovery" : 72,
     "sleepScore" : 94.5031,
-    "state" : "over",
-    "targetHigh" : 51.951,
-    "targetLow" : 33.951,
+    "state" : "balanced",
+    "targetHigh" : 78.5734,
+    "targetLow" : 60.5734,
     "trend" : "steady",
     "usualRecovery" : [
       60.8,
@@ -1040,16 +1040,16 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0792,
+    "weekRatio" : 1.0309,
     "words" : {
-      "day" : "Over",
-      "load" : "past your range",
-      "pastDay" : "Over",
-      "pastLoad" : "past your range",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "as usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 7 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
       56.0546
@@ -1079,7 +1079,7 @@
     "flagged" : [
 
     ],
-    "load" : 31.1882,
+    "load" : 50.1503,
     "loadIsEstimate" : true,
     "needMinutes" : 474.3484,
     "nextNeedMinutes" : 474.5962,
@@ -1096,8 +1096,8 @@
     "recovery" : 49,
     "sleepScore" : 92.9696,
     "state" : "balanced",
-    "targetHigh" : 42.9552,
-    "targetLow" : 24.9552,
+    "targetHigh" : 62.6219,
+    "targetLow" : 44.6219,
     "trend" : "steady",
     "usualRecovery" : [
       61,
@@ -1110,7 +1110,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0167,
+    "weekRatio" : 1.0031,
     "words" : {
       "day" : "In range",
       "load" : "in your range",
@@ -1119,7 +1119,7 @@
       "recovery" : "below usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
       28.7438
@@ -1135,7 +1135,7 @@
   },
   "2026-05-06" : {
     "brief" : {
-      "action" : "A load of 31–49 suits you today.",
+      "action" : "A load of 55–73 suits you today.",
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
       "headline" : "A steady day"
     },
@@ -1149,7 +1149,7 @@
     "flagged" : [
 
     ],
-    "load" : 29.1754,
+    "load" : 48.1906,
     "loadIsEstimate" : true,
     "needMinutes" : 474.5962,
     "nextNeedMinutes" : 466.6067,
@@ -1166,8 +1166,8 @@
     "recovery" : 62,
     "sleepScore" : 100,
     "state" : "room",
-    "targetHigh" : 49.2354,
-    "targetLow" : 31.2354,
+    "targetHigh" : 72.6046,
+    "targetLow" : 54.6046,
     "trend" : "steady",
     "usualRecovery" : [
       60.2,
@@ -1180,7 +1180,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0472,
+    "weekRatio" : 1.0159,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -1189,7 +1189,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
       26.7368
@@ -1219,7 +1219,7 @@
     "flagged" : [
 
     ],
-    "load" : 61.7218,
+    "load" : 75.694,
     "loadIsEstimate" : true,
     "needMinutes" : 466.6067,
     "nextNeedMinutes" : 459.8157,
@@ -1236,8 +1236,8 @@
     "recovery" : 57,
     "sleepScore" : 100,
     "state" : "over",
-    "targetHigh" : 46.5551,
-    "targetLow" : 28.5551,
+    "targetHigh" : 68.5004,
+    "targetLow" : 50.5004,
     "trend" : "steady",
     "usualRecovery" : [
       60.4,
@@ -1250,7 +1250,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0657,
+    "weekRatio" : 1.025,
     "words" : {
       "day" : "Over",
       "load" : "past your range",
@@ -1259,7 +1259,7 @@
       "recovery" : "below usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 7 days"
+      "week" : "Over on 2 of 7 days"
     },
     "workoutLoads" : [
       59.7923
@@ -1275,7 +1275,7 @@
   },
   "2026-05-08" : {
     "brief" : {
-      "action" : "A load of 24–42 suits you today.",
+      "action" : "A load of 42–60 suits you today.",
       "detail" : "Your HRV is 14 % below usual. Resting heart rate is 3 bpm above usual.",
       "headline" : "Ease off today"
     },
@@ -1289,7 +1289,7 @@
     "flagged" : [
 
     ],
-    "load" : 3.3673,
+    "load" : 12.7564,
     "loadIsEstimate" : true,
     "needMinutes" : 459.8157,
     "nextNeedMinutes" : 456,
@@ -1306,8 +1306,8 @@
     "recovery" : 44,
     "sleepScore" : 100,
     "state" : "room",
-    "targetHigh" : 41.6903,
-    "targetLow" : 23.6903,
+    "targetHigh" : 59.6765,
+    "targetLow" : 41.6765,
     "trend" : "steady",
     "usualRecovery" : [
       58.8,
@@ -1320,7 +1320,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0257,
+    "weekRatio" : 1.0065,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -1329,7 +1329,7 @@
       "recovery" : "below usual",
       "sleep" : "all you needed",
       "vitals" : "Resting HR above usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
 
@@ -1359,7 +1359,7 @@
     "flagged" : [
       "restingHR"
     ],
-    "load" : 57.4291,
+    "load" : 12.7564,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 456.6,
@@ -1375,9 +1375,9 @@
     },
     "recovery" : 38,
     "sleepScore" : 99.3421,
-    "state" : "over",
-    "targetHigh" : 37.2908,
-    "targetLow" : 19.2908,
+    "state" : "room",
+    "targetHigh" : 53.1842,
+    "targetLow" : 35.1842,
     "trend" : "steady",
     "usualRecovery" : [
       56.8,
@@ -1390,25 +1390,25 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0745,
+    "weekRatio" : 1.0008,
     "words" : {
-      "day" : "Over",
-      "load" : "past your range",
-      "pastDay" : "Over",
-      "pastLoad" : "past your range",
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
       "recovery" : "below usual",
       "sleep" : "all you needed",
       "vitals" : "Resting HR above usual",
-      "week" : "Over on 3 of 7 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
-      55.0671
+
     ],
     "zoneMinutes" : [
       0,
       0,
       0,
-      72,
+      0,
       0,
       0
     ]
@@ -1431,7 +1431,7 @@
       "restingHR",
       "respiratoryRate"
     ],
-    "load" : 2.6124,
+    "load" : 12.7564,
     "loadIsEstimate" : true,
     "needMinutes" : 456.6,
     "nextNeedMinutes" : 458.31,
@@ -1448,8 +1448,8 @@
     "recovery" : 30,
     "sleepScore" : 97.8975,
     "state" : "room",
-    "targetHigh" : 34.2783,
-    "targetLow" : 16.2783,
+    "targetHigh" : 45.7316,
+    "targetLow" : 27.7316,
     "trend" : "steady",
     "usualRecovery" : [
       56,
@@ -1462,7 +1462,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0321,
+    "weekRatio" : 0.8622,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -1471,7 +1471,7 @@
       "recovery" : "below usual",
       "sleep" : "all you needed",
       "vitals" : "Three outside usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
 
@@ -1487,27 +1487,27 @@
   },
   "2026-05-11" : {
     "brief" : {
-      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "action" : "A load of 52–70 suits you today.",
       "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
-      "headline" : "In balance"
+      "headline" : "Room to push"
     },
     "consistency" : 82.5694,
     "debtMinutes" : 10.8175,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
       "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
-      "headline" : "In balance"
+      "headline" : "An easy day"
     },
     "flagged" : [
 
     ],
-    "load" : 51.4535,
+    "load" : 12.7564,
     "loadIsEstimate" : true,
     "needMinutes" : 458.31,
     "nextNeedMinutes" : 458.1635,
     "pastBrief" : {
       "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
-      "headline" : "In balance"
+      "headline" : "An easy day"
     },
     "pulls" : {
       "hrv" : -0.0371,
@@ -1517,9 +1517,9 @@
     },
     "recovery" : 66,
     "sleepScore" : 99.2778,
-    "state" : "balanced",
-    "targetHigh" : 50.6556,
-    "targetLow" : 32.6556,
+    "state" : "room",
+    "targetHigh" : 70.0546,
+    "targetLow" : 52.0546,
     "trend" : "steady",
     "usualRecovery" : [
       50.4,
@@ -1532,52 +1532,52 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0775,
+    "weekRatio" : 0.8603,
     "words" : {
-      "day" : "In range",
-      "load" : "in your range",
-      "pastDay" : "In range",
-      "pastLoad" : "in your range",
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
-      49.2256
+
     ],
     "zoneMinutes" : [
       0,
       0,
       0,
-      61,
+      0,
       0,
       0
     ]
   },
   "2026-05-12" : {
     "brief" : {
-      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "action" : "A load of 43–61 suits you today.",
       "detail" : "Your HRV is 7 % below usual. Resting heart rate is 1 bpm above usual.",
-      "headline" : "In balance"
+      "headline" : "A steady day"
     },
     "consistency" : 80.2778,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
       "detail" : "Your HRV is 7 % below usual. Resting heart rate is 1 bpm above usual.",
-      "headline" : "In balance"
+      "headline" : "An easy day"
     },
     "flagged" : [
 
     ],
-    "load" : 30.8061,
+    "load" : 12.7564,
     "loadIsEstimate" : true,
     "needMinutes" : 458.1635,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
       "detail" : "Your HRV is 7 % below usual. Resting heart rate is 1 bpm above usual.",
-      "headline" : "In balance"
+      "headline" : "An easy day"
     },
     "pulls" : {
       "hrv" : -0.0596,
@@ -1587,10 +1587,10 @@
     },
     "recovery" : 55,
     "sleepScore" : 100,
-    "state" : "balanced",
-    "targetHigh" : 46.2648,
-    "targetLow" : 28.2648,
-    "trend" : "steady",
+    "state" : "room",
+    "targetHigh" : 60.5543,
+    "targetLow" : 42.5543,
+    "trend" : "easing",
     "usualRecovery" : [
       51.8,
       73.2
@@ -1602,24 +1602,24 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0219,
+    "weekRatio" : 0.7016,
     "words" : {
-      "day" : "In range",
-      "load" : "in your range",
-      "pastDay" : "In range",
-      "pastLoad" : "in your range",
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
-      27.9477
+
     ],
     "zoneMinutes" : [
       0,
       0,
-      59,
+      0,
       0,
       0,
       0
@@ -1627,7 +1627,7 @@
   },
   "2026-05-13" : {
     "brief" : {
-      "action" : "A load of 33–51 suits you today.",
+      "action" : "A load of 48–66 suits you today.",
       "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
       "headline" : "Room to push"
     },
@@ -1641,7 +1641,7 @@
     "flagged" : [
 
     ],
-    "load" : 31.29,
+    "load" : 12.7564,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
@@ -1658,9 +1658,9 @@
     "recovery" : 65,
     "sleepScore" : 100,
     "state" : "room",
-    "targetHigh" : 51.1103,
-    "targetLow" : 33.1103,
-    "trend" : "steady",
+    "targetHigh" : 65.6713,
+    "targetLow" : 47.6713,
+    "trend" : "easing",
     "usualRecovery" : [
       52.6,
       72.8
@@ -1672,7 +1672,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0232,
+    "weekRatio" : 0.6032,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -1681,15 +1681,15 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
-      28.3469
+
     ],
     "zoneMinutes" : [
       0,
       0,
-      60,
+      0,
       0,
       0,
       0
@@ -1697,27 +1697,27 @@
   },
   "2026-05-14" : {
     "brief" : {
-      "action" : "You’re past today’s range. An early night will help most.",
+      "action" : "A load of 44–62 suits you today.",
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
-      "headline" : "A big day"
+      "headline" : "A steady day"
     },
     "consistency" : 80.625,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
-      "headline" : "A big day"
+      "headline" : "An easy day"
     },
     "flagged" : [
 
     ],
-    "load" : 60.7547,
+    "load" : 12.7564,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
-      "headline" : "A big day"
+      "headline" : "An easy day"
     },
     "pulls" : {
       "hrv" : -0.0024,
@@ -1727,10 +1727,10 @@
     },
     "recovery" : 62,
     "sleepScore" : 100,
-    "state" : "over",
-    "targetHigh" : 49.5386,
-    "targetLow" : 31.5386,
-    "trend" : "steady",
+    "state" : "room",
+    "targetHigh" : 62.1119,
+    "targetLow" : 44.1119,
+    "trend" : "easing",
     "usualRecovery" : [
       53.8,
       72.4
@@ -1742,32 +1742,32 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0346,
+    "weekRatio" : 0.5036,
     "words" : {
-      "day" : "Over",
-      "load" : "past your range",
-      "pastDay" : "Over",
-      "pastLoad" : "past your range",
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 7 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
-      58.8888
+
     ],
     "zoneMinutes" : [
       0,
       0,
       0,
-      80,
+      0,
       0,
       0
     ]
   },
   "2026-05-15" : {
     "brief" : {
-      "action" : "A load of 30–48 suits you today.",
+      "action" : "A load of 40–58 suits you today.",
       "detail" : "Your HRV is 5 % below usual. Resting heart rate is 1 bpm above usual.",
       "headline" : "A steady day"
     },
@@ -1781,7 +1781,7 @@
     "flagged" : [
 
     ],
-    "load" : 3.7578,
+    "load" : 32.4311,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
@@ -1798,9 +1798,9 @@
     "recovery" : 57,
     "sleepScore" : 100,
     "state" : "room",
-    "targetHigh" : 48.3015,
-    "targetLow" : 30.3015,
-    "trend" : "steady",
+    "targetHigh" : 57.5219,
+    "targetLow" : 39.5219,
+    "trend" : "easing",
     "usualRecovery" : [
       55,
       72
@@ -1812,7 +1812,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.998,
+    "weekRatio" : 0.3037,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -1821,7 +1821,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 6 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
 
@@ -1851,7 +1851,7 @@
     "flagged" : [
 
     ],
-    "load" : 53.8718,
+    "load" : 68.24,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
@@ -1868,9 +1868,9 @@
     "recovery" : 76,
     "sleepScore" : 100,
     "state" : "balanced",
-    "targetHigh" : 56.3849,
-    "targetLow" : 38.3849,
-    "trend" : "steady",
+    "targetHigh" : 68.9839,
+    "targetLow" : 50.9839,
+    "trend" : "easing",
     "usualRecovery" : [
       55.2,
       70.8
@@ -1882,7 +1882,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0337,
+    "weekRatio" : 0.3737,
     "words" : {
       "day" : "In range",
       "load" : "in your range",
@@ -1891,7 +1891,7 @@
       "recovery" : "above usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 1 of 6 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
       51.9695
@@ -1907,7 +1907,7 @@
   },
   "2026-05-17" : {
     "brief" : {
-      "action" : "A load of 32–50 suits you today.",
+      "action" : "A load of 43–61 suits you today.",
       "detail" : "You got the sleep you needed.",
       "headline" : "A steady day"
     },
@@ -1921,7 +1921,7 @@
     "flagged" : [
 
     ],
-    "load" : 3.0283,
+    "load" : 27.0019,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
@@ -1938,9 +1938,9 @@
     "recovery" : 61,
     "sleepScore" : 100,
     "state" : "room",
-    "targetHigh" : 49.8908,
-    "targetLow" : 31.8908,
-    "trend" : "steady",
+    "targetHigh" : 60.765,
+    "targetLow" : 42.765,
+    "trend" : "easing",
     "usualRecovery" : [
       55.4,
       73.2
@@ -1952,7 +1952,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.9956,
+    "weekRatio" : 0.5514,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -1961,7 +1961,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 1 of 6 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
 
@@ -1991,7 +1991,7 @@
     "flagged" : [
 
     ],
-    "load" : 54.9455,
+    "load" : 69.3576,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
@@ -2008,9 +2008,9 @@
     "recovery" : 86,
     "sleepScore" : 100,
     "state" : "balanced",
-    "targetHigh" : 62.5093,
-    "targetLow" : 44.5093,
-    "trend" : "steady",
+    "targetHigh" : 76.7259,
+    "targetLow" : 58.7259,
+    "trend" : "easing",
     "usualRecovery" : [
       55.6,
       72.8
@@ -2022,7 +2022,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.9974,
+    "weekRatio" : 0.5993,
     "words" : {
       "day" : "In range",
       "load" : "in your range",
@@ -2031,7 +2031,7 @@
       "recovery" : "above usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 1 of 6 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
       53.025
@@ -2047,7 +2047,7 @@
   },
   "2026-05-19" : {
     "brief" : {
-      "action" : "A load of 42–60 suits you today.",
+      "action" : "A load of 56–74 suits you today.",
       "detail" : "Your HRV is 13 % above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "Room to push"
     },
@@ -2056,18 +2056,18 @@
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
       "detail" : "Your HRV is 13 % above usual. Resting heart rate is 3 bpm below usual.",
-      "headline" : "An easy day"
+      "headline" : "Nearly in balance"
     },
     "flagged" : [
 
     ],
-    "load" : 27.9522,
+    "load" : 47.0725,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
       "detail" : "Your HRV is 13 % above usual. Resting heart rate is 3 bpm below usual.",
-      "headline" : "An easy day"
+      "headline" : "Nearly in balance"
     },
     "pulls" : {
       "hrv" : 0.0981,
@@ -2078,9 +2078,9 @@
     "recovery" : 81,
     "sleepScore" : 100,
     "state" : "room",
-    "targetHigh" : 60.117,
-    "targetLow" : 42.117,
-    "trend" : "steady",
+    "targetHigh" : 73.5738,
+    "targetLow" : 55.5738,
+    "trend" : "easing",
     "usualRecovery" : [
       55.8,
       74.4
@@ -2092,16 +2092,16 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0096,
+    "weekRatio" : 0.7886,
     "words" : {
       "day" : "So far",
       "load" : "so far",
       "pastDay" : "Under",
-      "pastLoad" : "below usual",
+      "pastLoad" : "above usual",
       "recovery" : "above usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 1 of 6 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
       25.5055
@@ -2131,7 +2131,7 @@
     "flagged" : [
 
     ],
-    "load" : 59.031,
+    "load" : 73.6793,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 463.4,
@@ -2148,8 +2148,8 @@
     "recovery" : 64,
     "sleepScore" : 91.886,
     "state" : "over",
-    "targetHigh" : 51.5915,
-    "targetLow" : 33.5915,
+    "targetHigh" : 62.8005,
+    "targetLow" : 44.8005,
     "trend" : "steady",
     "usualRecovery" : [
       55.6,
@@ -2162,7 +2162,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.9957,
+    "weekRatio" : 0.9021,
     "words" : {
       "day" : "Over",
       "load" : "past your range",
@@ -2187,7 +2187,7 @@
   },
   "2026-05-22" : {
     "brief" : {
-      "action" : "A load of 38–56 suits you today.",
+      "action" : "A load of 50–68 suits you today.",
       "detail" : "Resting heart rate is 2 bpm below usual. You slept 7 h 23 min, 20 min short of your need.",
       "headline" : "Room to push"
     },
@@ -2201,7 +2201,7 @@
     "flagged" : [
 
     ],
-    "load" : 3.427,
+    "load" : 30.0161,
     "loadIsEstimate" : true,
     "needMinutes" : 463.4,
     "nextNeedMinutes" : 464.89,
@@ -2218,8 +2218,8 @@
     "recovery" : 70,
     "sleepScore" : 95.5978,
     "state" : "room",
-    "targetHigh" : 56.1891,
-    "targetLow" : 38.1891,
+    "targetHigh" : 67.9581,
+    "targetLow" : 49.9581,
     "trend" : "steady",
     "usualRecovery" : [
       55.6,
@@ -2232,7 +2232,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0762,
+    "weekRatio" : 1.0812,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -2271,7 +2271,7 @@
     "flagged" : [
 
     ],
-    "load" : 53.9626,
+    "load" : 68.8736,
     "loadIsEstimate" : true,
     "needMinutes" : 464.89,
     "nextNeedMinutes" : 458.9565,
@@ -2288,9 +2288,9 @@
     "recovery" : 89,
     "sleepScore" : 100,
     "state" : "balanced",
-    "targetHigh" : 62.7687,
-    "targetLow" : 44.7687,
-    "trend" : "steady",
+    "targetHigh" : 77.7304,
+    "targetLow" : 59.7304,
+    "trend" : "building",
     "usualRecovery" : [
       55.6,
       74.8
@@ -2302,7 +2302,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.8949,
+    "weekRatio" : 1.1819,
     "words" : {
       "day" : "In range",
       "load" : "in your range",
@@ -2338,7 +2338,7 @@
     "flagged" : [
 
     ],
-    "load" : 2.647,
+    "load" : 24.0102,
     "loadIsEstimate" : true,
     "needMinutes" : 458.9565,
     "nextNeedMinutes" : 458.9565,
@@ -2351,9 +2351,9 @@
     },
     "sleepScore" : 0,
     "state" : "unknown",
-    "targetHigh" : 43.6846,
-    "targetLow" : 25.6846,
-    "trend" : "steady",
+    "targetHigh" : 52.3785,
+    "targetLow" : 34.3785,
+    "trend" : "building",
     "usualRecovery" : [
       55.6,
       74.8
@@ -2365,7 +2365,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0553,
+    "weekRatio" : 1.2654,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -2390,27 +2390,27 @@
   },
   "2026-05-25" : {
     "brief" : {
-      "action" : "You’re past today’s range. An early night will help most.",
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
       "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12 % above usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "consistency" : 76.3889,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
       "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12 % above usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "flagged" : [
 
     ],
-    "load" : 61.6422,
+    "load" : 75.1721,
     "loadIsEstimate" : true,
     "needMinutes" : 458.9565,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
       "detail" : "Resting heart rate is 5 bpm below usual. Your HRV is 12 % above usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "pulls" : {
       "hrv" : 0.0925,
@@ -2420,10 +2420,10 @@
     },
     "recovery" : 85,
     "sleepScore" : 100,
-    "state" : "over",
-    "targetHigh" : 60.6787,
-    "targetLow" : 42.6787,
-    "trend" : "steady",
+    "state" : "balanced",
+    "targetHigh" : 74.7168,
+    "targetLow" : 56.7168,
+    "trend" : "building",
     "usualRecovery" : [
       55.4,
       75.2
@@ -2435,16 +2435,16 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.8925,
+    "weekRatio" : 1.1641,
     "words" : {
-      "day" : "Over",
-      "load" : "past your range",
-      "pastDay" : "Over",
-      "pastLoad" : "past your range",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "above usual",
       "sleep" : "all you needed",
       "vitals" : "Resting HR below usual",
-      "week" : "Over on 2 of 5 days"
+      "week" : "Over on 1 of 4 days"
     },
     "workoutLoads" : [
       59.7923
@@ -2460,27 +2460,27 @@
   },
   "2026-05-26" : {
     "brief" : {
-      "action" : "A load of 37–55 suits you today.",
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
-      "headline" : "Room to push"
+      "headline" : "In balance"
     },
     "consistency" : 83.5417,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
-      "headline" : "An easy day"
+      "headline" : "In balance"
     },
     "flagged" : [
 
     ],
-    "load" : 30.5856,
+    "load" : 50.812,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
-      "headline" : "An easy day"
+      "headline" : "In balance"
     },
     "pulls" : {
       "hrv" : 0.0138,
@@ -2490,10 +2490,10 @@
     },
     "recovery" : 68,
     "sleepScore" : 100,
-    "state" : "room",
-    "targetHigh" : 55.0701,
-    "targetLow" : 37.0701,
-    "trend" : "steady",
+    "state" : "balanced",
+    "targetHigh" : 66.3112,
+    "targetLow" : 48.3112,
+    "trend" : "building",
     "usualRecovery" : [
       55.4,
       75.2
@@ -2505,16 +2505,16 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.079,
+    "weekRatio" : 1.2772,
     "words" : {
-      "day" : "So far",
-      "load" : "so far",
-      "pastDay" : "Under",
-      "pastLoad" : "below usual",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 4 days"
+      "week" : "Over on 1 of 4 days"
     },
     "workoutLoads" : [
       27.9477
@@ -2544,7 +2544,7 @@
     "flagged" : [
 
     ],
-    "load" : 54.274,
+    "load" : 67.8245,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 456,
@@ -2561,9 +2561,9 @@
     "recovery" : 84,
     "sleepScore" : 100,
     "state" : "balanced",
-    "targetHigh" : 61.824,
-    "targetLow" : 43.824,
-    "trend" : "steady",
+    "targetHigh" : 75.51,
+    "targetLow" : 57.51,
+    "trend" : "building",
     "usualRecovery" : [
       56.4,
       75.2
@@ -2575,7 +2575,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0094,
+    "weekRatio" : 1.2386,
     "words" : {
       "day" : "In range",
       "load" : "in your range",
@@ -2584,7 +2584,7 @@
       "recovery" : "above usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 5 days"
+      "week" : "Over on 1 of 5 days"
     },
     "workoutLoads" : [
       52.5002
@@ -2614,7 +2614,7 @@
     "flagged" : [
 
     ],
-    "load" : 58.8502,
+    "load" : 72.4656,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 460.6,
@@ -2630,9 +2630,9 @@
     "recovery" : 87,
     "sleepScore" : 94.9561,
     "state" : "balanced",
-    "targetHigh" : 65.0327,
-    "targetLow" : 47.0327,
-    "trend" : "steady",
+    "targetHigh" : 78.6694,
+    "targetLow" : 60.6694,
+    "trend" : "building",
     "usualRecovery" : [
       56.4,
       75.2
@@ -2644,7 +2644,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0867,
+    "weekRatio" : 1.2848,
     "words" : {
       "day" : "In range",
       "load" : "in your range",
@@ -2653,7 +2653,7 @@
       "recovery" : "above usual",
       "sleep" : "a little short",
       "vitals" : "All four usual",
-      "week" : "Over on 1 of 5 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
       57.0204
@@ -2669,7 +2669,7 @@
   },
   "2026-05-29" : {
     "brief" : {
-      "action" : "A load of 45–63 suits you today.",
+      "action" : "A load of 58–76 suits you today.",
       "detail" : "Your HRV is 16 % above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "Room to push"
     },
@@ -2683,7 +2683,7 @@
     "flagged" : [
 
     ],
-    "load" : 3.512,
+    "load" : 30.6436,
     "loadIsEstimate" : true,
     "needMinutes" : 460.6,
     "nextNeedMinutes" : 460.51,
@@ -2700,9 +2700,9 @@
     "recovery" : 80,
     "sleepScore" : 98.35,
     "state" : "room",
-    "targetHigh" : 63.1059,
-    "targetLow" : 45.1059,
-    "trend" : "steady",
+    "targetHigh" : 75.5125,
+    "targetLow" : 57.5125,
+    "trend" : "building",
     "usualRecovery" : [
       56.4,
       79
@@ -2714,7 +2714,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0511,
+    "weekRatio" : 1.2538,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -2723,7 +2723,7 @@
       "recovery" : "above usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 1 of 5 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
 
@@ -2753,7 +2753,7 @@
     "flagged" : [
 
     ],
-    "load" : 54.7293,
+    "load" : 70.9574,
     "loadIsEstimate" : true,
     "needMinutes" : 460.51,
     "nextNeedMinutes" : 465.4335,
@@ -2770,9 +2770,9 @@
     "recovery" : 81,
     "sleepScore" : 92.9404,
     "state" : "balanced",
-    "targetHigh" : 60.6012,
-    "targetLow" : 42.6012,
-    "trend" : "steady",
+    "targetHigh" : 73.8643,
+    "targetLow" : 55.8643,
+    "trend" : "building",
     "usualRecovery" : [
       57,
       80.6
@@ -2784,7 +2784,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.1135,
+    "weekRatio" : 1.3006,
     "words" : {
       "day" : "In range",
       "load" : "in your range",
@@ -2793,7 +2793,7 @@
       "recovery" : "above usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 1 of 5 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
       52.5002
@@ -2824,7 +2824,7 @@
       "hrv",
       "skinTemp"
     ],
-    "load" : 2.682,
+    "load" : 24.2896,
     "loadIsEstimate" : true,
     "needMinutes" : 465.4335,
     "nextNeedMinutes" : 473.4185,
@@ -2840,10 +2840,10 @@
     },
     "recovery" : 28,
     "sleepScore" : 87.8751,
-    "state" : "room",
-    "targetHigh" : 34.8465,
-    "targetLow" : 16.8465,
-    "trend" : "steady",
+    "state" : "balanced",
+    "targetHigh" : 40.9088,
+    "targetLow" : 22.9088,
+    "trend" : "building",
     "usualRecovery" : [
       57,
       81
@@ -2855,16 +2855,16 @@
       "skinTemp" : "high",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0595,
+    "weekRatio" : 1.2632,
     "words" : {
-      "day" : "So far",
-      "load" : "so far",
-      "pastDay" : "Under",
-      "pastLoad" : "below usual",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "below usual",
       "sleep" : "a little short",
       "vitals" : "Two outside usual",
-      "week" : "Over on 1 of 6 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
 
@@ -2894,7 +2894,7 @@
     "flagged" : [
 
     ],
-    "load" : 54.6979,
+    "load" : 70.7506,
     "loadIsEstimate" : true,
     "needMinutes" : 473.4185,
     "nextNeedMinutes" : 472.8057,
@@ -2911,9 +2911,9 @@
     "recovery" : 84,
     "sleepScore" : 94.2084,
     "state" : "balanced",
-    "targetHigh" : 61.8904,
-    "targetLow" : 43.8904,
-    "trend" : "steady",
+    "targetHigh" : 75.4242,
+    "targetLow" : 57.4242,
+    "trend" : "building",
     "usualRecovery" : [
       55.8,
       81
@@ -2925,7 +2925,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.122,
+    "weekRatio" : 1.3157,
     "words" : {
       "day" : "In range",
       "load" : "in your range",
@@ -2967,7 +2967,7 @@
       "respiratoryRate",
       "skinTemp"
     ],
-    "load" : 30.3807,
+    "load" : 51.8412,
     "loadIsEstimate" : true,
     "needMinutes" : 472.8057,
     "nextNeedMinutes" : 464.6848,
@@ -2983,10 +2983,10 @@
     },
     "recovery" : 22,
     "sleepScore" : 100,
-    "state" : "balanced",
-    "targetHigh" : 31.5326,
-    "targetLow" : 13.5326,
-    "trend" : "steady",
+    "state" : "over",
+    "targetHigh" : 36.8917,
+    "targetLow" : 18.8917,
+    "trend" : "building",
     "usualRecovery" : [
       55.8,
       82.8
@@ -2998,16 +2998,16 @@
       "skinTemp" : "high",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0358,
+    "weekRatio" : 1.2512,
     "words" : {
-      "day" : "In range",
-      "load" : "in your range",
-      "pastDay" : "In range",
-      "pastLoad" : "in your range",
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
       "recovery" : "below usual",
       "sleep" : "all you needed",
       "vitals" : "Four outside usual",
-      "week" : "Never over your range"
+      "week" : "Over on 1 of 7 days"
     },
     "workoutLoads" : [
       27.5463
@@ -3040,7 +3040,7 @@
       "respiratoryRate",
       "skinTemp"
     ],
-    "load" : 29.9568,
+    "load" : 51.3167,
     "loadIsEstimate" : true,
     "needMinutes" : 464.6848,
     "nextNeedMinutes" : 469.9821,
@@ -3056,10 +3056,10 @@
     },
     "recovery" : 21,
     "sleepScore" : 91.0294,
-    "state" : "balanced",
-    "targetHigh" : 30.3883,
-    "targetLow" : 12.3883,
-    "trend" : "steady",
+    "state" : "over",
+    "targetHigh" : 35.7694,
+    "targetLow" : 17.7694,
+    "trend" : "building",
     "usualRecovery" : [
       51.4,
       82.8
@@ -3071,16 +3071,16 @@
       "skinTemp" : "high",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0644,
+    "weekRatio" : 1.276,
     "words" : {
-      "day" : "In range",
-      "load" : "in your range",
-      "pastDay" : "In range",
-      "pastLoad" : "in your range",
+      "day" : "Over",
+      "load" : "past your range",
+      "pastDay" : "Over",
+      "pastLoad" : "past your range",
       "recovery" : "below usual",
       "sleep" : "a little short",
       "vitals" : "Four outside usual",
-      "week" : "Never over your range"
+      "week" : "Over on 2 of 7 days"
     },
     "workoutLoads" : [
       27.1426
@@ -3110,7 +3110,7 @@
     "flagged" : [
 
     ],
-    "load" : 58.9302,
+    "load" : 73.0088,
     "loadIsEstimate" : true,
     "needMinutes" : 469.9821,
     "nextNeedMinutes" : 464.4848,
@@ -3127,9 +3127,9 @@
     "recovery" : 69,
     "sleepScore" : 100,
     "state" : "over",
-    "targetHigh" : 55.3695,
-    "targetLow" : 37.3695,
-    "trend" : "steady",
+    "targetHigh" : 67.1648,
+    "targetLow" : 49.1648,
+    "trend" : "building",
     "usualRecovery" : [
       46,
       82.8
@@ -3141,7 +3141,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.9658,
+    "weekRatio" : 1.2206,
     "words" : {
       "day" : "Over",
       "load" : "past your range",
@@ -3150,7 +3150,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 1 of 7 days"
+      "week" : "Over on 3 of 7 days"
     },
     "workoutLoads" : [
       57.0204
@@ -3166,7 +3166,7 @@
   },
   "2026-06-05" : {
     "brief" : {
-      "action" : "A load of 33–51 suits you today.",
+      "action" : "A load of 43–61 suits you today.",
       "detail" : "You got the sleep you needed. Resting heart rate is at your usual 57.",
       "headline" : "A steady day"
     },
@@ -3180,7 +3180,7 @@
     "flagged" : [
 
     ],
-    "load" : 3.1726,
+    "load" : 28.1059,
     "loadIsEstimate" : true,
     "needMinutes" : 464.4848,
     "nextNeedMinutes" : 458.4121,
@@ -3197,9 +3197,9 @@
     "recovery" : 58,
     "sleepScore" : 100,
     "state" : "room",
-    "targetHigh" : 50.8818,
-    "targetLow" : 32.8818,
-    "trend" : "steady",
+    "targetHigh" : 61.0129,
+    "targetLow" : 43.0129,
+    "trend" : "building",
     "usualRecovery" : [
       48.4,
       82.8
@@ -3211,7 +3211,7 @@
       "skinTemp" : "normal",
       "spo2" : "low"
     },
-    "weekRatio" : 0.9374,
+    "weekRatio" : 1.198,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -3220,7 +3220,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "Blood oxygen below usual",
-      "week" : "Over on 1 of 6 days"
+      "week" : "Over on 3 of 6 days"
     },
     "workoutLoads" : [
 
@@ -3250,7 +3250,7 @@
     "flagged" : [
 
     ],
-    "load" : 55.4283,
+    "load" : 69.5913,
     "loadIsEstimate" : true,
     "needMinutes" : 458.4121,
     "nextNeedMinutes" : 464.8503,
@@ -3267,9 +3267,9 @@
     "recovery" : 53,
     "sleepScore" : 92.0569,
     "state" : "over",
-    "targetHigh" : 45.9074,
-    "targetLow" : 27.9074,
-    "trend" : "steady",
+    "targetHigh" : 55.8177,
+    "targetLow" : 37.8177,
+    "trend" : "building",
     "usualRecovery" : [
       48.4,
       82.8
@@ -3281,7 +3281,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.9941,
+    "weekRatio" : 1.2372,
     "words" : {
       "day" : "Over",
       "load" : "past your range",
@@ -3290,7 +3290,7 @@
       "recovery" : "as usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 7 days"
+      "week" : "Over on 4 of 7 days"
     },
     "workoutLoads" : [
       53.5441
@@ -3306,7 +3306,7 @@
   },
   "2026-06-07" : {
     "brief" : {
-      "action" : "A load of 23–41 suits you today.",
+      "action" : "A load of 31–49 suits you today.",
       "detail" : "Your HRV is 34 % below usual. Resting heart rate is 6 bpm above usual.",
       "headline" : "Ease off today"
     },
@@ -3320,7 +3320,7 @@
     "flagged" : [
 
     ],
-    "load" : 3.0274,
+    "load" : 26.9953,
     "loadIsEstimate" : true,
     "needMinutes" : 464.8503,
     "nextNeedMinutes" : 469.1227,
@@ -3337,9 +3337,9 @@
     "recovery" : 40,
     "sleepScore" : 92.0727,
     "state" : "room",
-    "targetHigh" : 41.0082,
-    "targetLow" : 23.0082,
-    "trend" : "steady",
+    "targetHigh" : 49.3072,
+    "targetLow" : 31.3072,
+    "trend" : "building",
     "usualRecovery" : [
       47.6,
       82.8
@@ -3351,7 +3351,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.945,
+    "weekRatio" : 1.1767,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -3360,7 +3360,7 @@
       "recovery" : "below usual",
       "sleep" : "a little short",
       "vitals" : "HRV below usual",
-      "week" : "Over on 2 of 6 days"
+      "week" : "Over on 4 of 6 days"
     },
     "workoutLoads" : [
 
@@ -3390,7 +3390,7 @@
     "flagged" : [
 
     ],
-    "load" : 58.6381,
+    "load" : 73.808,
     "loadIsEstimate" : true,
     "needMinutes" : 469.1227,
     "nextNeedMinutes" : 460.5543,
@@ -3407,9 +3407,9 @@
     "recovery" : 70,
     "sleepScore" : 100,
     "state" : "over",
-    "targetHigh" : 54.3894,
-    "targetLow" : 36.3894,
-    "trend" : "steady",
+    "targetHigh" : 70.1472,
+    "targetLow" : 52.1472,
+    "trend" : "building",
     "usualRecovery" : [
       45.2,
       82.8
@@ -3421,7 +3421,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.001,
+    "weekRatio" : 1.172,
     "words" : {
       "day" : "Over",
       "load" : "past your range",
@@ -3430,7 +3430,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All four usual",
-      "week" : "Over on 3 of 7 days"
+      "week" : "Over on 5 of 7 days"
     },
     "workoutLoads" : [
       56.5402
@@ -3446,7 +3446,7 @@
   },
   "2026-06-09" : {
     "brief" : {
-      "action" : "A load of 36–54 suits you today.",
+      "action" : "A load of 51–69 suits you today.",
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
       "headline" : "A steady day"
     },
@@ -3455,18 +3455,18 @@
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
-      "headline" : "An easy day"
+      "headline" : "Nearly in balance"
     },
     "flagged" : [
 
     ],
-    "load" : 31.5141,
+    "load" : 50.0144,
     "loadIsEstimate" : true,
     "needMinutes" : 460.5543,
     "nextNeedMinutes" : 461.6712,
     "pastBrief" : {
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
-      "headline" : "An easy day"
+      "headline" : "Nearly in balance"
     },
     "pulls" : {
       "hrv" : -0.0021,
@@ -3477,8 +3477,8 @@
     "recovery" : 64,
     "sleepScore" : 97.057,
     "state" : "room",
-    "targetHigh" : 53.8846,
-    "targetLow" : 35.8846,
+    "targetHigh" : 68.8181,
+    "targetLow" : 50.8181,
     "trend" : "steady",
     "usualRecovery" : [
       53.8,
@@ -3491,16 +3491,16 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.9606,
+    "weekRatio" : 1.1274,
     "words" : {
       "day" : "So far",
       "load" : "so far",
       "pastDay" : "Under",
-      "pastLoad" : "below usual",
+      "pastLoad" : "above usual",
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Over on 4 of 6 days"
     },
     "workoutLoads" : [
       29.1386
@@ -3516,7 +3516,7 @@
   },
   "2026-06-10" : {
     "brief" : {
-      "action" : "A load of 40–58 suits you today.",
+      "action" : "A load of 59–77 suits you today.",
       "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
       "headline" : "Room to push"
     },
@@ -3525,18 +3525,18 @@
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
       "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
-      "headline" : "An easy day"
+      "headline" : "Nearly in balance"
     },
     "flagged" : [
 
     ],
-    "load" : 29.9786,
+    "load" : 51.4715,
     "loadIsEstimate" : true,
     "needMinutes" : 461.6712,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
       "detail" : "Your HRV is 12 % above usual. You got the sleep you needed.",
-      "headline" : "An easy day"
+      "headline" : "Nearly in balance"
     },
     "pulls" : {
       "hrv" : 0.0505,
@@ -3547,8 +3547,8 @@
     "recovery" : 73,
     "sleepScore" : 100,
     "state" : "room",
-    "targetHigh" : 57.7002,
-    "targetLow" : 39.7002,
+    "targetHigh" : 77.0834,
+    "targetLow" : 59.0834,
     "trend" : "steady",
     "usualRecovery" : [
       55.8,
@@ -3561,12 +3561,12 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.9848,
+    "weekRatio" : 1.0913,
     "words" : {
       "day" : "So far",
       "load" : "so far",
       "pastDay" : "Under",
-      "pastLoad" : "below usual",
+      "pastLoad" : "above usual",
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
@@ -3586,27 +3586,27 @@
   },
   "2026-06-11" : {
     "brief" : {
-      "action" : "You’re past today’s range. An early night will help most.",
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
       "detail" : "Your HRV is 20 % above usual. Resting heart rate is 2 bpm below usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "consistency" : 79.0972,
     "debtMinutes" : 28,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
       "detail" : "Your HRV is 20 % above usual. Resting heart rate is 2 bpm below usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "flagged" : [
 
     ],
-    "load" : 60.3874,
+    "load" : 74.6289,
     "loadIsEstimate" : true,
     "needMinutes" : 456,
     "nextNeedMinutes" : 461.6,
     "pastBrief" : {
       "detail" : "Your HRV is 20 % above usual. Resting heart rate is 2 bpm below usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "pulls" : {
       "hrv" : 0.0758,
@@ -3616,9 +3616,9 @@
     },
     "recovery" : 75,
     "sleepScore" : 93.8596,
-    "state" : "over",
-    "targetHigh" : 58.7054,
-    "targetLow" : 40.7054,
+    "state" : "balanced",
+    "targetHigh" : 80.5179,
+    "targetLow" : 62.5179,
     "trend" : "steady",
     "usualRecovery" : [
       55.8,
@@ -3631,16 +3631,16 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.9858,
+    "weekRatio" : 1.0617,
     "words" : {
-      "day" : "Over",
-      "load" : "past your range",
-      "pastDay" : "Over",
-      "pastLoad" : "past your range",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "as usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 7 days"
+      "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
       58.4294
@@ -3656,7 +3656,7 @@
   },
   "2026-06-12" : {
     "brief" : {
-      "action" : "A load of 40–58 suits you today.",
+      "action" : "A load of 63–81 suits you today.",
       "detail" : "Your HRV is 14 % above usual. You got the sleep you needed.",
       "headline" : "Room to push"
     },
@@ -3670,7 +3670,7 @@
     "flagged" : [
 
     ],
-    "load" : 3.17,
+    "load" : 28.0863,
     "loadIsEstimate" : true,
     "needMinutes" : 461.6,
     "nextNeedMinutes" : 456,
@@ -3687,8 +3687,8 @@
     "recovery" : 71,
     "sleepScore" : 100,
     "state" : "room",
-    "targetHigh" : 58.0311,
-    "targetLow" : 40.0311,
+    "targetHigh" : 80.5229,
+    "targetLow" : 62.5229,
     "trend" : "steady",
     "usualRecovery" : [
       57.4,
@@ -3701,7 +3701,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 0.963,
+    "weekRatio" : 1.0214,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -3710,7 +3710,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
 
@@ -3726,16 +3726,16 @@
   },
   "2026-06-13" : {
     "brief" : {
-      "action" : "You’re past today’s range. An early night will help most.",
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
       "detail" : "You got the sleep you needed. Your HRV is 6 % above usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "consistency" : 60.5556,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 35 min.",
       "detail" : "You got the sleep you needed. Your HRV is 6 % above usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "flagged" : [
 
@@ -3746,7 +3746,7 @@
     "nextNeedMinutes" : 456,
     "pastBrief" : {
       "detail" : "You got the sleep you needed. Your HRV is 6 % above usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "pulls" : {
       "hrv" : 0.027,
@@ -3756,9 +3756,9 @@
     },
     "recovery" : 70,
     "sleepScore" : 100,
-    "state" : "over",
-    "targetHigh" : 54.7159,
-    "targetLow" : 36.7159,
+    "state" : "balanced",
+    "targetHigh" : 80.476,
+    "targetLow" : 62.476,
     "trend" : "steady",
     "usualRecovery" : [
       57.4,
@@ -3771,16 +3771,16 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0215,
+    "weekRatio" : 1.0107,
     "words" : {
-      "day" : "Over",
-      "load" : "past your range",
-      "pastDay" : "Over",
-      "pastLoad" : "past your range",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 7 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
       64.2993
@@ -3796,16 +3796,16 @@
   },
   "2026-06-14" : {
     "brief" : {
-      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "action" : "A load of 47–65 suits you today.",
       "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14 % below usual.",
-      "headline" : "In balance"
+      "headline" : "A steady day"
     },
     "consistency" : 61.9444,
     "debtMinutes" : 40,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
       "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14 % below usual.",
-      "headline" : "In balance"
+      "headline" : "An easy day"
     },
     "flagged" : [
 
@@ -3816,7 +3816,7 @@
     "nextNeedMinutes" : 464,
     "pastBrief" : {
       "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14 % below usual.",
-      "headline" : "In balance"
+      "headline" : "An easy day"
     },
     "pulls" : {
       "hrv" : -0.064,
@@ -3826,9 +3826,9 @@
     },
     "recovery" : 49,
     "sleepScore" : 91.2281,
-    "state" : "balanced",
-    "targetHigh" : 46.6723,
-    "targetLow" : 28.6723,
+    "state" : "room",
+    "targetHigh" : 65.3618,
+    "targetLow" : 47.3618,
     "trend" : "steady",
     "usualRecovery" : [
       57.4,
@@ -3841,16 +3841,16 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.0261,
+    "weekRatio" : 0.9962,
     "words" : {
-      "day" : "In range",
-      "load" : "in your range",
-      "pastDay" : "In range",
-      "pastLoad" : "in your range",
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "below usual",
       "recovery" : "below usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
 
@@ -3866,16 +3866,16 @@
   },
   "2026-06-15" : {
     "brief" : {
-      "action" : "You’re past today’s range. An early night will help most.",
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
       "detail" : "Your HRV is 11 % above usual. Resting heart rate is 2 bpm below usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "consistency" : 69.375,
     "debtMinutes" : 66,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 50 min.",
       "detail" : "Your HRV is 11 % above usual. Resting heart rate is 2 bpm below usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "flagged" : [
 
@@ -3886,7 +3886,7 @@
     "nextNeedMinutes" : 469.2,
     "pastBrief" : {
       "detail" : "Your HRV is 11 % above usual. Resting heart rate is 2 bpm below usual.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "pulls" : {
       "hrv" : 0.044,
@@ -3896,10 +3896,10 @@
     },
     "recovery" : 71,
     "sleepScore" : 91.3793,
-    "state" : "over",
-    "targetHigh" : 57.5085,
-    "targetLow" : 39.5085,
-    "trend" : "building",
+    "state" : "balanced",
+    "targetHigh" : 81.4567,
+    "targetLow" : 63.4567,
+    "trend" : "steady",
     "usualRecovery" : [
       55,
       82.8
@@ -3911,16 +3911,16 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.1585,
+    "weekRatio" : 1.0294,
     "words" : {
-      "day" : "Over",
-      "load" : "past your range",
-      "pastDay" : "Over",
-      "pastLoad" : "past your range",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "as usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 7 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
       55.7115
@@ -3936,7 +3936,7 @@
   },
   "2026-06-16" : {
     "brief" : {
-      "action" : "A load of 42–60 suits you today.",
+      "action" : "A load of 65–83 suits you today.",
       "detail" : "Your HRV is 12 % above usual. You slept 7 h 4 min, 45 min short of your need.",
       "headline" : "Room to push"
     },
@@ -3967,8 +3967,8 @@
     "recovery" : 70,
     "sleepScore" : 90.3666,
     "state" : "room",
-    "targetHigh" : 60.3369,
-    "targetLow" : 42.3369,
+    "targetHigh" : 82.866,
+    "targetLow" : 64.866,
     "trend" : "steady",
     "usualRecovery" : [
       55,
@@ -3981,7 +3981,7 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.1356,
+    "weekRatio" : 0.9959,
     "words" : {
       "day" : "So far",
       "load" : "so far",
@@ -3990,7 +3990,7 @@
       "recovery" : "as usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
       21.6861
@@ -4006,16 +4006,16 @@
   },
   "2026-06-17" : {
     "brief" : {
-      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
+      "action" : "A load of 66–84 suits you today.",
       "detail" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed.",
-      "headline" : "In balance"
+      "headline" : "Room to push"
     },
     "consistency" : 65,
     "debtMinutes" : 51.885,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 45 min.",
       "detail" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed.",
-      "headline" : "In balance"
+      "headline" : "Nearly in balance"
     },
     "flagged" : [
 
@@ -4026,7 +4026,7 @@
     "nextNeedMinutes" : 466.377,
     "pastBrief" : {
       "detail" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed.",
-      "headline" : "In balance"
+      "headline" : "Nearly in balance"
     },
     "pulls" : {
       "hrv" : 0.0281,
@@ -4036,10 +4036,10 @@
     },
     "recovery" : 73,
     "sleepScore" : 100,
-    "state" : "balanced",
-    "targetHigh" : 60.9901,
-    "targetLow" : 42.9901,
-    "trend" : "building",
+    "state" : "room",
+    "targetHigh" : 83.5521,
+    "targetLow" : 65.5521,
+    "trend" : "steady",
     "usualRecovery" : [
       55,
       82.8
@@ -4051,16 +4051,16 @@
       "skinTemp" : "normal",
       "spo2" : "normal"
     },
-    "weekRatio" : 1.1671,
+    "weekRatio" : 0.9761,
     "words" : {
-      "day" : "In range",
-      "load" : "in your range",
-      "pastDay" : "In range",
-      "pastLoad" : "in your range",
+      "day" : "So far",
+      "load" : "so far",
+      "pastDay" : "Under",
+      "pastLoad" : "above usual",
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Never over your range"
     },
     "workoutLoads" : [
       37.2911

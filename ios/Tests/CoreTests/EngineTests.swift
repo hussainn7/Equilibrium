@@ -43,6 +43,26 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(LoadEngine.day(r).zoneMinutes.reduce(0, +), 6)
     }
 
+    func testDaysWithoutHeartRateAreNotEasier() throws {
+        let demo = DemoData.generate(now: DayKey.date(from: "2026-06-17")!.addingTimeInterval(22 * 3600))
+        let days = demo.days.values.sorted { $0.date < $1.date }
+        let measured = LoadEngine.days(days).suffix(27)
+        // The same days again, with heart rate for the last week only.
+        let bare = days.suffix(27).enumerated().map { index, day in
+            var copy = day
+            if index < 20 { copy.hrSamples = [] }
+            return copy
+        }
+        let estimated = LoadEngine.days(Array(bare))
+        XCTAssertEqual(estimated.filter(\.isEstimate).count, 20)
+        XCTAssertEqual(Stats.mean(estimated.map(\.score)), Stats.mean(measured.map(\.score)), accuracy: 6)
+
+        // In the morning there is nothing to top up yet.
+        var morning = DayRecord(date: "2026-06-18")
+        morning.steps = 0
+        XCTAssertEqual(try XCTUnwrap(LoadEngine.days(Array(bare) + [morning]).last).score, 0)
+    }
+
     // MARK: Sleep
 
     func testDebtSettlesInsteadOfClimbingToTheCap() {

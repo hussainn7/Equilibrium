@@ -39,7 +39,7 @@ object Analyzer {
         val sleep = SleepEngine.analyze(days, config.sleep, zone)
         val keys = days.keys.sorted()
         val records = keys.map(days::getValue)
-        val loads = records.map { LoadEngine.day(it, config.load) }
+        val loads = LoadEngine.days(records, config.load)
         val scores = loads.map { it.score }
         val result = LinkedHashMap<String, DaySummary>()
         var yesterday = emptyList<VitalReading>()

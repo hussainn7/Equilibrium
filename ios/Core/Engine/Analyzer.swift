@@ -40,12 +40,12 @@ public enum Analyzer {
         config: AnalysisConfig = AnalysisConfig(),
         calendar: Calendar = .current
     ) -> [String: DaySummary] {
-        let loads = days.mapValues { LoadEngine.day($0, config: config.load) }
-        let scores = loads.mapValues(\.score)
         let sleep = SleepEngine.analyze(days: days, config: config.sleep, calendar: calendar)
 
         let keys = days.keys.sorted()
         let records = keys.map { days[$0]! }
+        let loads = LoadEngine.days(records, config: config.load)
+        let scores = loads.map(\.score)
         var result: [String: DaySummary] = [:]
         var yesterday: [VitalReading] = []
 
@@ -60,7 +60,7 @@ public enum Analyzer {
                 today: record, history: history,
                 sleepScore: night.flatMap { $0.hasData ? $0.score : nil }
             )
-            let load = loads[key] ?? .zero
+            let load = loads[index]
             let vitals = VitalsEngine.evaluate(today: record, history: history)
             let previousIsYesterday = index > 0 && keys[index - 1] == DayKey.addDays(key, -1)
 
@@ -68,7 +68,7 @@ public enum Analyzer {
                 date: key, record: record, recovery: recovery, sleep: night, load: load,
                 balance: BalanceEngine.compute(
                     recovery: recovery?.score, load: load.score,
-                    previousLoads: keys[max(0, index - 28)..<index].compactMap { scores[$0] }
+                    previousLoads: Array(scores[max(0, index - 28)..<index])
                 ),
                 vitals: vitals,
                 flagged: VitalsEngine.flagged(today: vitals, yesterday: previousIsYesterday ? yesterday : [])

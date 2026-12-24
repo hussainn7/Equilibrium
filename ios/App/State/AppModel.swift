@@ -301,7 +301,7 @@ final class AppModel {
                 problem = AppProblem(message: outcome.failures.first?.message ?? "Couldn’t sync right now.")
             }
             await analyze()
-            try await store.save(days: days)
+            try await store.save(days: days, config: settings.analysis.load)
         } catch is CancellationError {
             return
         } catch {

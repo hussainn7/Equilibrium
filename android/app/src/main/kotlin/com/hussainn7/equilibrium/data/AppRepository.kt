@@ -205,7 +205,7 @@ class AppRepository(
             showStored()
         }
         val merged = file.mergedInto(_days.value, _journal.value)
-        store.saveDays(merged.days)
+        store.saveDays(merged.days, config = _settings.value.analysis.load)
         store.saveJournal(merged.journal)
         _journal.value = merged.journal
         show(merged.days)
@@ -342,7 +342,7 @@ class AppRepository(
             _sync.update { it.copy(log = outcome.log, lastSync = lastSync) }
             _problem.value = if (worked) null else AppProblem(outcome.failures.first().message ?: "Couldn’t sync right now.")
             show(outcome.days)
-            store.saveDays(outcome.days)
+            store.saveDays(outcome.days, config = _settings.value.analysis.load)
             // A metric that failed has to be asked for over the whole window again.
             settingsStore.remember(SyncMemory(lastSync, if (outcome.failures.isEmpty()) granted else known))
         }

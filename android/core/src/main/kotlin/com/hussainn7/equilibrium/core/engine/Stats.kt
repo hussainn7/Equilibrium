@@ -30,6 +30,13 @@ object Stats {
     fun baseline(values: List<Double>): Baseline? =
         if (values.size < 3) null else Baseline(mean(values), standardDeviation(values), values.size)
 
+    fun median(values: List<Double>): Double {
+        if (values.isEmpty()) return 0.0
+        val sorted = values.sorted()
+        val middle = sorted.size / 2
+        return if (sorted.size % 2 == 1) sorted[middle] else (sorted[middle - 1] + sorted[middle]) / 2
+    }
+
     /** Where most days fall: from the 20th to the 80th percentile. Needs a week of values. */
     fun usualRange(values: List<Double>): ClosedFloatingPointRange<Double>? {
         if (values.size < 7) return null

@@ -6,6 +6,7 @@ import com.hussainn7.equilibrium.core.model.Workout
 import com.hussainn7.equilibrium.core.model.minutesBetween
 import java.time.Instant
 import kotlin.math.exp
+import kotlin.math.max
 
 data class LoadConfig(
     val age: Int = 30,
@@ -90,7 +91,21 @@ object LoadEngine {
                 averageHR = sum.average, peakHR = sum.peak, isEstimate = false,
             )
         }
+        record.zoneMinutes?.let { zones ->
+            val raw = zones.zip(zoneWeights).sumOf { (minutes, weight) -> minutes * weight }
+            return LoadResult(
+                score = score(raw, config.tau), raw = raw, zoneMinutes = zones,
+                averageHR = null, peakHR = null, isEstimate = false,
+            )
+        }
+        return estimate(record, config)
+    }
 
+    /** From workouts and steps alone. Leaves out most of what a body does between workouts. */
+    private fun estimate(record: DayRecord, config: LoadConfig, everyday: Everyday? = null): LoadResult {
+        val resting = record.restingHR ?: DEFAULT_RESTING_HR
+        val maxHR = config.maxHR
+        val steps = (record.steps ?: 0).coerceAtLeast(0).toDouble()
         var raw = 0.0
         val zones = DoubleArray(zoneWeights.size)
         for (workout in record.workouts) {
@@ -100,11 +115,35 @@ object LoadEngine {
             raw += zoneWeights[zone] * workout.durationMinutes
             zones[zone] += workout.durationMinutes
         }
-        raw += (record.steps ?: 0).coerceAtLeast(0) / 1000.0 * 2
+        raw += steps / 1000 * 2
+        if (everyday != null) raw += everyday.raw * (steps / everyday.steps).coerceIn(0.0, 1.5)
         return LoadResult(
             score = score(raw, config.tau), raw = raw, zoneMinutes = zones.toList(),
             averageHR = null, peakHR = null, isEstimate = true,
         )
+    }
+
+    /** What estimates of this person miss on a usual day. */
+    private class Everyday(val raw: Double, val steps: Double)
+
+    private fun everyday(records: List<DayRecord>, loads: List<LoadResult>, config: LoadConfig): Everyday? {
+        val measured = records.zip(loads).filter { (record, load) -> !load.isEstimate && (record.steps ?: 0) > 0 }.takeLast(60)
+        if (measured.size < 5) return null
+        return Everyday(
+            raw = Stats.median(measured.map { (record, load) -> max(0.0, load.raw - estimate(record, config).raw) }),
+            steps = Stats.median(measured.map { (record, _) -> (record.steps ?: 0).toDouble() }),
+        )
+    }
+
+    /**
+     * The loads of a whole history, oldest first. Fetching months of minute-by-minute heart
+     * rate is slow, so older days are estimates. They are topped up with the everyday
+     * movement the measured days show. Otherwise every past month looks easy.
+     */
+    fun days(records: List<DayRecord>, config: LoadConfig = LoadConfig()): List<LoadResult> {
+        val loads = records.map { day(it, config) }
+        val everyday = everyday(records, loads, config) ?: return loads
+        return records.zip(loads) { record, load -> if (load.isEstimate) estimate(record, config, everyday) else load }
     }
 
     /** Load of a single workout on the same 0–100 scale. */
