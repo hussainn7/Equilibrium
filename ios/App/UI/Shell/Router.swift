@@ -30,8 +30,6 @@ enum Route: Hashable {
 
 enum Sheet: Identifiable, Hashable {
     case settings
-    /// Straight to the choice of who writes the answers.
-    case assistantSettings
     /// Questions about a day; `topic` picks the ones offered first.
     case ask(day: String, topic: Topic)
     case notes(day: String)

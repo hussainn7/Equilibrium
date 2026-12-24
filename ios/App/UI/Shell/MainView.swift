@@ -32,7 +32,6 @@ struct MainView: View {
             Group {
                 switch sheet {
                 case .settings: SettingsScreen()
-                case .assistantSettings: SettingsScreen(startsAtAssistant: true)
                 case .ask(let day, let topic): AskScreen(day: day, topic: topic)
                 case .notes(let day): NotesScreen(day: day)
                 }

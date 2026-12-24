@@ -2,8 +2,6 @@ import SwiftUI
 
 /// Every row says what is set, so most visits need no second tap.
 struct SettingsScreen: View {
-    var startsAtAssistant = false
-
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var phase
@@ -31,7 +29,6 @@ struct SettingsScreen: View {
         .preferredColorScheme(scheme)
         .onChange(of: model.settings.theme) { readPhoneScheme() }
         .onChange(of: phase) { if phoneScheme != nil { readPhoneScheme() } }
-        .onAppear { if startsAtAssistant, path.isEmpty { path.append(AssistantPage.choices) } }
     }
 
     private var scheme: ColorScheme? {
