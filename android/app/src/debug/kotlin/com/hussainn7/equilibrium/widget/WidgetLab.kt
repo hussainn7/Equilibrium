@@ -7,10 +7,15 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.Shader
+import android.graphics.drawable.AdaptiveIconDrawable
 import android.util.SizeF
 import androidx.core.graphics.applyCanvas
+import androidx.core.graphics.PathParser
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toDrawable
+import com.hussainn7.equilibrium.R
 import com.hussainn7.equilibrium.core.data.DemoData
 import com.hussainn7.equilibrium.core.data.Snapshot
 import com.hussainn7.equilibrium.core.engine.BalanceState
@@ -32,6 +37,7 @@ import kotlin.concurrent.thread
  *
  * `-e state <name>` writes that snapshot for the widgets on the home screen.
  * `-e sheet <name>` draws every widget in many sizes into files/lab instead.
+ * `-e icons all` draws the app icon there in the shapes launchers cut it to.
  * `-e previews all` draws the pictures for the widget picker there; they are kept in res as WebP.
  */
 class WidgetLab : BroadcastReceiver() {
@@ -43,6 +49,7 @@ class WidgetLab : BroadcastReceiver() {
         }
         intent.getStringExtra("sheet")?.let { state -> draw { sheet(context, state) } }
         if (intent.hasExtra("previews")) draw { previews(context) }
+        if (intent.hasExtra("icons")) draw { icons(context) }
     }
 
     private fun draw(pictures: () -> Unit) {
@@ -75,6 +82,31 @@ class WidgetLab : BroadcastReceiver() {
         for ((kind, size) in sizes) for (palette in listOf(Palette.Light, Palette.Dark)) {
             val name = "preview_${kind.name.lowercase()}-${if (palette.isDark) "dark" else "light"}.png"
             painter.picture(kind.face(reading, size), size, palette).withRoundCorners(24 * 3.5f).save(context, name)
+        }
+    }
+
+    /** Circle, squircle and rounded square; light, dark and themed. */
+    private fun icons(context: Context) {
+        val size = 432f
+        val shapes = mapOf(
+            "circle" to Path().apply { addOval(0f, 0f, size, size, Path.Direction.CW) },
+            "squircle" to PathParser.createPathFromPathData("M216,0C54,0 0,54 0,216S54,432 216,432 432,378 432,216 378,0 216,0Z"),
+            "square" to Path().apply { addRoundRect(0f, 0f, size, size, size * 0.18f, size * 0.18f, Path.Direction.CW) },
+        )
+        val light = context.getDrawable(R.mipmap.ic_launcher) as AdaptiveIconDrawable
+        val dark = context.getDrawable(R.mipmap.ic_launcher_dark) as AdaptiveIconDrawable
+        val themed = context.getDrawable(R.drawable.icon_themed)!!.apply { setTint(0xFF16375C.toInt()) }
+        val looks = mapOf(
+            "light" to listOf(light.background, light.foreground), "dark" to listOf(dark.background, dark.foreground),
+            "themed" to listOf(0xFFD3E4FF.toInt().toDrawable(), themed),
+        )
+        for ((shape, path) in shapes) for ((look, layers) in looks) {
+            createBitmap(size.toInt(), size.toInt()).applyCanvas {
+                clipPath(path)
+                // Launchers show the middle 72 of 108 dp.
+                val hidden = (size / 4).toInt()
+                for (layer in layers) layer.apply { setBounds(-hidden, -hidden, width + hidden, height + hidden) }.draw(this)
+            }.save(context, "icon-$look-$shape.png")
         }
     }
 
