@@ -36,8 +36,7 @@ object DayLabel {
     fun span(from: String, to: String): String {
         val start = DayKey.startOfDay(from) ?: return from
         val end = DayKey.startOfDay(to) ?: return from
-        val format = DateIntervalFormat.getInstance("dMMM", ULocale.forLocale(Locale.getDefault()))
-        return format.format(DateInterval(start.toEpochMilli(), end.toEpochMilli()))
+        return writeSpan(DateInterval(start.toEpochMilli(), end.toEpochMilli()), Locale.getDefault())
     }
 
     /** "07:10" or "7:10 AM", as the phone is set. */
@@ -51,12 +50,18 @@ object DayLabel {
     /** Set when the app comes to the front; reading it needs a context. */
     var is24Hour: Boolean = true
 
+    /** The order and signs of a language for the parts of a date. Unit tests have no Android to ask. */
+    internal var pattern: (Locale, skeleton: String) -> String = DateFormat::getBestDateTimePattern
+    internal var writeSpan: (DateInterval, Locale) -> String = { span, locale ->
+        DateIntervalFormat.getInstance("dMMM", ULocale.forLocale(locale)).format(span)
+    }
+
     private val formats = ConcurrentHashMap<Pair<Locale, String>, DateTimeFormatter>()
 
     private fun write(time: TemporalAccessor, skeleton: String): String {
         val locale = Locale.getDefault()
         return formats.getOrPut(locale to skeleton) {
-            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
+            DateTimeFormatter.ofPattern(pattern(locale, skeleton), locale)
         }.format(time)
     }
 }
