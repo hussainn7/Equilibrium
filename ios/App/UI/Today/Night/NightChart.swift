@@ -30,7 +30,7 @@ struct NightChart: View {
                         let y = stage == .awake ? 0 : baseline + stage.lineLength * scale
                         if stage != .awake { ctx.bar(gutter, y - 0.375, size.width - gutter, 0.75, Palette.line) }
                         // "Awake" hangs from the top, the others sit on their line.
-                        ctx.text(name(stage), text, at: CGPoint(x: 0, y: stage == .awake ? text * 0.6 : min(y, bottom - text * 0.5)), anchor: .leading)
+                        ctx.text(name(stage), text, at: CGPoint(x: 0, y: stage == .awake ? text * 0.6 : min(y, bottom - text * 0.65)), anchor: .leading)
                     }
                 }
                 GrowsIn { NightRuler(night: night, scale: scale, growth: $0, cursor: cursor) }
