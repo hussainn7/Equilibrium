@@ -42,4 +42,6 @@ Language models make things up, so this one isn't allowed near the maths:
 
 One gap remains: the check can't tell when a correct number is attached to the wrong thing. Answers are made by AI, can be wrong, and are not medical advice.
 
-Code: [`ios/Core/AI`](../ios/Core/AI) and [`ios/App/AI`](../ios/App/AI)
+Code for iPhone: [`ios/Core/AI`](../ios/Core/AI) and [`ios/App/AI`](../ios/App/AI)
+
+Code for Android: [`core/ai`](../android/core/src/main/kotlin/com/hussainn7/equilibrium/core/ai) and [`app/…/ai`](../android/app/src/main/kotlin/com/hussainn7/equilibrium/ai)

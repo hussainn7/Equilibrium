@@ -73,7 +73,19 @@ MOCK_GOOGLE_HEALTH=http://127.0.0.1:8787 swift test
 node tools/mock-ai/server.mjs
 ```
 
-Run a debug build with `-mockAI http://127.0.0.1:8788`, or set `MOCK_AI` for `swift test`.
+On iPhone, run a debug build with `-mockAI http://127.0.0.1:8788`. For Android, build the address in; an emulator reaches your computer at `10.0.2.2`:
+
+```sh
+cd android
+./gradlew :app:installDebug -PmockAI=http://10.0.2.2:8788
+```
+
+The tests use it when `MOCK_AI` is set, and skip what needs it otherwise:
+
+```sh
+cd ios && MOCK_AI=http://127.0.0.1:8788 swift test
+cd ../android && MOCK_AI=http://127.0.0.1:8788 ./gradlew :app:testDebugUnitTest
+```
 
 Apple's on-device model runs in the simulator only on a Mac with macOS 26 and Apple Intelligence.
 
