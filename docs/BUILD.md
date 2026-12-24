@@ -59,6 +59,16 @@ cd ios
 MOCK_GOOGLE_HEALTH=http://127.0.0.1:8787 swift test
 ```
 
+**AI providers:** `tools/mock-ai` plays OpenRouter, OpenAI, the ChatGPT sign-in, Claude and Gemini. It also invents numbers on request, to test that the app catches them.
+
+```sh
+node tools/mock-ai/server.mjs
+```
+
+Run a debug build with `-mockAI http://127.0.0.1:8788`, or set `MOCK_AI` for `swift test`.
+
+Apple's on-device model runs in the simulator only on a Mac with macOS 26 and Apple Intelligence.
+
 ## Changing a formula
 
 Both platforms must agree. Change Swift and Kotlin together, then rewrite the shared expectations and run both test suites:
