@@ -12,13 +12,16 @@ struct MainView: View {
                 // Tabs stay alive, so each keeps its place.
                 ForEach(Tab.allCases) { tab in
                     NavigationStack(path: Binding(get: { router.paths[tab] ?? [] }, set: { router.paths[tab] = $0 })) {
+                        // Hidden in here: a stack does not pass this on to its screens.
                         root(tab)
+                            .accessibilityHidden(router.tab != tab)
                             .toolbar(.hidden, for: .navigationBar)
-                            .navigationDestination(for: Route.self) { screen($0).toolbar(.hidden, for: .navigationBar) }
+                            .navigationDestination(for: Route.self) {
+                                screen($0).accessibilityHidden(router.tab != tab).toolbar(.hidden, for: .navigationBar)
+                            }
                     }
                     .opacity(router.tab == tab ? 1 : 0)
                     .allowsHitTesting(router.tab == tab)
-                    .accessibilityHidden(router.tab != tab)
                 }
             }
             TabBar()
