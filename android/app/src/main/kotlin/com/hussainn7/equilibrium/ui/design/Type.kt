@@ -113,7 +113,7 @@ fun Text(
 
 /** "7 h 40", with a small h. */
 @Composable
-fun DurationText(minutes: Double, role: Role = Role.VALUE, modifier: Modifier = Modifier, color: Color = palette.ink, weight: Int = role.weight) {
+fun DurationText(minutes: Double, role: Role, modifier: Modifier = Modifier, color: Color = palette.ink, weight: Int = role.weight) {
     val total = minutes.roundToInt()
     Text(
         duration(minutes, if (role == Role.DISPLAY) 0.42 else 0.56), role, color = color, weight = weight, maxLines = 1,
@@ -131,7 +131,7 @@ fun duration(minutes: Double, unitScale: Double): AnnotatedString = buildAnnotat
         withStyle(unit) { append(" min") }
     } else {
         append("${total / 60}")
-        withStyle(unit) { append(" h ") }
-        append(String.format(Locale.ROOT, "%02d", total % 60))
+        withStyle(unit) { append(" h") }
+        append(String.format(Locale.ROOT, " %02d", total % 60))
     }
 }

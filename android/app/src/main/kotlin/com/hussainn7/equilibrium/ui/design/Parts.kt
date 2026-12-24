@@ -78,28 +78,23 @@ fun EngravedRule(modifier: Modifier = Modifier) {
  * rule below. There are no cards.
  */
 @Composable
-fun Part(
-    title: String? = null,
-    modifier: Modifier = Modifier,
-    trailing: String = "",
-    content: @Composable ColumnScope.() -> Unit,
-) {
+fun Part(title: String, modifier: Modifier = Modifier, trailing: String = "", content: @Composable ColumnScope.() -> Unit) = Part(modifier) {
+    // Side by side when both fit, below each other with large text.
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(title, Role.SECTION, Modifier.alignByBaseline().padding(end = 12.dp).semantics { heading() })
+        if (trailing.isNotEmpty()) Text(trailing, Role.LABEL, Modifier.alignByBaseline(), color = palette.ink2)
+    }
+    content()
+}
+
+/** The same for content that brings its own title, or needs none. */
+@Composable
+fun Part(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(modifier.fillMaxWidth()) {
         Column(
             Modifier.fillMaxWidth().padding(start = margin, end = margin, top = 22.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp),
-        ) {
-            if (title != null) {
-                // Side by side when both fit, below each other with large text.
-                FlowRow(
-                    Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.Bottom,
-                ) {
-                    Text(title, Role.SECTION, Modifier.padding(end = 12.dp).semantics { heading() })
-                    if (trailing.isNotEmpty()) Text(trailing, Role.LABEL, color = palette.ink2)
-                }
-            }
-            content()
-        }
+            verticalArrangement = Arrangement.spacedBy(18.dp), content = content,
+        )
         EngravedRule()
     }
 }

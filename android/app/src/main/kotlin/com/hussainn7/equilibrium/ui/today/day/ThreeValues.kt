@@ -92,7 +92,7 @@ private fun Rows(values: List<DayValue>, isEnabled: Boolean, modifier: Modifier 
 
 @Composable
 private fun Amount(value: DayValue, modifier: Modifier = Modifier) = when {
-    value.minutes != null -> DurationText(value.minutes, modifier = modifier)
+    value.minutes != null -> DurationText(value.minutes, Role.VALUE, modifier)
     value.text != null -> Text(value.text, Role.VALUE, modifier, maxLines = 1)
     else -> MissingValue(modifier)
 }

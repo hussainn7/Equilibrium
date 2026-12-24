@@ -35,7 +35,7 @@ fun Prose(text: String, modifier: Modifier = Modifier) = Text(text, Role.ROW, mo
 @Composable
 fun DetailHead(
     verdict: String,
-    reason: String? = null,
+    reason: String?,
     modifier: Modifier = Modifier,
     value: (@Composable () -> Unit)? = null,
     usual: @Composable ColumnScope.() -> Unit = {},
