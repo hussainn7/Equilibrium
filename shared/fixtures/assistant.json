@@ -1,0 +1,615 @@
+{
+  "answers" : {
+    "2026-04-19" : {
+      "How is my sleep?" : "You slept 7 h 24 min of the 7 h 36 min you needed.",
+      "How was my week?" : "There are not enough nights this week for a review.",
+      "What suits today?" : "Night 1 of 5. Scores settle once there’s enough to compare with. A load of 41–59 suits you today.",
+      "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 0."
+    },
+    "2026-04-20" : {
+      "How is my sleep?" : "You slept 7 h 51 min of the 7 h 38 min you needed.",
+      "How was my week?" : "There are not enough nights this week for a review.",
+      "What suits today?" : "Night 1 of 5. Scores settle once there’s enough to compare with. A load of 41–59 suits you today.",
+      "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 0."
+    },
+    "2026-04-21" : {
+      "How is my sleep?" : "You slept 6 h 44 min of the 7 h 36 min you needed.",
+      "How was my week?" : "There are not enough nights this week for a review.",
+      "What suits today?" : "Night 1 of 5. Scores settle once there’s enough to compare with. A load of 40–58 suits you today.",
+      "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 0."
+    },
+    "2026-04-22" : {
+      "How is my sleep?" : "You slept 7 h 9 min of the 7 h 46 min you needed. You are 1 h 11 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 68. You slept 7 h 17 min a night.",
+      "What suits today?" : "Night 3 of 5. Scores settle once there’s enough to compare with. A load of 53–71 suits you today.",
+      "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 3."
+    },
+    "2026-04-23" : {
+      "How is my sleep?" : "You slept 8 h 2 min of the 7 h 50 min you needed.",
+      "How was my week?" : "Your average recovery was 72. You slept 7 h 26 min a night.",
+      "What suits today?" : "Night 4 of 5. Scores settle once there’s enough to compare with. A load of 55–73 suits you today.",
+      "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 4."
+    },
+    "2026-04-24" : {
+      "How is my sleep?" : "You slept 7 h 8 min of the 7 h 43 min you needed.",
+      "How was my week?" : "Your average recovery was 70. You slept 7 h 23 min a night.",
+      "What suits today?" : "Your HRV is right where it usually is. You slept 7 h 8 min, 35 min short of your need. A load of 33–51 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 62. Resting heart rate took 4 points off and heart rate variability added 2 points."
+    },
+    "2026-04-25" : {
+      "How is my sleep?" : "You slept 8 h 18 min of the 7 h 47 min you needed.",
+      "How was my week?" : "Your average recovery was 71. You slept 7 h 31 min a night.",
+      "What suits today?" : "Your HRV is 6 % above usual. You got the sleep you needed. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 78. Sleep added 4 points and heart rate variability added 11 points."
+    },
+    "2026-04-26" : {
+      "How is my sleep?" : "You slept 7 h 16 min of the 7 h 37 min you needed.",
+      "How was my week?" : "Your average recovery was 66. You slept 7 h 30 min a night.",
+      "What suits today?" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
+      "Why is my recovery what it is?" : "Recovery is 29. Heart rate variability took 20 points off, resting heart rate took 12 points off, breathing rate took 3 points off and sleep added 3 points."
+    },
+    "2026-04-27" : {
+      "How is my sleep?" : "You slept 7 h 8 min of the 7 h 41 min you needed.",
+      "How was my week?" : "Your average recovery was 69. You slept 7 h 24 min a night.",
+      "What suits today?" : "Your HRV is 22 % above usual. Resting heart rate is 3 bpm below usual. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 84. Resting heart rate added 7 points and heart rate variability added 13 points."
+    },
+    "2026-04-28" : {
+      "How is my sleep?" : "You slept 7 h 25 min of the 7 h 46 min you needed.",
+      "How was my week?" : "Your average recovery was 70. You slept 7 h 29 min a night.",
+      "What suits today?" : "You slept 7 h 25 min, 21 min short of your need. Resting heart rate is 1 bpm below usual. A load of 32–50 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 65. Sleep added 3 points."
+    },
+    "2026-04-29" : {
+      "How is my sleep?" : "You slept 6 h 49 min of the 7 h 47 min you needed. You are 1 h 32 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 66. You slept 7 h 27 min a night.",
+      "What suits today?" : "Your HRV is 12 % below usual. You slept 6 h 49 min, 58 min short of your need. A load of 27–45 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 56. Heart rate variability took 9 points off."
+    },
+    "2026-04-30" : {
+      "How is my sleep?" : "You slept 7 h 7 min of the 7 h 54 min you needed. You are 1 h 48 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 64. You slept 7 h 19 min a night.",
+      "What suits today?" : "Your HRV is 14 % above usual. Resting heart rate is at your usual 55. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 74. Heart rate variability added 9 points."
+    },
+    "2026-05-01" : {
+      "How is my sleep?" : "You slept 7 h 32 min of the 7 h 58 min you needed. You are 1 h 35 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 64. You slept 7 h 22 min a night.",
+      "What suits today?" : "You slept 7 h 32 min, 26 min short of your need. A load of 31–49 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 60. Heart rate variability took 2 points off and sleep added 2 points."
+    },
+    "2026-05-02" : {
+      "How is my sleep?" : "You slept 7 h 9 min of the 7 h 55 min you needed. You are 1 h 48 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 61. You slept 7 h 12 min a night.",
+      "What suits today?" : "You slept 7 h 9 min, 46 min short of your need. Your HRV is right where it usually is. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 61. Everything is close to your usual."
+    },
+    "2026-05-03" : {
+      "How is my sleep?" : "You slept 7 h 27 min of the 7 h 58 min you needed. You are 1 h 41 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 66. You slept 7 h 14 min a night.",
+      "What suits today?" : "You slept 7 h 27 min, 31 min short of your need. Resting heart rate is 1 bpm below usual. A load of 32–50 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 62. Heart rate variability took 4 points off and sleep added 2 points."
+    },
+    "2026-05-04" : {
+      "How is my sleep?" : "You slept 7 h 30 min of the 7 h 56 min you needed. You are 1 h 32 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 64. You slept 7 h 17 min a night.",
+      "What suits today?" : "Your HRV is 12 % above usual. You slept 7 h 30 min, 26 min short of your need. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 72. Sleep added 2 points and heart rate variability added 9 points."
+    },
+    "2026-05-05" : {
+      "How is my sleep?" : "You slept 7 h 21 min of the 7 h 54 min you needed. You are 1 h 33 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 62. You slept 7 h 16 min a night.",
+      "What suits today?" : "Your HRV is 12 % below usual. Resting heart rate is 2 bpm above usual. You’re inside today’s range. You can stop here, or keep it easy.",
+      "Why is my recovery what it is?" : "Recovery is 49. Heart rate variability took 10 points off and resting heart rate took 5 points off."
+    },
+    "2026-05-06" : {
+      "How is my sleep?" : "You slept 8 h 2 min of the 7 h 55 min you needed.",
+      "How was my week?" : "Your average recovery was 63. You slept 7 h 27 min a night.",
+      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. A load of 31–49 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 62. Resting heart rate took 5 points off and sleep added 4 points."
+    },
+    "2026-05-07" : {
+      "How is my sleep?" : "You slept 8 h 2 min of the 7 h 47 min you needed.",
+      "How was my week?" : "Your average recovery was 60. You slept 7 h 35 min a night.",
+      "What suits today?" : "Resting heart rate is 2 bpm above usual. Your HRV is right where it usually is. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 57. Resting heart rate took 8 points off and sleep added 4 points."
+    },
+    "2026-05-08" : {
+      "How is my sleep?" : "You slept 8 h 21 min of the 7 h 40 min you needed.",
+      "How was my week?" : "Your average recovery was 58. You slept 7 h 42 min a night.",
+      "What suits today?" : "Your HRV is 14 % below usual. Resting heart rate is 3 bpm above usual. A load of 24–42 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 44. Heart rate variability took 12 points off, resting heart rate took 9 points off and sleep added 4 points."
+    },
+    "2026-05-09" : {
+      "How is my sleep?" : "You slept 7 h 33 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 55. That is 11 points below the four weeks before. You slept 7 h 45 min a night.",
+      "What suits today?" : "Resting heart rate is outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
+      "Why is my recovery what it is?" : "Recovery is 38. Heart rate variability took 13 points off, resting heart rate took 12 points off, breathing rate took 3 points off and sleep added 4 points."
+    },
+    "2026-05-10" : {
+      "How is my sleep?" : "You slept 7 h 27 min of the 7 h 37 min you needed.",
+      "How was my week?" : "Your average recovery was 50. That is 16 points below the four weeks before. You slept 7 h 45 min a night.",
+      "What suits today?" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
+      "Why is my recovery what it is?" : "Recovery is 30. Heart rate variability took 17 points off, resting heart rate took 12 points off, breathing rate took 6 points off and sleep added 3 points."
+    },
+    "2026-05-11" : {
+      "How is my sleep?" : "You slept 7 h 35 min of the 7 h 38 min you needed.",
+      "How was my week?" : "Your average recovery was 49. That is 17 points below the four weeks before. You slept 7 h 46 min a night.",
+      "What suits today?" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 66. Heart rate variability took 4 points off, sleep added 4 points and resting heart rate added 4 points."
+    },
+    "2026-05-12" : {
+      "How is my sleep?" : "You slept 8 h 6 min of the 7 h 38 min you needed.",
+      "How was my week?" : "Your average recovery was 50. That is 15 points below the four weeks before. You slept 7 h 52 min a night.",
+      "What suits today?" : "Your HRV is 7 % below usual. Resting heart rate is 1 bpm above usual. You’re inside today’s range. You can stop here, or keep it easy.",
+      "Why is my recovery what it is?" : "Recovery is 55. Heart rate variability took 6 points off, resting heart rate took 4 points off and sleep added 4 points."
+    },
+    "2026-05-13" : {
+      "How is my sleep?" : "You slept 7 h 49 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 51. That is 14 points below the four weeks before. You slept 7 h 50 min a night.",
+      "What suits today?" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed. A load of 33–51 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 65. Heart rate variability took 5 points off, sleep added 4 points and resting heart rate added 4 points."
+    },
+    "2026-05-14" : {
+      "How is my sleep?" : "You slept 7 h 59 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 51. That is 13 points below the four weeks before. You slept 7 h 50 min a night.",
+      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 62. Resting heart rate took 4 points off and sleep added 4 points."
+    },
+    "2026-05-15" : {
+      "How is my sleep?" : "You slept 7 h 57 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 53. That is 10 points below the four weeks before. You slept 7 h 47 min a night.",
+      "What suits today?" : "Your HRV is 5 % below usual. Resting heart rate is 1 bpm above usual. A load of 30–48 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 57. Heart rate variability took 5 points off, resting heart rate took 4 points off and sleep added 4 points."
+    },
+    "2026-05-16" : {
+      "How is my sleep?" : "You slept 8 h 15 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 59. That is 4 points below the four weeks before. You slept 7 h 53 min a night.",
+      "What suits today?" : "Your HRV is 12 % above usual. You got the sleep you needed. You’re inside today’s range. You can stop here, or keep it easy.",
+      "Why is my recovery what it is?" : "Recovery is 76. Sleep added 4 points and heart rate variability added 9 points."
+    },
+    "2026-05-17" : {
+      "How is my sleep?" : "You slept 7 h 42 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 63. That is in line with the four weeks before. You slept 7 h 55 min a night.",
+      "What suits today?" : "You got the sleep you needed. A load of 32–50 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 61. Heart rate variability took 4 points off and sleep added 4 points."
+    },
+    "2026-05-18" : {
+      "How is my sleep?" : "You slept 7 h 43 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 66. That is 5 points above the four weeks before. You slept 7 h 56 min a night.",
+      "What suits today?" : "Your HRV is 19 % above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
+      "Why is my recovery what it is?" : "Recovery is 86. Sleep added 4 points, resting heart rate added 7 points and heart rate variability added 13 points."
+    },
+    "2026-05-19" : {
+      "How is my sleep?" : "You slept 7 h 38 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 70. That is 9 points above the four weeks before. You slept 7 h 52 min a night.",
+      "What suits today?" : "Your HRV is 13 % above usual. Resting heart rate is 3 bpm below usual. A load of 42–60 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 81. Sleep added 4 points, resting heart rate added 6 points and heart rate variability added 10 points."
+    },
+    "2026-05-21" : {
+      "How is my sleep?" : "You slept 6 h 59 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 70. That is 8 points above the four weeks before. You slept 7 h 45 min a night.",
+      "What suits today?" : "You slept 6 h 59 min, 37 min short of your need. Resting heart rate is 1 bpm below usual. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 64. Everything is close to your usual."
+    },
+    "2026-05-22" : {
+      "How is my sleep?" : "You slept 7 h 23 min of the 7 h 43 min you needed.",
+      "How was my week?" : "Your average recovery was 71. That is 10 points above the four weeks before. You slept 7 h 40 min a night.",
+      "What suits today?" : "Resting heart rate is 2 bpm below usual. You slept 7 h 23 min, 20 min short of your need. A load of 38–56 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 70. Sleep added 3 points and resting heart rate added 4 points."
+    },
+    "2026-05-23" : {
+      "How is my sleep?" : "You slept 7 h 59 min of the 7 h 45 min you needed.",
+      "How was my week?" : "Your average recovery was 75. That is 14 points above the four weeks before. You slept 7 h 40 min a night.",
+      "What suits today?" : "Your HRV is 25 % above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
+      "Why is my recovery what it is?" : "Recovery is 89. Sleep added 4 points, resting heart rate added 8 points and heart rate variability added 15 points."
+    },
+    "2026-05-24" : {
+      "How is my sleep?" : "No sleep was recorded.",
+      "How was my week?" : "Your average recovery was 75. That is 14 points above the four weeks before. You slept 7 h 34 min a night.",
+      "What suits today?" : "Your day starts here once your band has synced.",
+      "Why is my recovery what it is?" : "There is no recovery score for this day."
+    },
+    "2026-05-25" : {
+      "How is my sleep?" : "You slept 8 h 12 min of the 7 h 39 min you needed.",
+      "How was my week?" : "Your average recovery was 79. That is 18 points above the four weeks before. You slept 7 h 39 min a night.",
+      "What suits today?" : "Resting heart rate is 5 bpm below usual. Your HRV is 12 % above usual. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 85. Sleep added 4 points, heart rate variability added 9 points and resting heart rate added 10 points."
+    },
+    "2026-05-26" : {
+      "How is my sleep?" : "You slept 7 h 54 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 76. That is 14 points above the four weeks before. You slept 7 h 41 min a night.",
+      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. A load of 37–55 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 68. Sleep added 4 points."
+    },
+    "2026-05-27" : {
+      "How is my sleep?" : "You slept 8 h 12 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 77. That is 14 points above the four weeks before. You slept 7 h 47 min a night.",
+      "What suits today?" : "Your HRV is 18 % above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
+      "Why is my recovery what it is?" : "Recovery is 84. Sleep added 4 points, resting heart rate added 6 points and heart rate variability added 12 points."
+    },
+    "2026-05-28" : {
+      "How is my sleep?" : "You slept 7 h 13 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 81. That is 18 points above the four weeks before. You slept 7 h 49 min a night.",
+      "What suits today?" : "Resting heart rate is 3 bpm below usual. You slept 7 h 13 min, 23 min short of your need. You’re inside today’s range. You can stop here, or keep it easy.",
+      "Why is my recovery what it is?" : "Recovery is 87. Sleep added 4 points and resting heart rate added 12 points."
+    },
+    "2026-05-29" : {
+      "How is my sleep?" : "You slept 7 h 33 min of the 7 h 41 min you needed.",
+      "How was my week?" : "Your average recovery was 82. That is 21 points above the four weeks before. You slept 7 h 51 min a night.",
+      "What suits today?" : "Your HRV is 16 % above usual. Resting heart rate is 2 bpm below usual. A load of 45–63 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 80. Sleep added 3 points, resting heart rate added 5 points and heart rate variability added 11 points."
+    },
+    "2026-05-30" : {
+      "How is my sleep?" : "You slept 7 h 8 min of the 7 h 41 min you needed.",
+      "How was my week?" : "Your average recovery was 81. That is 18 points above the four weeks before. You slept 7 h 42 min a night.",
+      "What suits today?" : "Your HRV is 15 % above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
+      "Why is my recovery what it is?" : "Recovery is 81. Resting heart rate added 5 points and heart rate variability added 12 points."
+    },
+    "2026-05-31" : {
+      "How is my sleep?" : "You slept 6 h 49 min of the 7 h 45 min you needed. You are 1 h 27 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 73. That is 11 points above the four weeks before. You slept 7 h 34 min a night.",
+      "What suits today?" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
+      "Why is my recovery what it is?" : "Recovery is 28. Heart rate variability took 18 points off, resting heart rate took 9 points off, breathing rate took 3 points off and blood oxygen or skin temperature took 5 points off."
+    },
+    "2026-06-01" : {
+      "How is my sleep?" : "You slept 7 h 26 min of the 7 h 53 min you needed. You are 1 h 24 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 73. That is 9 points above the four weeks before. You slept 7 h 28 min a night.",
+      "What suits today?" : "Your HRV is 23 % above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
+      "Why is my recovery what it is?" : "Recovery is 84. Sleep added 2 points, resting heart rate added 5 points and heart rate variability added 14 points."
+    },
+    "2026-06-02" : {
+      "How is my sleep?" : "You slept 8 h 4 min of the 7 h 53 min you needed.",
+      "How was my week?" : "Your average recovery was 67. That is 3 points above the four weeks before. You slept 7 h 29 min a night.",
+      "What suits today?" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
+      "Why is my recovery what it is?" : "Recovery is 22. Heart rate variability took 20 points off, resting heart rate took 12 points off, breathing rate took 6 points off, sleep added 4 points and blood oxygen or skin temperature took 5 points off."
+    },
+    "2026-06-03" : {
+      "How is my sleep?" : "You slept 7 h 3 min of the 7 h 45 min you needed. You are 1 h 10 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 58. That is 7 points below the four weeks before. You slept 7 h 19 min a night.",
+      "What suits today?" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
+      "Why is my recovery what it is?" : "Recovery is 21. Heart rate variability took 19 points off, resting heart rate took 12 points off, breathing rate took 6 points off and blood oxygen or skin temperature took 5 points off."
+    },
+    "2026-06-04" : {
+      "How is my sleep?" : "You slept 7 h 53 min of the 7 h 50 min you needed.",
+      "How was my week?" : "Your average recovery was 55. That is 10 points below the four weeks before. You slept 7 h 25 min a night.",
+      "What suits today?" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 69. Resting heart rate added 3 points and sleep added 4 points."
+    },
+    "2026-06-05" : {
+      "How is my sleep?" : "You slept 8 h of the 7 h 44 min you needed.",
+      "How was my week?" : "Your average recovery was 52. That is 14 points below the four weeks before. You slept 7 h 29 min a night.",
+      "What suits today?" : "You got the sleep you needed. Resting heart rate is at your usual 57. A load of 33–51 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 58. Sleep added 4 points and blood oxygen or skin temperature took 7 points off."
+    },
+    "2026-06-06" : {
+      "How is my sleep?" : "You slept 7 h 2 min of the 7 h 38 min you needed.",
+      "How was my week?" : "Your average recovery was 48. That is 19 points below the four weeks before. You slept 7 h 28 min a night.",
+      "What suits today?" : "Your HRV is 17 % below usual. Resting heart rate is 2 bpm above usual. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 53. Heart rate variability took 8 points off and resting heart rate took 3 points off."
+    },
+    "2026-06-07" : {
+      "How is my sleep?" : "You slept 7 h 8 min of the 7 h 45 min you needed. You are 1 h 6 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 50. That is 16 points below the four weeks before. You slept 7 h 31 min a night.",
+      "What suits today?" : "Your HRV is 34 % below usual. Resting heart rate is 6 bpm above usual. A load of 23–41 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 40. Heart rate variability took 15 points off and resting heart rate took 8 points off."
+    },
+    "2026-06-08" : {
+      "How is my sleep?" : "You slept 8 h 9 min of the 7 h 49 min you needed.",
+      "How was my week?" : "Your average recovery was 48. That is 18 points below the four weeks before. You slept 7 h 37 min a night.",
+      "What suits today?" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 70. Resting heart rate added 4 points and sleep added 4 points."
+    },
+    "2026-06-09" : {
+      "How is my sleep?" : "You slept 7 h 27 min of the 7 h 41 min you needed.",
+      "How was my week?" : "Your average recovery was 54. That is 11 points below the four weeks before. You slept 7 h 32 min a night.",
+      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. A load of 36–54 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 64. Sleep added 3 points."
+    },
+    "2026-06-10" : {
+      "How is my sleep?" : "You slept 8 h 1 min of the 7 h 42 min you needed.",
+      "How was my week?" : "Your average recovery was 61. That is in line with the four weeks before. You slept 7 h 40 min a night.",
+      "What suits today?" : "Your HRV is 12 % above usual. You got the sleep you needed. A load of 40–58 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 73. Sleep added 4 points and heart rate variability added 5 points."
+    },
+    "2026-06-11" : {
+      "How is my sleep?" : "You slept 7 h 8 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 62. That is in line with the four weeks before. You slept 7 h 34 min a night.",
+      "What suits today?" : "Your HRV is 20 % above usual. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 75. Sleep added 2 points, resting heart rate added 3 points and heart rate variability added 8 points."
+    },
+    "2026-06-12" : {
+      "How is my sleep?" : "You slept 8 h 9 min of the 7 h 42 min you needed.",
+      "How was my week?" : "Your average recovery was 64. That is in line with the four weeks before. You slept 7 h 35 min a night.",
+      "What suits today?" : "Your HRV is 14 % above usual. You got the sleep you needed. A load of 40–58 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 71. Sleep added 4 points and heart rate variability added 5 points."
+    },
+    "2026-06-13" : {
+      "How is my sleep?" : "You slept 8 h 2 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 66. That is in line with the four weeks before. You slept 7 h 43 min a night.",
+      "What suits today?" : "You got the sleep you needed. Your HRV is 6 % above usual. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 70. Heart rate variability added 3 points and sleep added 4 points."
+    },
+    "2026-06-14" : {
+      "How is my sleep?" : "You slept 6 h 56 min of the 7 h 36 min you needed.",
+      "How was my week?" : "Your average recovery was 67. That is 4 points above the four weeks before. You slept 7 h 42 min a night.",
+      "What suits today?" : "Resting heart rate is 5 bpm above usual. Your HRV is 14 % below usual. You’re inside today’s range. You can stop here, or keep it easy.",
+      "Why is my recovery what it is?" : "Recovery is 49. Resting heart rate took 8 points off and heart rate variability took 6 points off."
+    },
+    "2026-06-15" : {
+      "How is my sleep?" : "You slept 7 h 4 min of the 7 h 44 min you needed. You are 1 h 6 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 68. That is in line with the four weeks before. You slept 7 h 32 min a night.",
+      "What suits today?" : "Your HRV is 11 % above usual. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
+      "Why is my recovery what it is?" : "Recovery is 71. Resting heart rate added 3 points and heart rate variability added 4 points."
+    },
+    "2026-06-16" : {
+      "How is my sleep?" : "You slept 7 h 4 min of the 7 h 49 min you needed. You are 1 h 28 min behind over the last days.",
+      "How was my week?" : "Your average recovery was 68. That is 3 points above the four weeks before. You slept 7 h 29 min a night.",
+      "What suits today?" : "Your HRV is 12 % above usual. You slept 7 h 4 min, 45 min short of your need. A load of 42–60 suits you today.",
+      "Why is my recovery what it is?" : "Recovery is 70. Heart rate variability added 5 points."
+    },
+    "2026-06-17" : {
+      "How is my sleep?" : "You slept 7 h 59 min of the 7 h 54 min you needed.",
+      "How was my week?" : "Your average recovery was 68. That is 3 points above the four weeks before. You slept 7 h 29 min a night.",
+      "What suits today?" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed. You’re inside today’s range. You can stop here, or keep it easy.",
+      "Why is my recovery what it is?" : "Recovery is 73. Heart rate variability added 3 points, sleep added 4 points and resting heart rate added 4 points."
+    }
+  },
+  "contexts" : {
+    "2026-04-19" : "DATE 2026-04-19\nFACTS\nrecovery: 63 of 100, medium, still learning what is normal, 0 nights so far\nsleep: 7 h 24 min of 7 h 36 min needed, 97 %\nload: 3 so far, range for today 41 to 59, state room\njournal: meditation, screens in bed\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-19 63 64 55 7h24min 3",
+    "2026-04-20" : "DATE 2026-04-20\nFACTS\nrecovery: 64 of 100, medium, yesterday 63, still learning what is normal, 0 nights so far\nsleep: 7 h 51 min of 7 h 38 min needed, 100 %\nbedtime: less regular than usual, 32 of 100\nload: 53 so far, range for today 41 to 59, state balanced\njournal: late caffeine, screens in bed\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-19 63 64 55 7h24min 3\n04-20 64 65 56 7h51min 53",
+    "2026-04-21" : "DATE 2026-04-21\nFACTS\nrecovery: 61 of 100, medium, yesterday 64, still learning what is normal, 0 nights so far\nsleep: 6 h 44 min of 7 h 36 min needed, 89 %\nload: 26 so far, range for today 40 to 58, state room\njournal: screens in bed, stress\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-19 63 64 55 7h24min 3\n04-20 64 65 56 7h51min 53\n04-21 61 59 57 6h44min 26",
+    "2026-04-22" : "DATE 2026-04-22\nFACTS\nrecovery: 83 of 100, high, yesterday 61, still learning what is normal, 3 nights so far\nsleep: 7 h 9 min of 7 h 46 min needed, 92 %\nsleepDebt: 1 h 11 min\nload: 27 so far, range for today 53 to 71, state room\njournal: meditation\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-19 63 64 55 7h24min 3\n04-20 64 65 56 7h51min 53\n04-21 61 59 57 6h44min 26\n04-22 83 65 53 7h9min 27",
+    "2026-04-23" : "DATE 2026-04-23\nFACTS\nrecovery: 87 of 100, high, yesterday 83, still learning what is normal, 4 nights so far\nsleep: 8 h 2 min of 7 h 50 min needed, 100 %\nload: 61 so far, range for today 55 to 73, state balanced\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-19 63 64 55 7h24min 3\n04-20 64 65 56 7h51min 53\n04-21 61 59 57 6h44min 26\n04-22 83 65 53 7h9min 27\n04-23 87 70 54 8h2min 61",
+    "2026-04-24" : "DATE 2026-04-24\nFACTS\nrecovery: 62 of 100, medium, yesterday 87\nrestingHR: 56 bpm, normal 55 bpm, lowers recovery by 4 points\nrespiratoryRate: 14.2 rpm, normal 14.4 rpm\nhrv: 65 ms, normal 64 ms, raises recovery by 2 points\nsleep: 7 h 8 min of 7 h 43 min needed, 92 %\nload: 4 so far, range for today 33 to 51, state room\njournal: late caffeine, meditation\njournalEffect: after late caffeine recovery was 4 points higher on average, 14 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-19 63 64 55 7h24min 3\n04-20 64 65 56 7h51min 53\n04-21 61 59 57 6h44min 26\n04-22 83 65 53 7h9min 27\n04-23 87 70 54 8h2min 61\n04-24 62 65 56 7h8min 4",
+    "2026-04-25" : "DATE 2026-04-25\nFACTS\nrecovery: 78 of 100, high, yesterday 62\nrespiratoryRate: 14.0 rpm, normal 14.4 rpm\nrestingHR: 55 bpm, normal 55 bpm\nhrv: 69 ms, normal 65 ms, raises recovery by 11 points\nsleep: 8 h 18 min of 7 h 47 min needed, 100 %\nload: 55 so far, range for today 34 to 52, state over\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-19 63 64 55 7h24min 3\n04-20 64 65 56 7h51min 53\n04-21 61 59 57 6h44min 26\n04-22 83 65 53 7h9min 27\n04-23 87 70 54 8h2min 61\n04-24 62 65 56 7h8min 4\n04-25 78 69 55 8h18min 55",
+    "2026-04-26" : "DATE 2026-04-26\nFACTS\nrecovery: 29 of 100, low, yesterday 78\nhrv: 44 ms, normal 65 ms, lowers recovery by 20 points\nrestingHR: 61 bpm, normal 55 bpm, lowers recovery by 12 points\nrespiratoryRate: 14.8 rpm, normal 14.3 rpm, lowers recovery by 3 points\nsleep: 7 h 16 min of 7 h 37 min needed, 95 %\nbedtime: less regular than usual, 46 of 100\nload: 3 so far, range for today 15 to 33, state room\njournal: alcohol\njournalEffect: after alcohol recovery was 23 points lower on average, 7 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-20 64 65 56 7h51min 53\n04-21 61 59 57 6h44min 26\n04-22 83 65 53 7h9min 27\n04-23 87 70 54 8h2min 61\n04-24 62 65 56 7h8min 4\n04-25 78 69 55 8h18min 55\n04-26 29 44 61 7h16min 3",
+    "2026-04-27" : "DATE 2026-04-27\nFACTS\nrecovery: 84 of 100, high, yesterday 29\nrespiratoryRate: 14.0 rpm, normal 14.4 rpm\nrestingHR: 53 bpm, normal 56 bpm, raises recovery by 7 points\nhrv: 76 ms, normal 62 ms, raises recovery by 13 points\nsleep: 7 h 8 min of 7 h 41 min needed, 93 %\nload: 60 so far, range for today 36 to 54, state over\njournal: late caffeine, meditation\njournalEffect: after late caffeine recovery was 4 points higher on average, 14 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-21 61 59 57 6h44min 26\n04-22 83 65 53 7h9min 27\n04-23 87 70 54 8h2min 61\n04-24 62 65 56 7h8min 4\n04-25 78 69 55 8h18min 55\n04-26 29 44 61 7h16min 3\n04-27 84 76 53 7h8min 60",
+    "2026-04-28" : "DATE 2026-04-28\nFACTS\nrecovery: 65 of 100, high, yesterday 84\nhrv: 62 ms, normal 63 ms, lowers recovery by 2 points\nrespiratoryRate: 14.1 rpm, normal 14.3 rpm\nrestingHR: 55 bpm, normal 56 bpm, raises recovery by 2 points\nsleep: 7 h 25 min of 7 h 46 min needed, 95 %\nload: 25 so far, range for today 32 to 50, state room\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-22 83 65 53 7h9min 27\n04-23 87 70 54 8h2min 61\n04-24 62 65 56 7h8min 4\n04-25 78 69 55 8h18min 55\n04-26 29 44 61 7h16min 3\n04-27 84 76 53 7h8min 60\n04-28 65 62 55 7h25min 25",
+    "2026-04-29" : "DATE 2026-04-29\nFACTS\nrecovery: 56 of 100, medium, yesterday 65\nhrv: 56 ms, normal 63 ms, lowers recovery by 9 points\nrespiratoryRate: 14.3 rpm, normal 14.3 rpm\nrestingHR: 55 bpm, normal 56 bpm\nsleep: 6 h 49 min of 7 h 47 min needed, 88 %\nsleepDebt: 1 h 32 min\nload: 26 so far, range for today 27 to 45, state room\njournal: stress\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-23 87 70 54 8h2min 61\n04-24 62 65 56 7h8min 4\n04-25 78 69 55 8h18min 55\n04-26 29 44 61 7h16min 3\n04-27 84 76 53 7h8min 60\n04-28 65 62 55 7h25min 25\n04-29 56 56 55 6h49min 26",
+    "2026-04-30" : "DATE 2026-04-30\nFACTS\nrecovery: 74 of 100, high, yesterday 56\nrespiratoryRate: 14.1 rpm, normal 14.3 rpm\nrestingHR: 55 bpm, normal 55 bpm\nhrv: 71 ms, normal 63 ms, raises recovery by 9 points\nsleep: 7 h 7 min of 7 h 54 min needed, 90 %\nsleepDebt: 1 h 48 min\nload: 60 so far, range for today 35 to 53, state over\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-24 62 65 56 7h8min 4\n04-25 78 69 55 8h18min 55\n04-26 29 44 61 7h16min 3\n04-27 84 76 53 7h8min 60\n04-28 65 62 55 7h25min 25\n04-29 56 56 55 6h49min 26\n04-30 74 71 55 7h7min 60",
+    "2026-05-01" : "DATE 2026-05-01\nFACTS\nrecovery: 60 of 100, medium, yesterday 74\nhrv: 61 ms, normal 63 ms, lowers recovery by 2 points\nrestingHR: 56 bpm, normal 55 bpm, lowers recovery by 2 points\nrespiratoryRate: 14.1 rpm, normal 14.3 rpm\nsleep: 7 h 32 min of 7 h 58 min needed, 95 %\nsleepDebt: 1 h 35 min\nload: 3 so far, range for today 31 to 49, state room\njournal: screens in bed\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-25 78 69 55 8h18min 55\n04-26 29 44 61 7h16min 3\n04-27 84 76 53 7h8min 60\n04-28 65 62 55 7h25min 25\n04-29 56 56 55 6h49min 26\n04-30 74 71 55 7h7min 60\n05-01 60 61 56 7h32min 3",
+    "2026-05-02" : "DATE 2026-05-02\nFACTS\nrecovery: 61 of 100, medium, yesterday 60\nrestingHR: 56 bpm, normal 55 bpm, lowers recovery by 2 points\nrespiratoryRate: 14.5 rpm, normal 14.3 rpm\nhrv: 64 ms, normal 63 ms\nsleep: 7 h 9 min of 7 h 55 min needed, 90 %\nsleepDebt: 1 h 48 min\nbedtime: less regular than usual, 43 of 100\nload: 59 so far, range for today 29 to 47, state over\njournal: stress\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-26 29 44 61 7h16min 3\n04-27 84 76 53 7h8min 60\n04-28 65 62 55 7h25min 25\n04-29 56 56 55 6h49min 26\n04-30 74 71 55 7h7min 60\n05-01 60 61 56 7h32min 3\n05-02 61 64 56 7h9min 59",
+    "2026-05-03" : "DATE 2026-05-03\nFACTS\nrecovery: 62 of 100, medium, yesterday 61\nhrv: 60 ms, normal 63 ms, lowers recovery by 4 points\nrespiratoryRate: 14.3 rpm, normal 14.3 rpm\nrestingHR: 55 bpm, normal 56 bpm, raises recovery by 2 points\nsleep: 7 h 27 min of 7 h 58 min needed, 94 %\nsleepDebt: 1 h 41 min\nload: 3 so far, range for today 32 to 50, state room\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-27 84 76 53 7h8min 60\n04-28 65 62 55 7h25min 25\n04-29 56 56 55 6h49min 26\n04-30 74 71 55 7h7min 60\n05-01 60 61 56 7h32min 3\n05-02 61 64 56 7h9min 59\n05-03 62 60 55 7h27min 3",
+    "2026-05-04" : "DATE 2026-05-04\nFACTS\nrecovery: 72 of 100, high, yesterday 62\nrestingHR: 56 bpm, normal 55 bpm, lowers recovery by 2 points\nrespiratoryRate: 14.4 rpm, normal 14.3 rpm\nhrv: 70 ms, normal 63 ms, raises recovery by 9 points\nsleep: 7 h 30 min of 7 h 56 min needed, 95 %\nsleepDebt: 1 h 32 min\nload: 58 so far, range for today 34 to 52, state over\njournal: late caffeine\njournalEffect: after late caffeine recovery was 4 points higher on average, 14 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-28 65 62 55 7h25min 25\n04-29 56 56 55 6h49min 26\n04-30 74 71 55 7h7min 60\n05-01 60 61 56 7h32min 3\n05-02 61 64 56 7h9min 59\n05-03 62 60 55 7h27min 3\n05-04 72 70 56 7h30min 58",
+    "2026-05-05" : "DATE 2026-05-05\nFACTS\nrecovery: 49 of 100, medium, yesterday 72\nhrv: 56 ms, normal 63 ms, lowers recovery by 10 points\nrestingHR: 57 bpm, normal 56 bpm, lowers recovery by 5 points\nrespiratoryRate: 14.3 rpm, normal 14.3 rpm\nsleep: 7 h 21 min of 7 h 54 min needed, 93 %\nsleepDebt: 1 h 33 min\nload: 31 so far, range for today 25 to 43, state balanced\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-29 56 56 55 6h49min 26\n04-30 74 71 55 7h7min 60\n05-01 60 61 56 7h32min 3\n05-02 61 64 56 7h9min 59\n05-03 62 60 55 7h27min 3\n05-04 72 70 56 7h30min 58\n05-05 49 56 57 7h21min 31",
+    "2026-05-06" : "DATE 2026-05-06\nFACTS\nrecovery: 62 of 100, medium, yesterday 49\nrestingHR: 57 bpm, normal 56 bpm, lowers recovery by 5 points\nrespiratoryRate: 14.1 rpm, normal 14.3 rpm\nhrv: 64 ms, normal 63 ms\nsleep: 8 h 2 min of 7 h 55 min needed, 100 %\nbedtime: less regular than usual, 55 of 100\nload: 29 so far, range for today 31 to 49, state room\njournal: screens in bed\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n04-30 74 71 55 7h7min 60\n05-01 60 61 56 7h32min 3\n05-02 61 64 56 7h9min 59\n05-03 62 60 55 7h27min 3\n05-04 72 70 56 7h30min 58\n05-05 49 56 57 7h21min 31\n05-06 62 64 57 8h2min 29",
+    "2026-05-07" : "DATE 2026-05-07\nFACTS\nrecovery: 57 of 100, medium, yesterday 62\nrestingHR: 58 bpm, normal 56 bpm, lowers recovery by 8 points\nrespiratoryRate: 14.6 rpm, normal 14.3 rpm, lowers recovery by 2 points\nhrv: 64 ms, normal 63 ms\nsleep: 8 h 2 min of 7 h 47 min needed, 100 %\nload: 62 so far, range for today 29 to 47, state over\njournal: late caffeine\njournalEffect: after late caffeine recovery was 4 points higher on average, 14 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-01 60 61 56 7h32min 3\n05-02 61 64 56 7h9min 59\n05-03 62 60 55 7h27min 3\n05-04 72 70 56 7h30min 58\n05-05 49 56 57 7h21min 31\n05-06 62 64 57 8h2min 29\n05-07 57 64 58 8h2min 62",
+    "2026-05-08" : "DATE 2026-05-08\nFACTS\nrecovery: 44 of 100, low, yesterday 57\nhrv: 54 ms, normal 63 ms, lowers recovery by 12 points\nrestingHR: 59 bpm, normal 56 bpm, lowers recovery by 9 points\nrespiratoryRate: 14.2 rpm, normal 14.3 rpm\nsleep: 8 h 21 min of 7 h 40 min needed, 100 %\nload: 3 so far, range for today 24 to 42, state room\njournal: meditation\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-02 61 64 56 7h9min 59\n05-03 62 60 55 7h27min 3\n05-04 72 70 56 7h30min 58\n05-05 49 56 57 7h21min 31\n05-06 62 64 57 8h2min 29\n05-07 57 64 58 8h2min 62\n05-08 44 54 59 8h21min 3",
+    "2026-05-09" : "DATE 2026-05-09\nFACTS\nrecovery: 38 of 100, low, yesterday 44\nhrv: 53 ms, normal 63 ms, lowers recovery by 13 points\nrestingHR: 62 bpm, normal 56 bpm, lowers recovery by 12 points\nrespiratoryRate: 14.8 rpm, normal 14.3 rpm, lowers recovery by 3 points\nsleep: 7 h 33 min of 7 h 36 min needed, 99 %\nbedtime: less regular than usual, 59 of 100\nload: 57 so far, range for today 19 to 37, state over\njournal: alcohol, screens in bed\njournalEffect: after alcohol recovery was 23 points lower on average, 7 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-03 62 60 55 7h27min 3\n05-04 72 70 56 7h30min 58\n05-05 49 56 57 7h21min 31\n05-06 62 64 57 8h2min 29\n05-07 57 64 58 8h2min 62\n05-08 44 54 59 8h21min 3\n05-09 38 53 62 7h33min 57",
+    "2026-05-10" : "DATE 2026-05-10\nFACTS\nrecovery: 30 of 100, low, yesterday 38\nhrv: 47 ms, normal 62 ms, lowers recovery by 17 points\nrestingHR: 64 bpm, normal 56 bpm, lowers recovery by 12 points\nsleep: 7 h 27 min of 7 h 37 min needed, 98 %\nload: 3 so far, range for today 16 to 34, state room\nrespiratoryRate: 15.3 rpm, outside the usual 13.5 to 15.1, lowers recovery by 6 points\njournal: alcohol, late caffeine\njournalEffect: after alcohol recovery was 23 points lower on average, 7 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-04 72 70 56 7h30min 58\n05-05 49 56 57 7h21min 31\n05-06 62 64 57 8h2min 29\n05-07 57 64 58 8h2min 62\n05-08 44 54 59 8h21min 3\n05-09 38 53 62 7h33min 57\n05-10 30 47 64 7h27min 3",
+    "2026-05-11" : "DATE 2026-05-11\nFACTS\nrecovery: 66 of 100, high, yesterday 30\nhrv: 58 ms, normal 61 ms, lowers recovery by 4 points\nrespiratoryRate: 14.4 rpm, normal 14.4 rpm\nrestingHR: 55 bpm, normal 57 bpm, raises recovery by 4 points\nsleep: 7 h 35 min of 7 h 38 min needed, 99 %\nload: 51 so far, range for today 33 to 51, state over\njournal: late caffeine, screens in bed\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-05 49 56 57 7h21min 31\n05-06 62 64 57 8h2min 29\n05-07 57 64 58 8h2min 62\n05-08 44 54 59 8h21min 3\n05-09 38 53 62 7h33min 57\n05-10 30 47 64 7h27min 3\n05-11 66 58 55 7h35min 51",
+    "2026-05-12" : "DATE 2026-05-12\nFACTS\nrecovery: 55 of 100, medium, yesterday 66\nhrv: 57 ms, normal 61 ms, lowers recovery by 6 points\nrestingHR: 58 bpm, normal 57 bpm, lowers recovery by 4 points\nrespiratoryRate: 14.6 rpm, normal 14.4 rpm\nsleep: 8 h 6 min of 7 h 38 min needed, 100 %\nload: 31 so far, range for today 28 to 46, state balanced\njournal: meditation\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-06 62 64 57 8h2min 29\n05-07 57 64 58 8h2min 62\n05-08 44 54 59 8h21min 3\n05-09 38 53 62 7h33min 57\n05-10 30 47 64 7h27min 3\n05-11 66 58 55 7h35min 51\n05-12 55 57 58 8h6min 31",
+    "2026-05-13" : "DATE 2026-05-13\nFACTS\nrecovery: 65 of 100, high, yesterday 55\nhrv: 57 ms, normal 61 ms, lowers recovery by 5 points\nrespiratoryRate: 14.0 rpm, normal 14.4 rpm\nrestingHR: 55 bpm, normal 57 bpm, raises recovery by 4 points\nsleep: 7 h 49 min of 7 h 36 min needed, 100 %\nload: 31 so far, range for today 33 to 51, state room\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-07 57 64 58 8h2min 62\n05-08 44 54 59 8h21min 3\n05-09 38 53 62 7h33min 57\n05-10 30 47 64 7h27min 3\n05-11 66 58 55 7h35min 51\n05-12 55 57 58 8h6min 31\n05-13 65 57 55 7h49min 31",
+    "2026-05-14" : "DATE 2026-05-14\nFACTS\nrecovery: 62 of 100, medium, yesterday 65\nrestingHR: 58 bpm, normal 57 bpm, lowers recovery by 4 points\nhrv: 61 ms, normal 61 ms\nrespiratoryRate: 14.2 rpm, normal 14.4 rpm\nsleep: 7 h 59 min of 7 h 36 min needed, 100 %\nload: 61 so far, range for today 32 to 50, state over\njournal: late caffeine\njournalEffect: after late caffeine recovery was 4 points higher on average, 14 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-08 44 54 59 8h21min 3\n05-09 38 53 62 7h33min 57\n05-10 30 47 64 7h27min 3\n05-11 66 58 55 7h35min 51\n05-12 55 57 58 8h6min 31\n05-13 65 57 55 7h49min 31\n05-14 62 61 58 7h59min 61",
+    "2026-05-15" : "DATE 2026-05-15\nFACTS\nrecovery: 57 of 100, medium, yesterday 62\nhrv: 58 ms, normal 61 ms, lowers recovery by 5 points\nrestingHR: 58 bpm, normal 57 bpm, lowers recovery by 4 points\nrespiratoryRate: 14.6 rpm, normal 14.4 rpm\nsleep: 7 h 57 min of 7 h 36 min needed, 100 %\nload: 4 so far, range for today 30 to 48, state room\njournal: meditation, screens in bed\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-09 38 53 62 7h33min 57\n05-10 30 47 64 7h27min 3\n05-11 66 58 55 7h35min 51\n05-12 55 57 58 8h6min 31\n05-13 65 57 55 7h49min 31\n05-14 62 61 58 7h59min 61\n05-15 57 58 58 7h57min 4",
+    "2026-05-16" : "DATE 2026-05-16\nFACTS\nrecovery: 76 of 100, high, yesterday 57\nrespiratoryRate: 14.6 rpm, normal 14.4 rpm\nrestingHR: 56 bpm, normal 57 bpm, raises recovery by 2 points\nhrv: 68 ms, normal 61 ms, raises recovery by 9 points\nsleep: 8 h 15 min of 7 h 36 min needed, 100 %\nload: 54 so far, range for today 38 to 56, state balanced\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-10 30 47 64 7h27min 3\n05-11 66 58 55 7h35min 51\n05-12 55 57 58 8h6min 31\n05-13 65 57 55 7h49min 31\n05-14 62 61 58 7h59min 61\n05-15 57 58 58 7h57min 4\n05-16 76 68 56 8h15min 54",
+    "2026-05-17" : "DATE 2026-05-17\nFACTS\nrecovery: 61 of 100, medium, yesterday 76\nhrv: 58 ms, normal 61 ms, lowers recovery by 4 points\nrestingHR: 57 bpm, normal 57 bpm\nrespiratoryRate: 14.2 rpm, normal 14.4 rpm\nsleep: 7 h 42 min of 7 h 36 min needed, 100 %\nload: 3 so far, range for today 32 to 50, state room\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-11 66 58 55 7h35min 51\n05-12 55 57 58 8h6min 31\n05-13 65 57 55 7h49min 31\n05-14 62 61 58 7h59min 61\n05-15 57 58 58 7h57min 4\n05-16 76 68 56 8h15min 54\n05-17 61 58 57 7h42min 3",
+    "2026-05-18" : "DATE 2026-05-18\nFACTS\nrecovery: 86 of 100, high, yesterday 61\nrespiratoryRate: 14.3 rpm, normal 14.4 rpm\nrestingHR: 54 bpm, normal 57 bpm, raises recovery by 7 points\nhrv: 72 ms, normal 61 ms, raises recovery by 13 points\nsleep: 7 h 43 min of 7 h 36 min needed, 100 %\nload: 55 so far, range for today 45 to 63, state balanced\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-12 55 57 58 8h6min 31\n05-13 65 57 55 7h49min 31\n05-14 62 61 58 7h59min 61\n05-15 57 58 58 7h57min 4\n05-16 76 68 56 8h15min 54\n05-17 61 58 57 7h42min 3\n05-18 86 72 54 7h43min 55",
+    "2026-05-19" : "DATE 2026-05-19\nFACTS\nrecovery: 81 of 100, high, yesterday 86\nrespiratoryRate: 14.6 rpm, normal 14.4 rpm\nrestingHR: 54 bpm, normal 57 bpm, raises recovery by 6 points\nhrv: 69 ms, normal 61 ms, raises recovery by 10 points\nsleep: 7 h 38 min of 7 h 36 min needed, 100 %\nload: 28 so far, range for today 42 to 60, state room\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-13 65 57 55 7h49min 31\n05-14 62 61 58 7h59min 61\n05-15 57 58 58 7h57min 4\n05-16 76 68 56 8h15min 54\n05-17 61 58 57 7h42min 3\n05-18 86 72 54 7h43min 55\n05-19 81 69 54 7h38min 28",
+    "2026-05-21" : "DATE 2026-05-21\nFACTS\nrecovery: 64 of 100, medium, yesterday 81\nrespiratoryRate: 14.6 rpm, normal 14.4 rpm\nhrv: 61 ms, normal 61 ms\nrestingHR: 56 bpm, normal 56 bpm\nsleep: 6 h 59 min of 7 h 36 min needed, 92 %\nload: 59 so far, range for today 34 to 52, state over\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-14 62 61 58 7h59min 61\n05-15 57 58 58 7h57min 4\n05-16 76 68 56 8h15min 54\n05-17 61 58 57 7h42min 3\n05-18 86 72 54 7h43min 55\n05-19 81 69 54 7h38min 28\n05-21 64 61 56 6h59min 59",
+    "2026-05-22" : "DATE 2026-05-22\nFACTS\nrecovery: 70 of 100, high, yesterday 64\nrespiratoryRate: 14.3 rpm, normal 14.4 rpm\nhrv: 62 ms, normal 61 ms\nrestingHR: 55 bpm, normal 56 bpm, raises recovery by 4 points\nsleep: 7 h 23 min of 7 h 43 min needed, 96 %\nload: 3 so far, range for today 38 to 56, state room\njournal: screens in bed\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-15 57 58 58 7h57min 4\n05-16 76 68 56 8h15min 54\n05-17 61 58 57 7h42min 3\n05-18 86 72 54 7h43min 55\n05-19 81 69 54 7h38min 28\n05-21 64 61 56 6h59min 59\n05-22 70 62 55 7h23min 3",
+    "2026-05-23" : "DATE 2026-05-23\nFACTS\nrecovery: 89 of 100, high, yesterday 70\nrespiratoryRate: 14.4 rpm, normal 14.4 rpm\nrestingHR: 53 bpm, normal 56 bpm, raises recovery by 8 points\nhrv: 76 ms, normal 61 ms, raises recovery by 15 points\nsleep: 7 h 59 min of 7 h 45 min needed, 100 %\nload: 54 so far, range for today 45 to 63, state balanced\njournal: late caffeine\njournalEffect: after late caffeine recovery was 4 points higher on average, 14 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-16 76 68 56 8h15min 54\n05-17 61 58 57 7h42min 3\n05-18 86 72 54 7h43min 55\n05-19 81 69 54 7h38min 28\n05-21 64 61 56 6h59min 59\n05-22 70 62 55 7h23min 3\n05-23 89 76 53 7h59min 54",
+    "2026-05-24" : "DATE 2026-05-24\nFACTS\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-17 61 58 57 7h42min 3\n05-18 86 72 54 7h43min 55\n05-19 81 69 54 7h38min 28\n05-21 64 61 56 6h59min 59\n05-22 70 62 55 7h23min 3\n05-23 89 76 53 7h59min 54\n05-24 - - - - 3",
+    "2026-05-25" : "DATE 2026-05-25\nFACTS\nrecovery: 85 of 100, high\nrespiratoryRate: 14.6 rpm, normal 14.4 rpm\nhrv: 69 ms, normal 62 ms, raises recovery by 9 points\nrestingHR: 51 bpm, normal 56 bpm, raises recovery by 10 points\nsleep: 8 h 12 min of 7 h 39 min needed, 100 %\nload: 62 so far, range for today 43 to 61, state over\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-18 86 72 54 7h43min 55\n05-19 81 69 54 7h38min 28\n05-21 64 61 56 6h59min 59\n05-22 70 62 55 7h23min 3\n05-23 89 76 53 7h59min 54\n05-24 - - - - 3\n05-25 85 69 51 8h12min 62",
+    "2026-05-26" : "DATE 2026-05-26\nFACTS\nrecovery: 68 of 100, high, yesterday 85\nrespiratoryRate: 14.4 rpm, normal 14.4 rpm\nrestingHR: 56 bpm, normal 56 bpm\nhrv: 63 ms, normal 62 ms\nsleep: 7 h 54 min of 7 h 36 min needed, 100 %\nload: 31 so far, range for today 37 to 55, state room\njournal: alcohol\njournalEffect: after alcohol recovery was 23 points lower on average, 7 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-19 81 69 54 7h38min 28\n05-21 64 61 56 6h59min 59\n05-22 70 62 55 7h23min 3\n05-23 89 76 53 7h59min 54\n05-24 - - - - 3\n05-25 85 69 51 8h12min 62\n05-26 68 63 56 7h54min 31",
+    "2026-05-27" : "DATE 2026-05-27\nFACTS\nrecovery: 84 of 100, high, yesterday 68\nrespiratoryRate: 14.0 rpm, normal 14.4 rpm\nrestingHR: 54 bpm, normal 56 bpm, raises recovery by 6 points\nhrv: 73 ms, normal 62 ms, raises recovery by 12 points\nsleep: 8 h 12 min of 7 h 36 min needed, 100 %\nload: 54 so far, range for today 44 to 62, state balanced\njournal: late caffeine\njournalEffect: after late caffeine recovery was 4 points higher on average, 14 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-21 64 61 56 6h59min 59\n05-22 70 62 55 7h23min 3\n05-23 89 76 53 7h59min 54\n05-24 - - - - 3\n05-25 85 69 51 8h12min 62\n05-26 68 63 56 7h54min 31\n05-27 84 73 54 8h12min 54",
+    "2026-05-28" : "DATE 2026-05-28\nFACTS\nrecovery: 87 of 100, high, yesterday 84\nrespiratoryRate: 14.2 rpm, normal 14.4 rpm\nrestingHR: 53 bpm, normal 56 bpm, raises recovery by 12 points\nsleep: 7 h 13 min of 7 h 36 min needed, 95 %\nload: 59 so far, range for today 47 to 65, state balanced\njournal: late caffeine, late meal\njournalEffect: after late caffeine recovery was 4 points higher on average, 14 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-22 70 62 55 7h23min 3\n05-23 89 76 53 7h59min 54\n05-24 - - - - 3\n05-25 85 69 51 8h12min 62\n05-26 68 63 56 7h54min 31\n05-27 84 73 54 8h12min 54\n05-28 87 - 53 7h13min 59",
+    "2026-05-29" : "DATE 2026-05-29\nFACTS\nrecovery: 80 of 100, high, yesterday 87\nrespiratoryRate: 14.6 rpm, normal 14.4 rpm\nrestingHR: 54 bpm, normal 56 bpm, raises recovery by 5 points\nhrv: 71 ms, normal 62 ms, raises recovery by 11 points\nsleep: 7 h 33 min of 7 h 41 min needed, 98 %\nload: 4 so far, range for today 45 to 63, state room\njournal: stress\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-23 89 76 53 7h59min 54\n05-24 - - - - 3\n05-25 85 69 51 8h12min 62\n05-26 68 63 56 7h54min 31\n05-27 84 73 54 8h12min 54\n05-28 87 - 53 7h13min 59\n05-29 80 71 54 7h33min 4",
+    "2026-05-30" : "DATE 2026-05-30\nFACTS\nrecovery: 81 of 100, high, yesterday 80\nrespiratoryRate: 14.3 rpm, normal 14.4 rpm\nrestingHR: 54 bpm, normal 56 bpm, raises recovery by 5 points\nhrv: 72 ms, normal 63 ms, raises recovery by 12 points\nsleep: 7 h 8 min of 7 h 41 min needed, 93 %\nbedtime: less regular than usual, 52 of 100\nload: 55 so far, range for today 43 to 61, state balanced\njournal: feeling unwell\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-24 - - - - 3\n05-25 85 69 51 8h12min 62\n05-26 68 63 56 7h54min 31\n05-27 84 73 54 8h12min 54\n05-28 87 - 53 7h13min 59\n05-29 80 71 54 7h33min 4\n05-30 81 72 54 7h8min 55",
+    "2026-05-31" : "DATE 2026-05-31\nFACTS\nrecovery: 28 of 100, low, yesterday 81\nhrv: 46 ms, normal 63 ms, lowers recovery by 18 points\nrestingHR: 60 bpm, normal 56 bpm, lowers recovery by 9 points\nrespiratoryRate: 14.9 rpm, normal 14.4 rpm, lowers recovery by 3 points\notherVitals: blood oxygen or skin temperature lowers recovery by 5 points\nsleep: 6 h 49 min of 7 h 45 min needed, 88 %\nsleepDebt: 1 h 27 min\nload: 3 so far, range for today 17 to 35, state room\nskinTemp: 34.4 °C, outside the usual 33.3 to 34.3\njournal: screens in bed\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-25 85 69 51 8h12min 62\n05-26 68 63 56 7h54min 31\n05-27 84 73 54 8h12min 54\n05-28 87 - 53 7h13min 59\n05-29 80 71 54 7h33min 4\n05-30 81 72 54 7h8min 55\n05-31 28 46 60 6h49min 3",
+    "2026-06-01" : "DATE 2026-06-01\nFACTS\nrecovery: 84 of 100, high, yesterday 28\nrespiratoryRate: 14.1 rpm, normal 14.4 rpm\nrestingHR: 54 bpm, normal 56 bpm, raises recovery by 5 points\nhrv: 76 ms, normal 62 ms, raises recovery by 14 points\nsleep: 7 h 26 min of 7 h 53 min needed, 94 %\nsleepDebt: 1 h 24 min\nload: 55 so far, range for today 44 to 62, state balanced\njournal: meditation, travel\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-26 68 63 56 7h54min 31\n05-27 84 73 54 8h12min 54\n05-28 87 - 53 7h13min 59\n05-29 80 71 54 7h33min 4\n05-30 81 72 54 7h8min 55\n05-31 28 46 60 6h49min 3\n06-01 84 76 54 7h26min 55",
+    "2026-06-02" : "DATE 2026-06-02\nFACTS\nrecovery: 22 of 100, low, yesterday 84\nhrv: 28 ms, normal 63 ms, lowers recovery by 20 points\nrestingHR: 68 bpm, normal 56 bpm, lowers recovery by 12 points\notherVitals: blood oxygen or skin temperature lowers recovery by 5 points\nsleep: 8 h 4 min of 7 h 53 min needed, 100 %\nload: 30 so far, range for today 14 to 32, state balanced\nrespiratoryRate: 17.2 rpm, outside the usual 13.6 to 15.2, lowers recovery by 6 points\nskinTemp: 35.1 °C, outside the usual 33.3 to 34.3\njournal: sauna\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-27 84 73 54 8h12min 54\n05-28 87 - 53 7h13min 59\n05-29 80 71 54 7h33min 4\n05-30 81 72 54 7h8min 55\n05-31 28 46 60 6h49min 3\n06-01 84 76 54 7h26min 55\n06-02 22 28 68 8h4min 30",
+    "2026-06-03" : "DATE 2026-06-03\nFACTS\nrecovery: 21 of 100, low, yesterday 22\nhrv: 28 ms, normal 61 ms, lowers recovery by 19 points\nrestingHR: 68 bpm, normal 57 bpm, lowers recovery by 12 points\notherVitals: blood oxygen or skin temperature lowers recovery by 5 points\nsleep: 7 h 3 min of 7 h 45 min needed, 91 %\nsleepDebt: 1 h 10 min\nload: 30 so far, range for today 12 to 30, state balanced\nrespiratoryRate: 17.2 rpm, outside the usual 13.6 to 15.5, lowers recovery by 6 points\nskinTemp: 35.1 °C, outside the usual 33.4 to 34.4\njournal: meditation, screens in bed\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-28 87 - 53 7h13min 59\n05-29 80 71 54 7h33min 4\n05-30 81 72 54 7h8min 55\n05-31 28 46 60 6h49min 3\n06-01 84 76 54 7h26min 55\n06-02 22 28 68 8h4min 30\n06-03 21 28 68 7h3min 30",
+    "2026-06-04" : "DATE 2026-06-04\nFACTS\nrecovery: 69 of 100, high, yesterday 21\nhrv: 58 ms, normal 59 ms\nrespiratoryRate: 14.6 rpm, normal 14.6 rpm\nrestingHR: 55 bpm, normal 57 bpm, raises recovery by 3 points\nsleep: 7 h 53 min of 7 h 50 min needed, 100 %\nload: 59 so far, range for today 37 to 55, state over\njournal: late caffeine\njournalEffect: after late caffeine recovery was 4 points higher on average, 14 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-29 80 71 54 7h33min 4\n05-30 81 72 54 7h8min 55\n05-31 28 46 60 6h49min 3\n06-01 84 76 54 7h26min 55\n06-02 22 28 68 8h4min 30\n06-03 21 28 68 7h3min 30\n06-04 69 58 55 7h53min 59",
+    "2026-06-05" : "DATE 2026-06-05\nFACTS\nrecovery: 58 of 100, medium, yesterday 69\nhrv: 58 ms, normal 59 ms\nrestingHR: 57 bpm, normal 57 bpm\nrespiratoryRate: 14.3 rpm, normal 14.6 rpm\notherVitals: blood oxygen or skin temperature lowers recovery by 7 points\nsleep: 8 h of 7 h 44 min needed, 100 %\nload: 3 so far, range for today 33 to 51, state room\njournal: meditation\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-30 81 72 54 7h8min 55\n05-31 28 46 60 6h49min 3\n06-01 84 76 54 7h26min 55\n06-02 22 28 68 8h4min 30\n06-03 21 28 68 7h3min 30\n06-04 69 58 55 7h53min 59\n06-05 58 58 57 8h 3",
+    "2026-06-06" : "DATE 2026-06-06\nFACTS\nrecovery: 53 of 100, medium, yesterday 58\nhrv: 49 ms, normal 59 ms, lowers recovery by 8 points\nrestingHR: 59 bpm, normal 57 bpm, lowers recovery by 3 points\nrespiratoryRate: 14.8 rpm, normal 14.6 rpm\nsleep: 7 h 2 min of 7 h 38 min needed, 92 %\nbedtime: less regular than usual, 45 of 100\nload: 55 so far, range for today 28 to 46, state over\njournal: alcohol, screens in bed\njournalEffect: after alcohol recovery was 23 points lower on average, 7 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n05-31 28 46 60 6h49min 3\n06-01 84 76 54 7h26min 55\n06-02 22 28 68 8h4min 30\n06-03 21 28 68 7h3min 30\n06-04 69 58 55 7h53min 59\n06-05 58 58 57 8h 3\n06-06 53 49 59 7h2min 55",
+    "2026-06-07" : "DATE 2026-06-07\nFACTS\nrecovery: 40 of 100, low, yesterday 53\nhrv: 39 ms, normal 58 ms, lowers recovery by 15 points\nrestingHR: 63 bpm, normal 57 bpm, lowers recovery by 8 points\nrespiratoryRate: 15.4 rpm, normal 14.6 rpm\nsleep: 7 h 8 min of 7 h 45 min needed, 92 %\nsleepDebt: 1 h 6 min\nload: 3 so far, range for today 23 to 41, state room\njournal: alcohol, late caffeine, screens in bed\njournalEffect: after alcohol recovery was 23 points lower on average, 7 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-01 84 76 54 7h26min 55\n06-02 22 28 68 8h4min 30\n06-03 21 28 68 7h3min 30\n06-04 69 58 55 7h53min 59\n06-05 58 58 57 8h 3\n06-06 53 49 59 7h2min 55\n06-07 40 39 63 7h8min 3",
+    "2026-06-08" : "DATE 2026-06-08\nFACTS\nrecovery: 70 of 100, high, yesterday 40\nrespiratoryRate: 14.1 rpm, normal 14.7 rpm\nrestingHR: 55 bpm, normal 57 bpm, raises recovery by 4 points\nsleep: 8 h 9 min of 7 h 49 min needed, 100 %\nload: 59 so far, range for today 36 to 54, state over\njournal: late meal, screens in bed\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-02 22 28 68 8h4min 30\n06-03 21 28 68 7h3min 30\n06-04 69 58 55 7h53min 59\n06-05 58 58 57 8h 3\n06-06 53 49 59 7h2min 55\n06-07 40 39 63 7h8min 3\n06-08 70 70 55 8h9min 59",
+    "2026-06-09" : "DATE 2026-06-09\nFACTS\nrecovery: 64 of 100, medium, yesterday 70\nrestingHR: 58 bpm, normal 57 bpm\nhrv: 57 ms, normal 57 ms\nrespiratoryRate: 14.3 rpm, normal 14.7 rpm\nsleep: 7 h 27 min of 7 h 41 min needed, 97 %\nload: 32 so far, range for today 36 to 54, state room\njournal: late caffeine, meditation, screens in bed, stress\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-03 21 28 68 7h3min 30\n06-04 69 58 55 7h53min 59\n06-05 58 58 57 8h 3\n06-06 53 49 59 7h2min 55\n06-07 40 39 63 7h8min 3\n06-08 70 70 55 8h9min 59\n06-09 64 57 58 7h27min 32",
+    "2026-06-10" : "DATE 2026-06-10\nFACTS\nrecovery: 73 of 100, high, yesterday 64\nrespiratoryRate: 14.1 rpm, normal 14.7 rpm\nrestingHR: 56 bpm, normal 57 bpm, raises recovery by 2 points\nhrv: 64 ms, normal 57 ms, raises recovery by 5 points\nsleep: 8 h 1 min of 7 h 42 min needed, 100 %\nload: 30 so far, range for today 40 to 58, state room\njournal: feeling unwell\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-04 69 58 55 7h53min 59\n06-05 58 58 57 8h 3\n06-06 53 49 59 7h2min 55\n06-07 40 39 63 7h8min 3\n06-08 70 70 55 8h9min 59\n06-09 64 57 58 7h27min 32\n06-10 73 64 56 8h1min 30",
+    "2026-06-11" : "DATE 2026-06-11\nFACTS\nrecovery: 75 of 100, high, yesterday 73\nrespiratoryRate: 14.4 rpm, normal 14.6 rpm\nrestingHR: 55 bpm, normal 57 bpm, raises recovery by 3 points\nhrv: 69 ms, normal 57 ms, raises recovery by 8 points\nsleep: 7 h 8 min of 7 h 36 min needed, 94 %\nload: 60 so far, range for today 41 to 59, state over\njournal: meditation, screens in bed\njournalEffect: after screens in bed recovery was 11 points lower on average, 16 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-05 58 58 57 8h 3\n06-06 53 49 59 7h2min 55\n06-07 40 39 63 7h8min 3\n06-08 70 70 55 8h9min 59\n06-09 64 57 58 7h27min 32\n06-10 73 64 56 8h1min 30\n06-11 75 69 55 7h8min 60",
+    "2026-06-12" : "DATE 2026-06-12\nFACTS\nrecovery: 71 of 100, high, yesterday 75\nrestingHR: 57 bpm, normal 57 bpm\nrespiratoryRate: 14.1 rpm, normal 14.6 rpm\nhrv: 66 ms, normal 58 ms, raises recovery by 5 points\nsleep: 8 h 9 min of 7 h 42 min needed, 100 %\nload: 3 so far, range for today 40 to 58, state room\njournal: travel\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-06 53 49 59 7h2min 55\n06-07 40 39 63 7h8min 3\n06-08 70 70 55 8h9min 59\n06-09 64 57 58 7h27min 32\n06-10 73 64 56 8h1min 30\n06-11 75 69 55 7h8min 60\n06-12 71 66 57 8h9min 3",
+    "2026-06-13" : "DATE 2026-06-13\nFACTS\nrecovery: 70 of 100, high, yesterday 71\nrespiratoryRate: 14.2 rpm, normal 14.6 rpm\nrestingHR: 56 bpm, normal 57 bpm\nhrv: 62 ms, normal 58 ms, raises recovery by 3 points\nsleep: 8 h 2 min of 7 h 36 min needed, 100 %\nload: 75 so far, range for today 37 to 55, state over\njournal: sauna\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-07 40 39 63 7h8min 3\n06-08 70 70 55 8h9min 59\n06-09 64 57 58 7h27min 32\n06-10 73 64 56 8h1min 30\n06-11 75 69 55 7h8min 60\n06-12 71 66 57 8h9min 3\n06-13 70 62 56 8h2min 75",
+    "2026-06-14" : "DATE 2026-06-14\nFACTS\nrecovery: 49 of 100, medium, yesterday 70\nrestingHR: 62 bpm, normal 57 bpm, lowers recovery by 8 points\nhrv: 50 ms, normal 59 ms, lowers recovery by 6 points\nrespiratoryRate: 14.8 rpm, normal 14.6 rpm\nsleep: 6 h 56 min of 7 h 36 min needed, 91 %\nload: 30 so far, range for today 29 to 47, state balanced\njournal: alcohol, meditation\njournalEffect: after alcohol recovery was 23 points lower on average, 7 days logged\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-08 70 70 55 8h9min 59\n06-09 64 57 58 7h27min 32\n06-10 73 64 56 8h1min 30\n06-11 75 69 55 7h8min 60\n06-12 71 66 57 8h9min 3\n06-13 70 62 56 8h2min 75\n06-14 49 50 62 6h56min 30",
+    "2026-06-15" : "DATE 2026-06-15\nFACTS\nrecovery: 71 of 100, high, yesterday 49\nrespiratoryRate: 14.4 rpm, normal 14.6 rpm\nrestingHR: 55 bpm, normal 57 bpm, raises recovery by 3 points\nhrv: 65 ms, normal 58 ms, raises recovery by 4 points\nsleep: 7 h 4 min of 7 h 44 min needed, 91 %\nsleepDebt: 1 h 6 min\nload: 73 so far, range for today 40 to 58, state over\nloadTrend: last 7 days 16 % above the last 28 days\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-09 64 57 58 7h27min 32\n06-10 73 64 56 8h1min 30\n06-11 75 69 55 7h8min 60\n06-12 71 66 57 8h9min 3\n06-13 70 62 56 8h2min 75\n06-14 49 50 62 6h56min 30\n06-15 71 65 55 7h4min 73",
+    "2026-06-16" : "DATE 2026-06-16\nFACTS\nrecovery: 70 of 100, high, yesterday 71\nrespiratoryRate: 14.1 rpm, normal 14.6 rpm\nrestingHR: 56 bpm, normal 57 bpm\nhrv: 66 ms, normal 59 ms, raises recovery by 5 points\nsleep: 7 h 4 min of 7 h 49 min needed, 90 %\nsleepDebt: 1 h 28 min\nload: 34 so far, range for today 42 to 60, state room\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-10 73 64 56 8h1min 30\n06-11 75 69 55 7h8min 60\n06-12 71 66 57 8h9min 3\n06-13 70 62 56 8h2min 75\n06-14 49 50 62 6h56min 30\n06-15 71 65 55 7h4min 73\n06-16 70 66 56 7h4min 34",
+    "2026-06-17" : "DATE 2026-06-17\nFACTS\nrecovery: 73 of 100, high, yesterday 70\nrespiratoryRate: 14.6 rpm, normal 14.6 rpm\nhrv: 63 ms, normal 59 ms, raises recovery by 3 points\nrestingHR: 54 bpm, normal 57 bpm, raises recovery by 4 points\nsleep: 7 h 59 min of 7 h 54 min needed, 100 %\nload: 54 so far, range for today 43 to 61, state balanced\nloadTrend: last 7 days 17 % above the last 28 days\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-11 75 69 55 7h8min 60\n06-12 71 66 57 8h9min 3\n06-13 70 62 56 8h2min 75\n06-14 49 50 62 6h56min 30\n06-15 71 65 55 7h4min 73\n06-16 70 66 56 7h4min 34\n06-17 73 63 54 7h59min 54"
+  },
+  "journal" : {
+    "2026-04-19" : [
+      "meditation",
+      "screens"
+    ],
+    "2026-04-20" : [
+      "lateCaffeine",
+      "screens"
+    ],
+    "2026-04-21" : [
+      "screens",
+      "stress"
+    ],
+    "2026-04-22" : [
+      "meditation"
+    ],
+    "2026-04-23" : [
+
+    ],
+    "2026-04-24" : [
+      "lateCaffeine",
+      "meditation"
+    ],
+    "2026-04-25" : [
+
+    ],
+    "2026-04-26" : [
+      "alcohol"
+    ],
+    "2026-04-27" : [
+      "lateCaffeine",
+      "meditation"
+    ],
+    "2026-04-28" : [
+
+    ],
+    "2026-04-29" : [
+      "stress"
+    ],
+    "2026-04-30" : [
+
+    ],
+    "2026-05-01" : [
+      "screens"
+    ],
+    "2026-05-02" : [
+      "stress"
+    ],
+    "2026-05-04" : [
+      "lateCaffeine"
+    ],
+    "2026-05-05" : [
+
+    ],
+    "2026-05-06" : [
+      "screens"
+    ],
+    "2026-05-07" : [
+      "lateCaffeine"
+    ],
+    "2026-05-08" : [
+      "meditation"
+    ],
+    "2026-05-09" : [
+      "alcohol",
+      "screens"
+    ],
+    "2026-05-10" : [
+      "alcohol",
+      "lateCaffeine"
+    ],
+    "2026-05-11" : [
+      "lateCaffeine",
+      "screens"
+    ],
+    "2026-05-12" : [
+      "meditation"
+    ],
+    "2026-05-13" : [
+
+    ],
+    "2026-05-14" : [
+      "lateCaffeine"
+    ],
+    "2026-05-15" : [
+      "meditation",
+      "screens"
+    ],
+    "2026-05-16" : [
+
+    ],
+    "2026-05-19" : [
+
+    ],
+    "2026-05-20" : [
+      "screens"
+    ],
+    "2026-05-21" : [
+
+    ],
+    "2026-05-22" : [
+      "screens"
+    ],
+    "2026-05-23" : [
+      "lateCaffeine"
+    ],
+    "2026-05-24" : [
+
+    ],
+    "2026-05-25" : [
+
+    ],
+    "2026-05-26" : [
+      "alcohol"
+    ],
+    "2026-05-27" : [
+      "lateCaffeine"
+    ],
+    "2026-05-28" : [
+      "lateCaffeine",
+      "lateMeal"
+    ],
+    "2026-05-29" : [
+      "stress"
+    ],
+    "2026-05-30" : [
+      "sick"
+    ],
+    "2026-05-31" : [
+      "screens"
+    ],
+    "2026-06-01" : [
+      "meditation",
+      "travel"
+    ],
+    "2026-06-02" : [
+      "sauna"
+    ],
+    "2026-06-03" : [
+      "meditation",
+      "screens"
+    ],
+    "2026-06-04" : [
+      "lateCaffeine"
+    ],
+    "2026-06-05" : [
+      "meditation"
+    ],
+    "2026-06-06" : [
+      "alcohol",
+      "screens"
+    ],
+    "2026-06-07" : [
+      "alcohol",
+      "lateCaffeine",
+      "screens"
+    ],
+    "2026-06-08" : [
+      "lateMeal",
+      "screens"
+    ],
+    "2026-06-09" : [
+      "lateCaffeine",
+      "meditation",
+      "screens",
+      "stress"
+    ],
+    "2026-06-10" : [
+      "sick"
+    ],
+    "2026-06-11" : [
+      "meditation",
+      "screens"
+    ],
+    "2026-06-12" : [
+      "travel"
+    ],
+    "2026-06-13" : [
+      "sauna"
+    ],
+    "2026-06-14" : [
+      "alcohol",
+      "meditation"
+    ],
+    "2026-06-15" : [
+
+    ]
+  },
+  "prompts" : {
+    "brief" : "Write two short sentences about what stands out this day. Do not say what to do.\n\nDATE 2026-06-17\nFACTS\nrecovery: 73 of 100, high, yesterday 70\nrespiratoryRate: 14.6 rpm, normal 14.6 rpm\nhrv: 63 ms, normal 59 ms, raises recovery by 3 points\nrestingHR: 54 bpm, normal 57 bpm, raises recovery by 4 points\nsleep: 7 h 59 min of 7 h 54 min needed, 100 %\nload: 54 so far, range for today 43 to 61, state balanced\nloadTrend: last 7 days 17 % above the last 28 days",
+    "correctNumbers" : "These numbers are not in the data: 12, 4.5. Answer again without them.",
+    "correctWords" : "Answer again without naming any illness, medicine or supplement.",
+    "handoff" : "What stands out?\n\nThese are my own numbers from a fitness tracker. Scores run from 0 to 100 and compare me with my last 30 nights. Please use only these numbers, do not diagnose, and keep it short.\n\nDATE 2026-06-17\nFACTS\nrecovery: 73 of 100, high, yesterday 70\nrespiratoryRate: 14.6 rpm, normal 14.6 rpm\nhrv: 63 ms, normal 59 ms, raises recovery by 3 points\nrestingHR: 54 bpm, normal 57 bpm, raises recovery by 4 points\nsleep: 7 h 59 min of 7 h 54 min needed, 100 %\nload: 54 so far, range for today 43 to 61, state balanced\nloadTrend: last 7 days 17 % above the last 28 days\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-11 75 69 55 7h8min 60\n06-12 71 66 57 8h9min 3\n06-13 70 62 56 8h2min 75\n06-14 49 50 62 6h56min 30\n06-15 71 65 55 7h4min 73\n06-16 70 66 56 7h4min 34\n06-17 73 63 54 7h59min 54",
+    "question" : "DATE 2026-06-17\nFACTS\nrecovery: 73 of 100, high, yesterday 70\nrespiratoryRate: 14.6 rpm, normal 14.6 rpm\nhrv: 63 ms, normal 59 ms, raises recovery by 3 points\nrestingHR: 54 bpm, normal 57 bpm, raises recovery by 4 points\nsleep: 7 h 59 min of 7 h 54 min needed, 100 %\nload: 54 so far, range for today 43 to 61, state balanced\nloadTrend: last 7 days 17 % above the last 28 days\nDAYS (date recovery hrv_ms resting_hr slept load)\n06-11 75 69 55 7h8min 60\n06-12 71 66 57 8h9min 3\n06-13 70 62 56 8h2min 75\n06-14 49 50 62 6h56min 30\n06-15 71 65 55 7h4min 73\n06-16 70 66 56 7h4min 34\n06-17 73 63 54 7h59min 54\n\nQUESTION\nIs 50 % enough? Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell me more. Tell m",
+    "system" : "You are an assistant in a fitness app who explains a person's sleep, recovery and training numbers in plain words.\n\nRules:\n- Use only the FACTS and DAYS you are given. Copy numbers exactly. Never calculate, estimate or add a number.\n- If the answer is not in the data, say that the app does not have it.\n- Say what stands out and one small thing to do. Two or three short sentences, no lists, no headings.\n- Speak to the person as \"you\". Be calm and kind. No praise, no alarm, no exclamation marks, no emoji.\n- Say \"may\" and \"often\" for causes. The data shows what changed, not why.\n- You are not a doctor. DO NOT name illnesses, medicines or supplements, and DO NOT say a value is dangerous or healthy. If the person feels unwell or asks about symptoms, tell them to talk to a doctor."
+  }
+}

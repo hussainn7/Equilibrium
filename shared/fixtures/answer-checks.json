@@ -1,0 +1,15 @@
+[
+  {"text": "Your HRV is 41, usually 58.0.", "sources": ["hrv: 41 ms, normal 58 ms"], "result": "ok"},
+  {"text": "Your HRV is 29 % lower.", "sources": ["hrv: 41 ms, normal 58 ms"], "result": "unknownNumbers", "found": ["29"]},
+  {"text": "You slept 5 h 12 min and breathed 14,5 times a minute.", "sources": ["sleep: 5 h 12 min", "respiratoryRate: 14.5 rpm"], "result": "ok"},
+  {"text": "Breathing was 14.4, not 99 or 14.5.", "sources": ["respiratoryRate: 14.5 rpm"], "result": "unknownNumbers", "found": ["14.4", "99"]},
+  {"text": "Over the last 7 days and 30 nights you stayed below 100.", "sources": [], "result": "ok"},
+  {"text": "The app does not have that.", "sources": [], "result": "ok"},
+  {"text": "Eight hours would suit you.", "sources": [], "result": "ok"},
+  {"text": "This may be sleep apnea.", "sources": [], "result": "medicalWording", "found": ["apnea"]},
+  {"text": "COVID or an Infection can do that.", "sources": [], "result": "medicalWording", "found": ["infection", "covid"]},
+  {"text": "You have a disorder, 12 of them.", "sources": [], "result": "medicalWording", "found": ["disorder", "you have a "]},
+  {"text": "A magnesium supplement may help.", "sources": [], "result": "medicalWording", "found": ["supplement"]},
+  {"text": "Please talk to a doctor if you feel unwell.", "sources": [], "result": "ok"},
+  {"text": " \n ", "sources": [], "result": "empty"}
+]
