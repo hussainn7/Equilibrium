@@ -12,6 +12,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.dp
 import com.hussainn7.equilibrium.R
 import com.hussainn7.equilibrium.ui.design.EngravedRule
@@ -47,7 +48,8 @@ fun LicencesPage() {
                 "AndroidX, Jetpack Compose and Health Connect, by the Android Open Source Project",
                 "Kotlin, coroutines and serialization, by JetBrains",
                 "Okio, by Square",
-                "ML Kit, by Google",
+                "Guava and parts of Firebase, by Google",
+                "ML Kit and Google Play services, by Google",
             )
         }
         RowSection {
@@ -67,10 +69,10 @@ fun LicencesPage() {
 @Composable
 private fun Licence(name: String, covers: String, @RawRes file: Int) {
     var isOpen by rememberSaveable { mutableStateOf(false) }
-    val context = LocalContext.current
+    val resources = LocalResources.current
     FoldingRow(name, covers, isOpen, { isOpen = !isOpen }) {
         val text by produceState("") {
-            value = withContext(Dispatchers.IO) { flowing(context.resources.openRawResource(file).use { it.readBytes().decodeToString() }) }
+            value = withContext(Dispatchers.IO) { flowing(resources.openRawResource(file).use { it.readBytes().decodeToString() }) }
         }
         Text(text, Role.AXIS, Modifier.padding(start = margin, end = margin, top = 6.dp, bottom = 24.dp), color = palette.ink2)
     }
