@@ -43,7 +43,7 @@ First sign in to the Google Health app once with the same Google account. Then:
    ```
 5. Under **Clients**, create a client of type **iOS**. The bundle ID is `com.hussainn7.equilibrium`, or your own if you build the app with a different one.
 6. Under **Audience**, press **Publish app**. You don't need to submit it for verification. If you skip this step, Google signs you out every 7 days.
-7. Copy the client ID into Equilibrium under **Settings › Data**.
+7. Copy the client ID into Equilibrium under **Settings › Where your data comes from**.
 
 Google will warn you that the app is unverified. That is your own project: choose **Advanced**, then continue.
 

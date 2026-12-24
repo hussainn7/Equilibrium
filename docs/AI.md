@@ -28,7 +28,7 @@ For Gemini, use a key from a project with billing. Google's terms say not to sen
 
 ## What a model gets to see
 
-A few finished sentences and one short line for each of the last seven days, about 250 tokens. Never raw heart rate, never your name, never your location. **Settings › AI › Show what is sent** shows the exact text.
+A few finished sentences and one short line for each of the last seven days, about 250 tokens. Never raw heart rate, never your name, never your location. **Settings › Who writes the words › Show what is sent** shows the exact text.
 
 The app asks once per company before anything is sent.
 
