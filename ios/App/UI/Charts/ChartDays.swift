@@ -28,7 +28,7 @@ struct ChartDays: Equatable {
 
     func name(_ day: String) -> String { Self.name(day, span: span, today: today) }
 
-    static func height(text: CGFloat) -> CGFloat { text + 14 }
+    static func height(text: CGFloat) -> CGFloat { 11 + text * 1.25 }
 
     func draw(_ ctx: GraphicsContext, _ frame: ChartFrame) {
         guard !days.isEmpty else { return }
