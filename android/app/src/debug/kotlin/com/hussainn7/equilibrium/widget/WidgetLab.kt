@@ -3,8 +3,14 @@ package com.hussainn7.equilibrium.widget
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.graphics.BitmapShader
+import android.graphics.Paint
+import android.graphics.Shader
 import android.util.SizeF
+import androidx.core.graphics.applyCanvas
+import androidx.core.graphics.createBitmap
 import com.hussainn7.equilibrium.core.data.DemoData
 import com.hussainn7.equilibrium.core.data.Snapshot
 import com.hussainn7.equilibrium.core.engine.BalanceState
@@ -26,6 +32,7 @@ import kotlin.concurrent.thread
  *
  * `-e state <name>` writes that snapshot for the widgets on the home screen.
  * `-e sheet <name>` draws every widget in many sizes into files/lab instead.
+ * `-e previews all` draws the pictures for the widget picker there; they are kept in res as WebP.
  */
 class WidgetLab : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -34,24 +41,53 @@ class WidgetLab : BroadcastReceiver() {
             if (snapshot == null) File(context.filesDir, Snapshot.FILE_NAME).delete() else snapshot.write(context.filesDir)
             redraw(context)
         }
-        intent.getStringExtra("sheet")?.let { state ->
-            val result = goAsync()
-            thread {
-                sheet(context, state)
-                result.finish()
-            }
+        intent.getStringExtra("sheet")?.let { state -> draw { sheet(context, state) } }
+        if (intent.hasExtra("previews")) draw { previews(context) }
+    }
+
+    private fun draw(pictures: () -> Unit) {
+        val result = goAsync()
+        thread {
+            pictures()
+            result.finish()
         }
     }
 
     private fun sheet(context: Context, state: String) {
-        val now = DayKey.date(DayKey.today())!!.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant()
-        val painter = WidgetPainter(context, Reading(snapshot(state, now), now, Clock.of(context)))
-        val directory = File(context.filesDir, "lab").apply { mkdirs() }
+        val now = today(LocalTime.of(9, 0))
+        val reading = Reading(snapshot(state, now), now, Clock.of(context))
+        val painter = WidgetPainter(context, reading)
         for ((kind, sizes) in sizes) for (size in sizes) for (palette in listOf(Palette.Light, Palette.Dark)) {
-            val face = kind.face(Reading(snapshot(state, now), now, Clock.of(context)), size)
             val name = "$state-${kind.name.lowercase()}-${size.width.toInt()}x${size.height.toInt()}-${if (palette.isDark) "dark" else "light"}.png"
-            File(directory, name).outputStream().use { painter.picture(face, size, palette).compress(Bitmap.CompressFormat.PNG, 100, it) }
+            painter.picture(kind.face(reading, size), size, palette).save(context, name)
         }
+    }
+
+    private fun previews(context: Context) {
+        val fine = context.createConfigurationContext(Configuration().apply { densityDpi = 560 })
+        val now = today(LocalTime.of(7, 14))
+        val reading = Reading(snapshot("morning", now), now, Clock.of(fine))
+        val painter = WidgetPainter(fine, reading)
+        val sizes = mapOf(
+            WidgetKind.BALANCE to SizeF(174f, 200f), WidgetKind.SLEEP to SizeF(174f, 200f), WidgetKind.BALANCE_WIDE to SizeF(366f, 200f),
+            WidgetKind.BALANCE_STRIP to SizeF(366f, 95f), WidgetKind.WEEK to SizeF(366f, 330f),
+        )
+        for ((kind, size) in sizes) for (palette in listOf(Palette.Light, Palette.Dark)) {
+            val name = "preview_${kind.name.lowercase()}-${if (palette.isDark) "dark" else "light"}.png"
+            painter.picture(kind.face(reading, size), size, palette).withRoundCorners(24 * 3.5f).save(context, name)
+        }
+    }
+
+    private fun today(time: LocalTime): Instant = DayKey.date(DayKey.today())!!.atTime(time).atZone(ZoneId.systemDefault()).toInstant()
+
+    private fun Bitmap.withRoundCorners(radius: Float): Bitmap = createBitmap(width, height).applyCanvas {
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { shader = BitmapShader(this@withRoundCorners, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) }
+        drawRoundRect(0f, 0f, width.toFloat(), height.toFloat(), radius, radius, paint)
+    }
+
+    private fun Bitmap.save(context: Context, name: String) {
+        val directory = File(context.filesDir, "lab").apply { mkdirs() }
+        File(directory, name).outputStream().use { compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     /** Small phones, the Pixel launcher, tablets, and what comes from resizing. */
