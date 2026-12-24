@@ -1,0 +1,22 @@
+name: Bug
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Please remove health data and keys from text and screenshots.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Phone and system version
+      placeholder: Pixel 9, Android 16
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Data source
+      options: [Demo, Apple Health, Health Connect, Google Health]
+    validations:
+      required: true
