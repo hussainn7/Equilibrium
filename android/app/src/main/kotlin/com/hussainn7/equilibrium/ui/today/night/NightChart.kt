@@ -64,7 +64,7 @@ fun NightChart(session: SleepSession, cursor: NightCursor, modifier: Modifier = 
     val bottom = BASELINE + names.maxOf { (stage, _) -> stage.lineLength } * SCALE + 1
 
     Column(modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = nightWords(session) }) {
-        Box(Modifier.fillMaxWidth().height(bottom.dp).clipToBounds()) {
+        Box(Modifier.fillMaxWidth().height(bottom.dp)) {
             Canvas(Modifier.fillMaxSize()) {
                 inDp { width, _ ->
                     for ((stage, name) in names) {
@@ -81,7 +81,7 @@ fun NightChart(session: SleepSession, cursor: NightCursor, modifier: Modifier = 
                 cursor.part = x?.let { (it / width).coerceIn(0f, 1f) }
             }
             NightRuler(
-                night, Modifier.padding(start = gutter.dp).growsIn(growth).then(scrubber), SCALE,
+                night, Modifier.padding(start = gutter.dp).clipToBounds().growsIn(growth).then(scrubber), SCALE,
                 growth = { growth.value }, cursor = { cursor.part },
             )
         }
