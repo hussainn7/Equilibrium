@@ -3,13 +3,13 @@ import Foundation
 /// The short words next to a number. Kept here so that screens, widgets and both
 /// platforms say the same thing.
 public enum Words {
-    /// "above usual", under Recovery on Today.
+    /// "within usual", under Recovery on Today. The usual is a range, not one number.
     public static func recovery(_ day: DaySummary, usual: ClosedRange<Double>?) -> String {
         guard let recovery = day.recovery else { return "no night yet" }
         if recovery.isCalibrating { return "first estimate" }
         guard let usual else { return "out of 100" }
         let score = Double(recovery.score)
-        return score > usual.upperBound ? "above usual" : (score < usual.lowerBound ? "below usual" : "as usual")
+        return score > usual.upperBound ? "above usual" : (score < usual.lowerBound ? "below usual" : "within usual")
     }
 
     /// "all you needed", under Sleep.

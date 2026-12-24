@@ -5,7 +5,7 @@ package com.hussainn7.equilibrium.core.engine
  * platforms say the same thing.
  */
 object Words {
-    /** "above usual", under Recovery on Today. */
+    /** "within usual", under Recovery on Today. The usual is a range, not one number. */
     fun recovery(day: DaySummary, usual: ClosedFloatingPointRange<Double>?): String {
         val recovery = day.recovery ?: return "no night yet"
         return when {
@@ -13,7 +13,7 @@ object Words {
             usual == null -> "out of 100"
             recovery.score > usual.endInclusive -> "above usual"
             recovery.score < usual.start -> "below usual"
-            else -> "as usual"
+            else -> "within usual"
         }
     }
 

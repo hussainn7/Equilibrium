@@ -634,7 +634,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 6 days"
@@ -770,7 +770,7 @@
       "load" : "in your range",
       "pastDay" : "In range",
       "pastLoad" : "in your range",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
       "week" : "Never over your range"
@@ -906,7 +906,7 @@
       "load" : "past your range",
       "pastDay" : "Over",
       "pastLoad" : "past your range",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 7 days"
@@ -976,7 +976,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 6 days"
@@ -1046,7 +1046,7 @@
       "load" : "in your range",
       "pastDay" : "In range",
       "pastLoad" : "in your range",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 6 days"
@@ -1186,7 +1186,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 6 days"
@@ -1538,7 +1538,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 6 days"
@@ -1608,7 +1608,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 6 days"
@@ -1678,7 +1678,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 6 days"
@@ -1748,7 +1748,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Never over your range"
@@ -1818,7 +1818,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Never over your range"
@@ -1958,7 +1958,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Never over your range"
@@ -2168,7 +2168,7 @@
       "load" : "past your range",
       "pastDay" : "Over",
       "pastLoad" : "past your range",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 6 days"
@@ -2238,7 +2238,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 5 days"
@@ -2511,7 +2511,7 @@
       "load" : "in your range",
       "pastDay" : "In range",
       "pastLoad" : "in your range",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 4 days"
@@ -3147,7 +3147,7 @@
       "load" : "past your range",
       "pastDay" : "Over",
       "pastLoad" : "past your range",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Over on 3 of 7 days"
@@ -3217,7 +3217,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "Blood oxygen below usual",
       "week" : "Over on 3 of 6 days"
@@ -3287,7 +3287,7 @@
       "load" : "past your range",
       "pastDay" : "Over",
       "pastLoad" : "past your range",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
       "week" : "Over on 4 of 7 days"
@@ -3427,7 +3427,7 @@
       "load" : "past your range",
       "pastDay" : "Over",
       "pastLoad" : "past your range",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All four usual",
       "week" : "Over on 5 of 7 days"
@@ -3497,7 +3497,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "above usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Over on 4 of 6 days"
@@ -3567,7 +3567,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "above usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Over on 3 of 6 days"
@@ -3637,7 +3637,7 @@
       "load" : "in your range",
       "pastDay" : "In range",
       "pastLoad" : "in your range",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
       "week" : "Over on 2 of 6 days"
@@ -3707,7 +3707,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Over on 2 of 6 days"
@@ -3777,7 +3777,7 @@
       "load" : "in your range",
       "pastDay" : "In range",
       "pastLoad" : "in your range",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Over on 1 of 6 days"
@@ -3917,7 +3917,7 @@
       "load" : "in your range",
       "pastDay" : "In range",
       "pastLoad" : "in your range",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
       "week" : "Never over your range"
@@ -3987,7 +3987,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "below usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "a little short",
       "vitals" : "All five usual",
       "week" : "Never over your range"
@@ -4057,7 +4057,7 @@
       "load" : "so far",
       "pastDay" : "Under",
       "pastLoad" : "above usual",
-      "recovery" : "as usual",
+      "recovery" : "within usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
       "week" : "Never over your range"
