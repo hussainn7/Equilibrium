@@ -307,16 +307,26 @@ final class Assistant {
     /// Written once per day and state, so opening the app again costs nothing.
     func explanation(for day: DaySummary, context: DailyContext) async -> String? {
         guard settings.writesBrief, isReady, let recovery = day.recovery, !recovery.isCalibrating else { return nil }
-        let key = [day.date, "\(recovery.score)", day.balance.state.rawValue, settings.choice.rawValue, context.hidesScores ? "words" : "scores"]
-            .joined(separator: "|")
-        if let text = written[key] { return text }
+        let key = [
+            day.date, "\(recovery.score)", day.balance.state.rawValue, settings.choice.rawValue,
+            settings.models[settings.choice.rawValue] ?? "", context.hidesScores ? "words" : "scores",
+        ].joined(separator: "|")
+        if let text = written[key] { return text.isEmpty ? nil : text }
         let before = erasures
-        guard let text = try? await generate([ChatMessage(.user, Prompts.brief(context))], sources: [context.rendered()], onText: { _ in }),
-              text.count < 320, erasures == before else { return nil }
+        var text = ""
+        do {
+            text = try await generate([ChatMessage(.user, Prompts.brief(context))], sources: [context.rendered()], onText: { _ in })
+        } catch AssistantError.unreliable {
+            // Remembered as empty, so that nobody pays for the same failure again.
+        } catch {
+            return nil
+        }
+        if text.count >= 320 { text = "" }
+        guard erasures == before else { return nil }
         written = written.filter { $0.key > DayKey.addDays(day.date, -3) }
         written[key] = text
         defaults.set(written, forKey: Self.writtenKey)
-        return text
+        return text.isEmpty ? nil : text
     }
 
     // MARK: Questions
