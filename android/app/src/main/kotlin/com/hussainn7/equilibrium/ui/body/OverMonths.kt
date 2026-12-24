@@ -175,7 +175,7 @@ private fun Titles(thenName: String?, columns: Columns) {
 @Composable
 private fun TableRow(row: BodyStory.Row, thenName: String?, columns: Columns, isOn: Boolean) {
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(GAP)) {
-        Box(Modifier.weight(1f).alignByBaseline()) { Name(row.value.label, isOn) }
+        Name(row.value.label, isOn, Modifier.weight(1f).alignByBaseline())
         if (thenName != null) {
             Text(
                 thenText(row), Role.ROW, Modifier.width(columns.then).alignByBaseline(), color = palette.ink2, align = TextAlign.End, maxLines = 1,
@@ -197,9 +197,11 @@ private fun StackedRow(row: BodyStory.Row, thenName: String?, isOn: Boolean) {
 
 /** The bold name keeps its room, so the columns never move. */
 @Composable
-private fun Name(text: String, isOn: Boolean) {
-    Text(text, Role.ROW, Modifier.alpha(0f), weight = 650)
-    Text(text, Role.ROW, weight = if (isOn) 650 else 500)
+private fun Name(text: String, isOn: Boolean, modifier: Modifier = Modifier) {
+    Box(modifier) {
+        Text(text, Role.ROW, Modifier.alpha(0f), weight = 650)
+        Text(text, Role.ROW, weight = if (isOn) 650 else 500)
+    }
 }
 
 private fun spoken(row: BodyStory.Row, thenName: String?): String {
@@ -207,4 +209,4 @@ private fun spoken(row: BodyStory.Row, thenName: String?): String {
     return "${row.value.label}, ${row.value.text(row.now)} now$then"
 }
 
-private val GAP = 16.dp
+private val GAP = 20.dp
