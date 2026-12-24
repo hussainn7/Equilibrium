@@ -200,7 +200,11 @@ final class AppModel {
         do {
             try await AppleHealthSource.requestAccess()
         } catch {
-            problem = AppProblem(message: "Apple Health didn’t open: \(error.localizedDescription)")
+            // Signing tools such as AltStore leave out the permission for Apple Health.
+            let isUnsigned = error.localizedDescription.contains("entitlement")
+            problem = AppProblem(message: isUnsigned
+                ? "This copy of the app was signed without Apple Health. Connect Google directly, or install the app with Xcode."
+                : "Apple Health didn’t open: \(error.localizedDescription)")
             return
         }
         await use(.appleHealth)

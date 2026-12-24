@@ -4,7 +4,8 @@ import Foundation
 enum AppGroup {
     /// Set in Config.xcconfig, so a fork only has to change it in one place.
     static let appID = Bundle.main.object(forInfoDictionaryKey: "EQAppID") as? String ?? "com.hussainn7.equilibrium"
-    static let id = "group.\(appID)"
+    /// AltStore and SideStore rename the group when they sign the app, and note the new name here.
+    static let id = (Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String])?.first ?? "group.\(appID)"
 
     /// Falls back to the app's own folder when the group is missing, which happens in
     /// builds signed without it. The app then works fully; only the widgets stay empty.

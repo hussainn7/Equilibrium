@@ -21,6 +21,14 @@ xcodegen generate
 
 Widgets, app group and background refresh all follow from that one app ID. Local.xcconfig is ignored by git.
 
+A free Apple ID is enough. The app then runs for 7 days before Xcode has to install it again; with a paid developer account it runs for a year.
+
+### Installing the .ipa instead
+
+Every [release](https://github.com/hussainn7/Equilibrium/releases) has an unsigned `Equilibrium.ipa` for tools that sign apps with your own Apple ID, such as [AltStore](https://altstore.io) or [SideStore](https://sidestore.io).
+
+One limit matters: these tools leave out the permission for Apple Health when they sign an app ([AltStore #1762](https://github.com/altstoreio/AltStore/pull/1762)). In a copy installed this way, the demo, the widgets and the [direct Google connection](FITBIT.md#iphone-add-hrv-and-skin-temperature) are the way to go. For Apple Health, install with Xcode.
+
 ### Tests
 
 ```sh
