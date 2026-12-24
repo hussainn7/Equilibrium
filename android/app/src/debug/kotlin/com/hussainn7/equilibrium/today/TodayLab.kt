@@ -53,6 +53,7 @@ class TodayLab : BroadcastReceiver() {
             return
         }
         wipe().join()
+        updateSettings { it.copy(onboarded = true) }.join()
         if (state == "empty") return
         if (state == "demo") {
             startDemo().join()
