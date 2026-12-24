@@ -46,7 +46,7 @@ internal fun NotesOverview() {
                 Role.REASON,
             )
         } else {
-            Effects(findings.effects, findings.usual.takeUnless { isLargeText })
+            Column { Effects(findings.effects, findings.usual.takeUnless { isLargeText }) }
         }
     }
     if (findings.waiting.isNotEmpty()) {
