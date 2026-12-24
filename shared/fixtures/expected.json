@@ -65,14 +65,14 @@
   "2026-04-20" : {
     "brief" : {
       "action" : "A load of 41–59 suits you today.",
-      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 2 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "consistency" : 31.9444,
     "debtMinutes" : 0,
     "eveningBrief" : {
       "action" : "A load of 41–59 suits you today.",
-      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 2 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "flagged" : [
@@ -83,7 +83,7 @@
     "needMinutes" : 458.4,
     "nextNeedMinutes" : 456,
     "pastBrief" : {
-      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 2 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "pulls" : {
@@ -129,14 +129,14 @@
   "2026-04-21" : {
     "brief" : {
       "action" : "A load of 40–58 suits you today.",
-      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 3 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "consistency" : 65.9722,
     "debtMinutes" : 52,
     "eveningBrief" : {
       "action" : "A load of 40–58 suits you today.",
-      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 3 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "flagged" : [
@@ -147,7 +147,7 @@
     "needMinutes" : 456,
     "nextNeedMinutes" : 466.4,
     "pastBrief" : {
-      "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 3 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "pulls" : {
@@ -193,14 +193,14 @@
   "2026-04-22" : {
     "brief" : {
       "action" : "A load of 53–71 suits you today.",
-      "detail" : "Night 3 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 4 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "consistency" : 67.963,
     "debtMinutes" : 71.2,
     "eveningBrief" : {
       "action" : "A load of 53–71 suits you today.",
-      "detail" : "Night 3 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 4 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "flagged" : [
@@ -211,7 +211,7 @@
     "needMinutes" : 466.4,
     "nextNeedMinutes" : 470.24,
     "pastBrief" : {
-      "detail" : "Night 3 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 4 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "pulls" : {
@@ -257,14 +257,14 @@
   "2026-04-23" : {
     "brief" : {
       "action" : "A load of 55–73 suits you today.",
-      "detail" : "Night 4 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 5 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "consistency" : 72.7778,
     "debtMinutes" : 34.52,
     "eveningBrief" : {
       "action" : "A load of 55–73 suits you today.",
-      "detail" : "Night 4 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 5 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "flagged" : [
@@ -275,7 +275,7 @@
     "needMinutes" : 470.24,
     "nextNeedMinutes" : 462.904,
     "pastBrief" : {
-      "detail" : "Night 4 of 5. Scores settle once there’s enough to compare with.",
+      "detail" : "Night 5 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "pulls" : {
@@ -1487,16 +1487,16 @@
   },
   "2026-05-11" : {
     "brief" : {
-      "action" : "You’re past today’s range. An early night will help most.",
+      "action" : "You’re inside today’s range. You can stop here, or keep it easy.",
       "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "consistency" : 82.5694,
     "debtMinutes" : 10.8175,
     "eveningBrief" : {
       "action" : "Sleep is what counts now. Aim for 7 h 40 min.",
       "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "flagged" : [
 
@@ -1507,7 +1507,7 @@
     "nextNeedMinutes" : 458.1635,
     "pastBrief" : {
       "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
-      "headline" : "A big day"
+      "headline" : "In balance"
     },
     "pulls" : {
       "hrv" : -0.0371,
@@ -1517,7 +1517,7 @@
     },
     "recovery" : 66,
     "sleepScore" : 99.2778,
-    "state" : "over",
+    "state" : "balanced",
     "targetHigh" : 50.6556,
     "targetLow" : 32.6556,
     "trend" : "steady",
@@ -1534,14 +1534,14 @@
     },
     "weekRatio" : 1.0775,
     "words" : {
-      "day" : "Over",
-      "load" : "past your range",
-      "pastDay" : "Over",
-      "pastLoad" : "past your range",
+      "day" : "In range",
+      "load" : "in your range",
+      "pastDay" : "In range",
+      "pastLoad" : "in your range",
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 7 days"
+      "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
       49.2256
@@ -1611,7 +1611,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
       27.9477
@@ -1681,7 +1681,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
       28.3469
@@ -1751,7 +1751,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 7 days"
+      "week" : "Over on 2 of 7 days"
     },
     "workoutLoads" : [
       58.8888
@@ -1821,7 +1821,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 3 of 6 days"
+      "week" : "Over on 2 of 6 days"
     },
     "workoutLoads" : [
 
@@ -1891,7 +1891,7 @@
       "recovery" : "above usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
       51.9695
@@ -1961,7 +1961,7 @@
       "recovery" : "as usual",
       "sleep" : "all you needed",
       "vitals" : "All five usual",
-      "week" : "Over on 2 of 6 days"
+      "week" : "Over on 1 of 6 days"
     },
     "workoutLoads" : [
 

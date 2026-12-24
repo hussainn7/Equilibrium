@@ -53,12 +53,13 @@ public enum BalanceEngine {
         let low = max(5, center - halfWidth)
         let high = min(95, center + halfWidth)
 
+        // Compared as they are shown: a load of 66 is inside a range of 66–84.
         let state: BalanceState
         if recovery == nil {
             state = .unknown
-        } else if load < low {
+        } else if load.rounded() < low.rounded() {
             state = .room
-        } else if load > high {
+        } else if load.rounded() > high.rounded() {
             state = .over
         } else {
             state = .balanced

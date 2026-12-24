@@ -48,6 +48,7 @@ public struct RecoveryResult: Sendable, Hashable {
     public let components: [RecoveryComponent]
     /// True until there are enough nights to know what is normal for you.
     public let isCalibrating: Bool
+    /// Nights measured so far, this one included.
     public let nightsOfData: Int
 
     public var zone: Zone { Zone(score: Double(score)) }
@@ -67,16 +68,18 @@ public enum RecoveryEngine {
     ) -> RecoveryResult? {
         guard today.hrv != nil || today.restingHR != nil else { return nil }
 
-        func baseline(_ value: (DayRecord) -> Double?) -> Baseline? {
-            Stats.baseline(Array(history.compactMap(value).suffix(historyLength)))
+        func earlier(_ value: (DayRecord) -> Double?) -> [Double] {
+            Array(history.compactMap(value).suffix(historyLength))
         }
-        let hrvBaseline = baseline { record in
+        let earlierHRV = earlier { record in
             guard record.hrvKind == today.hrvKind, let hrv = record.hrv, hrv > 0 else { return nil }
             return log(hrv)
         }
-        let rhrBaseline = baseline(\.restingHR)
-        let respBaseline = baseline(\.respiratoryRate)
-        let tempBaseline = baseline(\.skinTemp)
+        let earlierRHR = earlier(\.restingHR)
+        let hrvBaseline = Stats.baseline(earlierHRV)
+        let rhrBaseline = Stats.baseline(earlierRHR)
+        let respBaseline = Stats.baseline(earlier(\.respiratoryRate))
+        let tempBaseline = Stats.baseline(earlier(\.skinTemp))
 
         var raw: [(factor: RecoveryFactor, score: Double, value: Double, normal: Double?)] = []
 
@@ -116,13 +119,13 @@ public enum RecoveryEngine {
             score -= 5
         }
 
-        let nights = max(hrvBaseline?.count ?? 0, rhrBaseline?.count ?? 0)
+        let earlierNights = max(earlierHRV.count, earlierRHR.count)
         return RecoveryResult(
             date: today.date,
             score: Int(Stats.clamp(score, 1, 99).rounded()),
             components: components,
-            isCalibrating: nights < Baseline.reliableCount,
-            nightsOfData: nights
+            isCalibrating: earlierNights < Baseline.reliableCount,
+            nightsOfData: earlierNights + 1
         )
     }
 }

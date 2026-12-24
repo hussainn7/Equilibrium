@@ -14,7 +14,6 @@ import kotlinx.serialization.encodeToString
 import java.io.File
 import java.io.IOException
 import java.time.Instant
-import kotlin.math.max
 
 /**
  * The small file widgets read. The app writes it after every change; widgets never
@@ -95,7 +94,7 @@ data class Snapshot(
                 restingHR = day.record.restingHR,
                 steps = day.record.steps,
                 headline = brief.headline,
-                learningNight = day.recovery?.takeIf { it.isCalibrating }?.let { max(1, it.nightsOfData) },
+                learningNight = day.recovery?.takeIf { it.isCalibrating }?.nightsOfData,
                 night = if (night == null) null else day.record.mainSleep?.let(Night::of),
                 nextNeedMinutes = day.sleep?.nextNeedMinutes,
                 week = DayKey.last(7, today).map { key -> point(key, summaries[key]) },

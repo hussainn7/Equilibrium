@@ -18,8 +18,6 @@ struct BalanceWords {
         case .balanced: return "Inside \(range)"
         case .room, .unknown:
             if isToday, !isEvening { return "Room for more today" }
-            // On the first mark, as far as the numbers on the screen can tell.
-            if let load = VialReading(day).load, load.rounded() >= balance.targetLow.rounded() { return "At the edge of \(range)" }
             return balance.isAboveTypical ? "Just short of \(range)" : "An easy day"
         }
     }

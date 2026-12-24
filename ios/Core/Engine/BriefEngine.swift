@@ -27,7 +27,7 @@ public enum BriefEngine {
         if recovery.isCalibrating {
             return Brief(
                 headline: "Learning your usual",
-                detail: "Night \(max(1, recovery.nightsOfData)) of \(Baseline.reliableCount). Scores settle once there’s enough to compare with.",
+                detail: "Night \(recovery.nightsOfData) of \(Baseline.reliableCount). Scores settle once there’s enough to compare with.",
                 action: isToday ? range(day) : nil
             )
         }

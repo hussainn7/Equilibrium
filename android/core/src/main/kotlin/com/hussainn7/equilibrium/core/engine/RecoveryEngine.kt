@@ -53,6 +53,7 @@ data class RecoveryResult(
     val components: List<RecoveryComponent>,
     /** True until there are enough nights to know what is normal for you. */
     val isCalibrating: Boolean,
+    /** Nights measured so far, this one included. */
     val nightsOfData: Int,
 ) {
     val zone: Zone get() = Zone.of(score.toDouble())
@@ -73,15 +74,16 @@ object RecoveryEngine {
     fun compute(today: DayRecord, history: List<DayRecord>, sleepScore: Double?): RecoveryResult? {
         if (today.hrv == null && today.restingHR == null) return null
 
-        fun baseline(value: (DayRecord) -> Double?) =
-            Stats.baseline(history.mapNotNull(value).takeLast(HISTORY_LENGTH))
+        fun earlier(value: (DayRecord) -> Double?) = history.mapNotNull(value).takeLast(HISTORY_LENGTH)
 
-        val hrvBaseline = baseline { record ->
+        val earlierHRV = earlier { record ->
             record.hrv?.takeIf { record.hrvKind == today.hrvKind && it > 0 }?.let(::ln)
         }
-        val rhrBaseline = baseline { it.restingHR }
-        val respBaseline = baseline { it.respiratoryRate }
-        val tempBaseline = baseline { it.skinTemp }
+        val earlierRHR = earlier { it.restingHR }
+        val hrvBaseline = Stats.baseline(earlierHRV)
+        val rhrBaseline = Stats.baseline(earlierRHR)
+        val respBaseline = Stats.baseline(earlier { it.respiratoryRate })
+        val tempBaseline = Stats.baseline(earlier { it.skinTemp })
 
         val parts = buildList {
             today.hrv?.takeIf { it > 0 }?.let { hrv ->
@@ -117,13 +119,13 @@ object RecoveryEngine {
             score -= 5
         }
 
-        val nights = max(hrvBaseline?.count ?: 0, rhrBaseline?.count ?: 0)
+        val earlierNights = max(earlierHRV.size, earlierRHR.size)
         return RecoveryResult(
             date = today.date,
             score = score.coerceIn(1.0, 99.0).rounded().toInt(),
             components = components,
-            isCalibrating = nights < Baseline.RELIABLE_COUNT,
-            nightsOfData = nights,
+            isCalibrating = earlierNights < Baseline.RELIABLE_COUNT,
+            nightsOfData = earlierNights + 1,
         )
     }
 }

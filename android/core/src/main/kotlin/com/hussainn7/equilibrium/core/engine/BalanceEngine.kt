@@ -1,5 +1,6 @@
 package com.hussainn7.equilibrium.core.engine
 
+import com.hussainn7.equilibrium.core.model.rounded
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlin.math.max
@@ -69,10 +70,11 @@ object BalanceEngine {
         val low = max(5.0, center - HALF_WIDTH)
         val high = min(95.0, center + HALF_WIDTH)
 
+        // Compared as they are shown: a load of 66 is inside a range of 66–84.
         val state = when {
             recovery == null -> BalanceState.UNKNOWN
-            load < low -> BalanceState.ROOM
-            load > high -> BalanceState.OVER
+            load.rounded() < low.rounded() -> BalanceState.ROOM
+            load.rounded() > high.rounded() -> BalanceState.OVER
             else -> BalanceState.BALANCED
         }
 

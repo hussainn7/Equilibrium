@@ -71,7 +71,7 @@ public struct Snapshot: Codable, Hashable, Sendable {
         restingHR = day.record.restingHR
         steps = day.record.steps
         headline = brief.headline
-        learningNight = day.recovery.flatMap { $0.isCalibrating ? max(1, $0.nightsOfData) : nil }
+        learningNight = day.recovery.flatMap { $0.isCalibrating ? $0.nightsOfData : nil }
         self.night = night == nil ? nil : day.record.mainSleep.map { Night($0) }
         nextNeedMinutes = day.sleep?.nextNeedMinutes
         week = DayKey.last(7, endingAt: today).map { Point(date: $0, day: summaries[$0]) }

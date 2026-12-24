@@ -3,7 +3,6 @@ package com.hussainn7.equilibrium.core.engine
 import com.hussainn7.equilibrium.core.model.rounded
 import kotlinx.serialization.Serializable
 import kotlin.math.abs
-import kotlin.math.max
 
 /** The few words at the top of a day. Always available, with no model and no network. */
 @Serializable
@@ -27,7 +26,7 @@ object BriefEngine {
         if (recovery.isCalibrating) {
             return Brief(
                 headline = "Learning your usual",
-                detail = "Night ${max(1, recovery.nightsOfData)} of ${Baseline.RELIABLE_COUNT}. " +
+                detail = "Night ${recovery.nightsOfData} of ${Baseline.RELIABLE_COUNT}. " +
                     "Scores settle once there’s enough to compare with.",
                 action = if (isToday) range(day) else null,
             )
