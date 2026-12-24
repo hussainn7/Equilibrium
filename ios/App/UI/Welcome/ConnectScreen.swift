@@ -1,0 +1,151 @@
+import SwiftUI
+
+/// Connects one source, from the explanation to what was found. The same screen serves
+/// the first run and Settings.
+struct ConnectScreen: View {
+    let source: DataSource
+    /// The first run also asks for the age and offers the demo.
+    var isFirstRun = false
+    let finish: () -> Void
+
+    @Environment(AppModel.self) private var model
+    @State private var stage = Stage.steps
+    @State private var found = FoundData()
+    @State private var clientID = ""
+    /// Said under the steps, such as a cancelled sign-in.
+    @State private var remark: String?
+
+    enum Stage: Equatable { case steps, waiting, found, nothing, failed(String) }
+
+    var body: some View {
+        StepScreen(title: isFirstRun ? "" : name, showsBack: !model.isSyncing) {
+            VStack(alignment: .leading, spacing: 0) {
+                if model.isSyncing {
+                    reading
+                } else {
+                    switch stage {
+                    case .steps, .waiting: steps
+                    case .found: FoundScreen(found: found, source: source, asksAge: isFirstRun)
+                    case .nothing: NothingFound(source: source, finish: isFirstRun ? finish : nil)
+                    case .failed(let message): Opening("That didn’t work", message)
+                    }
+                }
+            }
+            .transition(.opacity)
+        } actions: {
+            actions
+        }
+        .animation(.easeOut(duration: 0.25), value: model.isSyncing)
+        .animation(.easeOut(duration: 0.25), value: stage)
+        .onAppear { clientID = model.settings.googleClientID }
+    }
+
+    private var name: String { source == .google ? "Google" : "Apple Health" }
+
+    // MARK: Parts
+
+    @ViewBuilder private var steps: some View {
+        if source == .google {
+            GoogleSteps(clientID: $clientID, remark: remark, submit: connect)
+        } else {
+            HealthSteps(remark: remark)
+        }
+    }
+
+    private var reading: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Opening("Reading your nights", "The first time goes back 90 days, which can take a minute. Everything is worked out and kept on this iPhone.")
+            SyncScale(progress: model.progress).padding(.horizontal, margin).padding(.top, 10)
+        }
+    }
+
+    @ViewBuilder private var actions: some View {
+        if model.isSyncing {
+            if isFirstRun { demo }
+        } else {
+            switch stage {
+            case .steps, .waiting:
+                Button(action: connect) {
+                    if stage == .waiting {
+                        HStack(spacing: 12) {
+                            WorkingMark(color: Palette.enamel)
+                            Text(source == .google ? "Waiting for Google" : "Waiting for Apple Health")
+                        }
+                    } else {
+                        Text(source == .google ? "Sign in with Google" : "Allow reading")
+                    }
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .disabled(stage == .waiting || (source == .google && clientID.isEmpty))
+                if isFirstRun { demo }
+            case .found:
+                Button(isFirstRun ? "Open Today" : "Done", action: finish).buttonStyle(PrimaryButtonStyle())
+            case .nothing, .failed:
+                Button("Try again", action: again).buttonStyle(PrimaryButtonStyle())
+                if isFirstRun { demo }
+            }
+        }
+    }
+
+    private var demo: some View { DemoButton(finish: finish) }
+
+    // MARK: Work
+
+    private func connect() {
+        remark = nil
+        if source == .google {
+            guard GoogleOAuthConfig(clientID: clientID).isValid else {
+                remark = AuthError.invalidClientID.localizedDescription
+                return
+            }
+            model.settings.googleClientID = clientID.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        stage = .waiting
+        run { source == .google ? await model.connectGoogle() : await model.connectAppleHealth() }
+    }
+
+    /// The sign-in may be fine and only the data missing, so look before asking again.
+    private func again() {
+        guard model.settings.source == source, model.problem?.fix != .reconnectGoogle else { return connect() }
+        run { await model.sync() }
+    }
+
+    private func run(_ work: @escaping () async -> Void) {
+        let before = model.lastSync
+        model.problem = nil
+        Task {
+            await work()
+            // The demo was picked while the sync was still running.
+            guard !model.isDemo else { return }
+            let problem = model.problem
+            found = await FoundData.count(model.days, log: model.syncLog, today: model.today)
+            if model.lastSync != before {
+                stage = found.present.isEmpty ? .nothing : .found
+            } else if let problem {
+                stage = .failed(problem.message)
+            } else {
+                stage = .steps
+                remark = "Nothing was connected. You can try again, or choose another way."
+            }
+        }
+    }
+}
+
+/// Always one tap away during the first run.
+struct DemoButton: View {
+    let finish: () -> Void
+    @Environment(AppModel.self) private var model
+    @State private var isStarting = false
+
+    var body: some View {
+        Button("Look around with demo data") {
+            isStarting = true
+            Task {
+                await model.startDemo()
+                finish()
+            }
+        }
+        .buttonStyle(QuietButtonStyle())
+        .disabled(isStarting)
+    }
+}

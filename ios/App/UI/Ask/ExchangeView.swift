@@ -1,0 +1,79 @@
+import SwiftUI
+
+/// One question and its answer, set like a paragraph with a heading. No bubbles.
+struct ExchangeView: View {
+    let exchange: Exchange
+    let retry: () -> Void
+
+    @State private var wasCopied = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(exchange.question).type(.section).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
+            if !exchange.answer.isEmpty {
+                Text(exchange.answer)
+                    .type(.reason)
+                    .foregroundStyle(Palette.ink)
+                    .textSelection(.enabled)
+                    .contentTransition(.opacity)
+            }
+            footer
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, margin)
+        .padding(.top, 22)
+        .padding(.bottom, 12)
+        .animation(.easeOut(duration: 0.25), value: exchange.answer)
+        .overlay(alignment: .bottom) { EngravedRule() }
+        .onChange(of: exchange.state) { _, state in
+            guard state == .done, exchange.source != nil else { return }
+            AccessibilityNotification.Announcement(exchange.answer).post()
+        }
+    }
+
+    @ViewBuilder private var footer: some View {
+        switch exchange.state {
+        case .writing:
+            HStack(spacing: 10) {
+                WorkingMark()
+                Text(exchange.answer.isEmpty ? "\(exchange.source ?? "") is reading your numbers" : "Writing")
+                    .type(.label).foregroundStyle(Palette.ink2)
+            }
+            .frame(minHeight: 44)
+            .accessibilityElement(children: .combine)
+        case .done:
+            line(source) {
+                Button(wasCopied ? "Copied" : "Copy", action: copy)
+                    .buttonStyle(QuietButtonStyle())
+                    .task(id: wasCopied) {
+                        try? await Task.sleep(for: .seconds(2))
+                        if !Task.isCancelled { wasCopied = false }
+                    }
+            }
+        case .failed(let message):
+            VStack(alignment: .leading, spacing: 2) {
+                if message == "Stopped." {
+                    Text("You stopped this answer.").type(.label).foregroundStyle(Palette.ink2)
+                } else {
+                    Notice(text: message)
+                }
+                Button("Try again", action: retry).buttonStyle(QuietButtonStyle())
+            }
+        }
+    }
+
+    private var source: String { exchange.source.map { "\($0), checked against your numbers" } ?? "By simple rules" }
+
+    private func line(_ text: String, @ViewBuilder action: () -> some View) -> some View {
+        HStack(spacing: 12) {
+            Text(text).type(.label).foregroundStyle(Palette.ink2)
+            Spacer(minLength: 0)
+            action()
+        }
+    }
+
+    private func copy() {
+        UIPasteboard.general.string = exchange.answer
+        wasCopied = true
+    }
+}
