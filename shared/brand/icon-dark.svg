@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="ic-liq" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8D850E"/><stop offset=".10" stop-color="#CFC72A"/><stop offset=".48" stop-color="#EBE450"/><stop offset=".88" stop-color="#D2CA2C"/><stop offset="1" stop-color="#857D0C"/></linearGradient>
+    <linearGradient id="ic-air" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FDFCD2" stop-opacity=".92"/><stop offset=".6" stop-color="#FFFFF4"/><stop offset="1" stop-color="#FFFFFA"/></linearGradient>
+    <filter id="ic-b" x="-20%" y="-150%" width="140%" height="400%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="ic-s" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#ic-liq)"/>
+  <path d="M-10,-10H224Q170,512 224,1034H-10ZM1034,-10H800Q854,512 800,1034H1034Z" fill="#18363F" opacity=".94"/>
+  <rect x="-80" y="846" width="1184" height="34" fill="#FFFDD0" opacity=".42" filter="url(#ic-b)"/>
+  <ellipse cx="512" cy="862" rx="196" ry="30" fill="#FFFFF2" filter="url(#ic-b)"/>
+  <ellipse cx="512" cy="546" rx="236" ry="160" fill="#2E2B02" opacity=".6" filter="url(#ic-s)"/>
+  <g transform="translate(512,486) scale(1.1)">
+    <path d="M-224,0C-224,-118 -134,-148 0,-148C134,-148 224,-118 224,0C224,118 134,148 0,148C-134,148 -224,118 -224,0Z" fill="url(#ic-air)" stroke="#0D1512" stroke-width="13"/>
+    <path d="M-196,30C-190,92 -112,122 0,122C112,122 190,92 196,30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+    <path d="M-150,-46Q-134,-88 -46,-93" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+  </g>
+  <path d="M224,-10Q170,512 224,1034M800,-10Q854,512 800,1034" fill="none" stroke="#0D1512" stroke-width="34"/>
+</svg>
