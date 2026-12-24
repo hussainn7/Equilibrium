@@ -33,4 +33,4 @@ internal val Workout.line: String get() = "$name at ${DayLabel.time(start)}, ${B
 
 /** Numbers stay on one line with their units: "13 %", "7 h 40 min". */
 internal val String.keepingUnits: String
-    get() = replace(Regex("""(\d) (%|h\b|min\b|bpm\b|ms\b)"""), "$1 $2").replace(Regex("""(\d h) (\d)"""), "$1 $2")
+    get() = replace(Regex("""(\d) (%|h\b|min\b|bpm\b|ms\b)"""), "$1\u00A0$2").replace(Regex("""(\d\u00A0h) (\d)"""), "$1\u00A0$2")
