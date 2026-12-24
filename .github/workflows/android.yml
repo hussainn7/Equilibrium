@@ -2,9 +2,9 @@ name: Android
 on:
   push:
     branches: [main]
-    paths: [android/**, shared/**, .github/workflows/android.yml]
+    paths: [android/**, shared/**, tools/mock-ai/**, .github/workflows/android.yml]
   pull_request:
-    paths: [android/**, shared/**, .github/workflows/android.yml]
+    paths: [android/**, shared/**, tools/mock-ai/**, .github/workflows/android.yml]
 permissions:
   contents: read
 concurrency:
@@ -21,5 +21,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :core:test :app:assembleDebug
+      - name: Test against the mock server and build
+        run: |
+          node ../tools/mock-ai/server.mjs > /tmp/ai.log &
+          sleep 1
+          MOCK_AI=http://127.0.0.1:8788 ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug
         working-directory: android
