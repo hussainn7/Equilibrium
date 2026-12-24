@@ -11,7 +11,7 @@ data class Brief(
     val headline: String,
     /** One or two sentences on why. */
     val detail: String,
-    /** What suits the rest of the day. Only for today. */
+    /** What to do with the rest of the day. Only for today. */
     val action: String? = null,
 )
 
@@ -129,10 +129,10 @@ object BriefEngine {
 
     private fun range(balance: BalanceResult, hidesScores: Boolean): String = when {
         !hidesScores ->
-            "A load of ${balance.targetLow.rounded().toInt()}–${balance.targetHigh.rounded().toInt()} suits you today."
-        balance.isRangeAboveTypical -> "More than a typical day suits you today."
-        balance.isRangeBelowTypical -> "Less than a typical day suits you today."
-        else -> "A typical day suits you today."
+            "Aim for a load of ${balance.targetLow.rounded().toInt()}–${balance.targetHigh.rounded().toInt()} today."
+        balance.isRangeAboveTypical -> "You can do more than on a typical day."
+        balance.isRangeBelowTypical -> "Do less than on a typical day."
+        else -> "Aim for a typical day."
     }
 
     private fun sleepGoal(day: DaySummary): String {

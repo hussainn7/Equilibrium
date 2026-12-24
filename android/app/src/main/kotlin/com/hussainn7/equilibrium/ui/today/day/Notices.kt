@@ -92,7 +92,7 @@ fun DemoNotice(modifier: Modifier = Modifier) {
     }
 }
 
-/** What suits the rest of the day, on its own because it is the one thing to do. */
+/** What to do with the rest of the day, on its own because it is the one thing to do. */
 @Composable
 fun ActionPart(text: String, modifier: Modifier = Modifier) {
     val end = text.indexOf(". ")
@@ -117,7 +117,7 @@ fun FirstSteps(modifier: Modifier = Modifier) {
             QuietButton("Look again", { repository.sync() })
             QuietButton("Your data", { navigator.open(Route.Setting(SettingsPage.Source)) })
         } else {
-            QuietButton("Use my own data", { navigator.open(Route.Setting(SettingsPage.Connect)) })
+            QuietButton("Connect my data", { navigator.open(Route.Setting(SettingsPage.Connect)) })
         }
     }
 }

@@ -32,7 +32,7 @@ class QuestionsTest {
     }
 
     @Test
-    fun `what suits a day is only asked while it lasts`() {
+    fun `how hard to go is only asked while the day lasts`() {
         for (topic in Sheet.Topic.entries) assertFalse(Question.TODAY in openQuestions(topic, isToday = false, emptyList()))
     }
 

@@ -75,7 +75,7 @@ import com.hussainn7.equilibrium.ui.today.day.rangeWord
 import java.time.ZoneId
 
 /**
- * Load against the range that suits the day: where it stands, where it came from, and how it
+ * Load against the range to aim for: where it stands, where it came from, and how it
  * fits the last weeks.
  */
 @Composable

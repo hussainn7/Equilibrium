@@ -34,7 +34,7 @@ class DayPage private constructor(
     /** Last night may still arrive. By the evening it won't. */
     val isWaiting: Boolean get() = isToday && !isEvening
 
-    /** What suits the rest of the day, unless it only repeats the range on the vial. */
+    /** What to do with the rest of the day, unless it only repeats the range on the vial. */
     val action: String?
         get() {
             val action = brief.action ?: return null

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Load against the range that suits the day: where it stands, where it came from, and how
+/// Load against the range to aim for: where it stands, where it came from, and how
 /// it fits the last weeks.
 struct BalanceScreen: View {
     let day: String

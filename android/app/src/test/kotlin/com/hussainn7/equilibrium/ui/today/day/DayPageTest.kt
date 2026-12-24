@@ -65,7 +65,7 @@ class DayPageTest {
     }
 
     @Test
-    fun `hidden scores leave no number in what suits today`() {
+    fun `hidden scores leave no number in what to aim for`() {
         fun action(hidesScores: Boolean) = DayPage.of(app(days(30), hidesScores = hidesScores), TODAY, hour = 9).brief.action!!
         assertTrue(action(hidesScores = false).any(Char::isDigit))
         assertTrue(action(hidesScores = true).none(Char::isDigit))

@@ -32,7 +32,7 @@ enum class LoadTrend {
 data class BalanceResult(
     val state: BalanceState,
     val load: Double,
-    /** The range of load that suits today, on the 0–100 scale. */
+    /** The range of load to aim for today, on the 0–100 scale. */
     val targetLow: Double,
     val targetHigh: Double,
     /** Average daily load over the last 28 days. */

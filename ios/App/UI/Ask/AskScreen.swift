@@ -135,7 +135,7 @@ struct AskScreen: View {
         }
         let asked = Set(exchanges.map(\.question))
         return order.filter { question in
-            // What suits a day is only worth asking while it lasts.
+            // How hard to go is only worth asking while the day lasts.
             !asked.contains(question.text) && (question != .today || day == model.today)
         }
     }

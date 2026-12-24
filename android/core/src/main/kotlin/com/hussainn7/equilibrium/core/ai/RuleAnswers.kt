@@ -13,7 +13,7 @@ import kotlin.math.abs
 object RuleAnswers {
     enum class Question(val text: String) {
         WHY_RECOVERY("Why is my recovery what it is?"),
-        TODAY("What suits today?"),
+        TODAY("How hard should I go today?"),
         SLEEP("How is my sleep?"),
         WEEK("How was my week?"),
     }

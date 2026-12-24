@@ -53,7 +53,7 @@ struct DemoNotice: View {
     }
 }
 
-/// What suits the rest of the day, on its own because it is the one thing to do.
+/// What to do with the rest of the day, on its own because it is the one thing to do.
 struct ActionPart: View {
     let text: String
 

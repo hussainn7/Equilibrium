@@ -79,7 +79,7 @@ struct DayPage {
         return brief
     }
 
-    /// What suits the rest of the day, unless it only repeats the range on the vial.
+    /// What to do with the rest of the day, unless it only repeats the range on the vial.
     var action: String? {
         guard let action = brief.action, let day, day.recovery?.isCalibrating == false else { return nil }
         if isEvening { return action }

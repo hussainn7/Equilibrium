@@ -1,13 +1,13 @@
 {
   "2026-04-19" : {
     "brief" : {
-      "action" : "A load of 41–59 suits you today.",
+      "action" : "Aim for a load of 41–59 today.",
       "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "debtMinutes" : 12,
     "eveningBrief" : {
-      "action" : "A load of 41–59 suits you today.",
+      "action" : "Aim for a load of 41–59 today.",
       "detail" : "Night 1 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
@@ -64,14 +64,14 @@
   },
   "2026-04-20" : {
     "brief" : {
-      "action" : "A load of 41–59 suits you today.",
+      "action" : "Aim for a load of 41–59 today.",
       "detail" : "Night 2 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "consistency" : 31.9444,
     "debtMinutes" : 0,
     "eveningBrief" : {
-      "action" : "A load of 41–59 suits you today.",
+      "action" : "Aim for a load of 41–59 today.",
       "detail" : "Night 2 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
@@ -128,14 +128,14 @@
   },
   "2026-04-21" : {
     "brief" : {
-      "action" : "A load of 40–58 suits you today.",
+      "action" : "Aim for a load of 40–58 today.",
       "detail" : "Night 3 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "consistency" : 65.9722,
     "debtMinutes" : 52,
     "eveningBrief" : {
-      "action" : "A load of 40–58 suits you today.",
+      "action" : "Aim for a load of 40–58 today.",
       "detail" : "Night 3 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
@@ -192,14 +192,14 @@
   },
   "2026-04-22" : {
     "brief" : {
-      "action" : "A load of 53–71 suits you today.",
+      "action" : "Aim for a load of 53–71 today.",
       "detail" : "Night 4 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "consistency" : 67.963,
     "debtMinutes" : 71.2,
     "eveningBrief" : {
-      "action" : "A load of 53–71 suits you today.",
+      "action" : "Aim for a load of 53–71 today.",
       "detail" : "Night 4 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
@@ -256,14 +256,14 @@
   },
   "2026-04-23" : {
     "brief" : {
-      "action" : "A load of 55–73 suits you today.",
+      "action" : "Aim for a load of 55–73 today.",
       "detail" : "Night 5 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
     "consistency" : 72.7778,
     "debtMinutes" : 34.52,
     "eveningBrief" : {
-      "action" : "A load of 55–73 suits you today.",
+      "action" : "Aim for a load of 55–73 today.",
       "detail" : "Night 5 of 5. Scores settle once there’s enough to compare with.",
       "headline" : "Learning your usual"
     },
@@ -320,7 +320,7 @@
   },
   "2026-04-24" : {
     "brief" : {
-      "action" : "A load of 56–74 suits you today.",
+      "action" : "Aim for a load of 56–74 today.",
       "detail" : "Your HRV is right where it usually is. You slept 7 h 8 min, 35 min short of your need.",
       "headline" : "A steady day"
     },
@@ -585,7 +585,7 @@
   },
   "2026-04-28" : {
     "brief" : {
-      "action" : "A load of 57–75 suits you today.",
+      "action" : "Aim for a load of 57–75 today.",
       "detail" : "You slept 7 h 25 min, 21 min short of your need. Resting heart rate is 1 bpm below usual.",
       "headline" : "Room to push"
     },
@@ -653,7 +653,7 @@
   },
   "2026-04-29" : {
     "brief" : {
-      "action" : "A load of 49–67 suits you today.",
+      "action" : "Aim for a load of 49–67 today.",
       "detail" : "Your HRV is 12% below usual. You slept 6 h 49 min, 58 min short of your need.",
       "headline" : "A steady day"
     },
@@ -789,7 +789,7 @@
   },
   "2026-05-01" : {
     "brief" : {
-      "action" : "A load of 54–72 suits you today.",
+      "action" : "Aim for a load of 54–72 today.",
       "detail" : "You slept 7 h 32 min, 26 min short of your need.",
       "headline" : "A steady day"
     },
@@ -925,7 +925,7 @@
   },
   "2026-05-03" : {
     "brief" : {
-      "action" : "A load of 55–73 suits you today.",
+      "action" : "Aim for a load of 55–73 today.",
       "detail" : "You slept 7 h 27 min, 31 min short of your need. Resting heart rate is 1 bpm below usual.",
       "headline" : "A steady day"
     },
@@ -1135,7 +1135,7 @@
   },
   "2026-05-06" : {
     "brief" : {
-      "action" : "A load of 55–73 suits you today.",
+      "action" : "Aim for a load of 55–73 today.",
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
       "headline" : "A steady day"
     },
@@ -1275,7 +1275,7 @@
   },
   "2026-05-08" : {
     "brief" : {
-      "action" : "A load of 42–60 suits you today.",
+      "action" : "Aim for a load of 42–60 today.",
       "detail" : "Your HRV is 14% below usual. Resting heart rate is 3 bpm above usual.",
       "headline" : "Ease off today"
     },
@@ -1345,7 +1345,7 @@
   },
   "2026-05-09" : {
     "brief" : {
-      "action" : "A load of 35–53 suits you today.",
+      "action" : "Aim for a load of 35–53 today.",
       "detail" : "Your HRV is 16% below usual. Resting heart rate is 6 bpm above usual.",
       "headline" : "Ease off today"
     },
@@ -1487,7 +1487,7 @@
   },
   "2026-05-11" : {
     "brief" : {
-      "action" : "A load of 52–70 suits you today.",
+      "action" : "Aim for a load of 52–70 today.",
       "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
       "headline" : "Room to push"
     },
@@ -1557,7 +1557,7 @@
   },
   "2026-05-12" : {
     "brief" : {
-      "action" : "A load of 43–61 suits you today.",
+      "action" : "Aim for a load of 43–61 today.",
       "detail" : "Your HRV is 7% below usual. Resting heart rate is 1 bpm above usual.",
       "headline" : "A steady day"
     },
@@ -1627,7 +1627,7 @@
   },
   "2026-05-13" : {
     "brief" : {
-      "action" : "A load of 48–66 suits you today.",
+      "action" : "Aim for a load of 48–66 today.",
       "detail" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed.",
       "headline" : "Room to push"
     },
@@ -1697,7 +1697,7 @@
   },
   "2026-05-14" : {
     "brief" : {
-      "action" : "A load of 44–62 suits you today.",
+      "action" : "Aim for a load of 44–62 today.",
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
       "headline" : "A steady day"
     },
@@ -1767,7 +1767,7 @@
   },
   "2026-05-15" : {
     "brief" : {
-      "action" : "A load of 40–58 suits you today.",
+      "action" : "Aim for a load of 40–58 today.",
       "detail" : "Your HRV is 5% below usual. Resting heart rate is 1 bpm above usual.",
       "headline" : "A steady day"
     },
@@ -1907,7 +1907,7 @@
   },
   "2026-05-17" : {
     "brief" : {
-      "action" : "A load of 43–61 suits you today.",
+      "action" : "Aim for a load of 43–61 today.",
       "detail" : "You got the sleep you needed.",
       "headline" : "A steady day"
     },
@@ -2047,7 +2047,7 @@
   },
   "2026-05-19" : {
     "brief" : {
-      "action" : "A load of 56–74 suits you today.",
+      "action" : "Aim for a load of 56–74 today.",
       "detail" : "Your HRV is 13% above usual. Resting heart rate is 3 bpm below usual.",
       "headline" : "Room to push"
     },
@@ -2187,7 +2187,7 @@
   },
   "2026-05-22" : {
     "brief" : {
-      "action" : "A load of 50–68 suits you today.",
+      "action" : "Aim for a load of 50–68 today.",
       "detail" : "Resting heart rate is 2 bpm below usual. You slept 7 h 23 min, 20 min short of your need.",
       "headline" : "Room to push"
     },
@@ -2669,7 +2669,7 @@
   },
   "2026-05-29" : {
     "brief" : {
-      "action" : "A load of 58–76 suits you today.",
+      "action" : "Aim for a load of 58–76 today.",
       "detail" : "Your HRV is 16% above usual. Resting heart rate is 2 bpm below usual.",
       "headline" : "Room to push"
     },
@@ -3166,7 +3166,7 @@
   },
   "2026-06-05" : {
     "brief" : {
-      "action" : "A load of 43–61 suits you today.",
+      "action" : "Aim for a load of 43–61 today.",
       "detail" : "You got the sleep you needed. Resting heart rate is at your usual 57.",
       "headline" : "A steady day"
     },
@@ -3306,7 +3306,7 @@
   },
   "2026-06-07" : {
     "brief" : {
-      "action" : "A load of 31–49 suits you today.",
+      "action" : "Aim for a load of 31–49 today.",
       "detail" : "Your HRV is 34% below usual. Resting heart rate is 6 bpm above usual.",
       "headline" : "Ease off today"
     },
@@ -3446,7 +3446,7 @@
   },
   "2026-06-09" : {
     "brief" : {
-      "action" : "A load of 51–69 suits you today.",
+      "action" : "Aim for a load of 51–69 today.",
       "detail" : "You got the sleep you needed. Your HRV is right where it usually is.",
       "headline" : "A steady day"
     },
@@ -3516,7 +3516,7 @@
   },
   "2026-06-10" : {
     "brief" : {
-      "action" : "A load of 59–77 suits you today.",
+      "action" : "Aim for a load of 59–77 today.",
       "detail" : "Your HRV is 12% above usual. You got the sleep you needed.",
       "headline" : "Room to push"
     },
@@ -3656,7 +3656,7 @@
   },
   "2026-06-12" : {
     "brief" : {
-      "action" : "A load of 63–81 suits you today.",
+      "action" : "Aim for a load of 63–81 today.",
       "detail" : "Your HRV is 14% above usual. You got the sleep you needed.",
       "headline" : "Room to push"
     },
@@ -3796,7 +3796,7 @@
   },
   "2026-06-14" : {
     "brief" : {
-      "action" : "A load of 47–65 suits you today.",
+      "action" : "Aim for a load of 47–65 today.",
       "detail" : "Resting heart rate is 5 bpm above usual. Your HRV is 14% below usual.",
       "headline" : "A steady day"
     },
@@ -3936,7 +3936,7 @@
   },
   "2026-06-16" : {
     "brief" : {
-      "action" : "A load of 65–83 suits you today.",
+      "action" : "Aim for a load of 65–83 today.",
       "detail" : "Your HRV is 12% above usual. You slept 7 h 4 min, 45 min short of your need.",
       "headline" : "Room to push"
     },
@@ -4006,7 +4006,7 @@
   },
   "2026-06-17" : {
     "brief" : {
-      "action" : "A load of 66–84 suits you today.",
+      "action" : "Aim for a load of 66–84 today.",
       "detail" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed.",
       "headline" : "Room to push"
     },

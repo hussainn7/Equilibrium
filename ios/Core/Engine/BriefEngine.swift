@@ -6,7 +6,7 @@ public struct Brief: Codable, Hashable, Sendable {
     public var headline: String
     /// One or two sentences on why.
     public var detail: String
-    /// What suits the rest of the day. Only for today.
+    /// What to do with the rest of the day. Only for today.
     public var action: String?
 
     public init(headline: String, detail: String, action: String? = nil) {
@@ -120,10 +120,10 @@ public enum BriefEngine {
 
     private static func range(_ balance: BalanceResult, hidesScores: Bool) -> String {
         guard hidesScores else {
-            return "A load of \(Int(balance.targetLow.rounded()))–\(Int(balance.targetHigh.rounded())) suits you today."
+            return "Aim for a load of \(Int(balance.targetLow.rounded()))–\(Int(balance.targetHigh.rounded())) today."
         }
-        if balance.isRangeAboveTypical { return "More than a typical day suits you today." }
-        return balance.isRangeBelowTypical ? "Less than a typical day suits you today." : "A typical day suits you today."
+        if balance.isRangeAboveTypical { return "You can do more than on a typical day." }
+        return balance.isRangeBelowTypical ? "Do less than on a typical day." : "Aim for a typical day."
     }
 
     private static func sleepGoal(_ day: DaySummary) -> String {

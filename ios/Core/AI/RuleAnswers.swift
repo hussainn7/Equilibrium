@@ -8,7 +8,7 @@ public enum RuleAnswers {
         public var text: String {
             switch self {
             case .whyRecovery: return "Why is my recovery what it is?"
-            case .today: return "What suits today?"
+            case .today: return "How hard should I go today?"
             case .sleep: return "How is my sleep?"
             case .week: return "How was my week?"
             }

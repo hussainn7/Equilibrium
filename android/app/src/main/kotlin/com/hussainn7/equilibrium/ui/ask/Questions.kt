@@ -27,7 +27,7 @@ internal fun openQuestions(topic: Sheet.Topic, isToday: Boolean, asked: List<Exc
         Sheet.Topic.LOAD -> listOf(Question.TODAY, Question.WEEK, Question.WHY_RECOVERY, Question.SLEEP)
         Sheet.Topic.TRENDS -> listOf(Question.WEEK, Question.WHY_RECOVERY, Question.SLEEP, Question.TODAY)
     }
-    // What suits a day is only worth asking while it lasts.
+    // How hard to go is only worth asking while the day lasts.
     return order.filter { question -> asked.none { it.question == question.text } && (question != Question.TODAY || isToday) }
 }
 

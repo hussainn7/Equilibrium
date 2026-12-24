@@ -18,7 +18,7 @@ public enum LoadTrend: String, Codable, Sendable {
 public struct BalanceResult: Sendable, Hashable {
     public let state: BalanceState
     public let load: Double
-    /// The range of load that suits today, on the 0–100 scale.
+    /// The range of load to aim for today, on the 0–100 scale.
     public let targetLow: Double
     public let targetHigh: Double
     /// Average daily load over the last 28 days.

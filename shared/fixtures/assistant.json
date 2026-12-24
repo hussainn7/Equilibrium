@@ -1,713 +1,713 @@
 {
   "answers" : {
     "2026-04-19" : {
+      "How hard should I go today?" : "Night 1 of 5. Scores settle once there’s enough to compare with. Aim for a load of 41–59 today.",
       "How is my sleep?" : "You slept 7 h 24 min of the 7 h 36 min you needed.",
       "How was my week?" : "There are not enough nights this week for a review.",
-      "What suits today?" : "Night 1 of 5. Scores settle once there’s enough to compare with. A load of 41–59 suits you today.",
       "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 1."
     },
     "2026-04-20" : {
+      "How hard should I go today?" : "Night 2 of 5. Scores settle once there’s enough to compare with. Aim for a load of 41–59 today.",
       "How is my sleep?" : "You slept 7 h 51 min of the 7 h 38 min you needed.",
       "How was my week?" : "There are not enough nights this week for a review.",
-      "What suits today?" : "Night 2 of 5. Scores settle once there’s enough to compare with. A load of 41–59 suits you today.",
       "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 2."
     },
     "2026-04-21" : {
+      "How hard should I go today?" : "Night 3 of 5. Scores settle once there’s enough to compare with. Aim for a load of 40–58 today.",
       "How is my sleep?" : "You slept 6 h 44 min of the 7 h 36 min you needed.",
       "How was my week?" : "There are not enough nights this week for a review.",
-      "What suits today?" : "Night 3 of 5. Scores settle once there’s enough to compare with. A load of 40–58 suits you today.",
       "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 3."
     },
     "2026-04-22" : {
+      "How hard should I go today?" : "Night 4 of 5. Scores settle once there’s enough to compare with. Aim for a load of 53–71 today.",
       "How is my sleep?" : "You slept 7 h 9 min of the 7 h 46 min you needed. You are 1 h 11 min behind over the last days.",
       "How was my week?" : "Your average recovery was 68. You slept 7 h 17 min a night.",
-      "What suits today?" : "Night 4 of 5. Scores settle once there’s enough to compare with. A load of 53–71 suits you today.",
       "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 4."
     },
     "2026-04-23" : {
+      "How hard should I go today?" : "Night 5 of 5. Scores settle once there’s enough to compare with. Aim for a load of 55–73 today.",
       "How is my sleep?" : "You slept 8 h 2 min of the 7 h 50 min you needed.",
       "How was my week?" : "Your average recovery was 72. You slept 7 h 26 min a night.",
-      "What suits today?" : "Night 5 of 5. Scores settle once there’s enough to compare with. A load of 55–73 suits you today.",
       "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 5."
     },
     "2026-04-24" : {
+      "How hard should I go today?" : "Your HRV is right where it usually is. You slept 7 h 8 min, 35 min short of your need. Aim for a load of 56–74 today.",
       "How is my sleep?" : "You slept 7 h 8 min of the 7 h 43 min you needed.",
       "How was my week?" : "Your average recovery was 70. You slept 7 h 23 min a night.",
-      "What suits today?" : "Your HRV is right where it usually is. You slept 7 h 8 min, 35 min short of your need. A load of 56–74 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 62. Resting heart rate took 4 points off and heart rate variability added 2 points."
     },
     "2026-04-25" : {
+      "How hard should I go today?" : "Your HRV is 6% above usual. You got the sleep you needed. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 8 h 18 min of the 7 h 47 min you needed.",
       "How was my week?" : "Your average recovery was 71. You slept 7 h 31 min a night.",
-      "What suits today?" : "Your HRV is 6% above usual. You got the sleep you needed. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 78. Sleep added 4 points and heart rate variability added 11 points."
     },
     "2026-04-26" : {
+      "How hard should I go today?" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "How is my sleep?" : "You slept 7 h 16 min of the 7 h 37 min you needed.",
       "How was my week?" : "Your average recovery was 66. You slept 7 h 30 min a night.",
-      "What suits today?" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "Why is my recovery what it is?" : "Recovery is 29. Heart rate variability took 20 points off, resting heart rate took 12 points off, breathing rate took 3 points off and sleep added 3 points."
     },
     "2026-04-27" : {
+      "How hard should I go today?" : "Your HRV is 22% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 8 min of the 7 h 41 min you needed.",
       "How was my week?" : "Your average recovery was 69. You slept 7 h 24 min a night.",
-      "What suits today?" : "Your HRV is 22% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 84. Resting heart rate added 7 points and heart rate variability added 13 points."
     },
     "2026-04-28" : {
+      "How hard should I go today?" : "You slept 7 h 25 min, 21 min short of your need. Resting heart rate is 1 bpm below usual. Aim for a load of 57–75 today.",
       "How is my sleep?" : "You slept 7 h 25 min of the 7 h 46 min you needed.",
       "How was my week?" : "Your average recovery was 70. You slept 7 h 29 min a night.",
-      "What suits today?" : "You slept 7 h 25 min, 21 min short of your need. Resting heart rate is 1 bpm below usual. A load of 57–75 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 65. Sleep added 3 points."
     },
     "2026-04-29" : {
+      "How hard should I go today?" : "Your HRV is 12% below usual. You slept 6 h 49 min, 58 min short of your need. Aim for a load of 49–67 today.",
       "How is my sleep?" : "You slept 6 h 49 min of the 7 h 47 min you needed. You are 1 h 32 min behind over the last days.",
       "How was my week?" : "Your average recovery was 66. You slept 7 h 27 min a night.",
-      "What suits today?" : "Your HRV is 12% below usual. You slept 6 h 49 min, 58 min short of your need. A load of 49–67 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 56. Heart rate variability took 9 points off."
     },
     "2026-04-30" : {
+      "How hard should I go today?" : "Your HRV is 14% above usual. Resting heart rate is at your usual 55. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 7 min of the 7 h 54 min you needed. You are 1 h 48 min behind over the last days.",
       "How was my week?" : "Your average recovery was 64. You slept 7 h 19 min a night.",
-      "What suits today?" : "Your HRV is 14% above usual. Resting heart rate is at your usual 55. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 74. Heart rate variability added 9 points."
     },
     "2026-05-01" : {
+      "How hard should I go today?" : "You slept 7 h 32 min, 26 min short of your need. Aim for a load of 54–72 today.",
       "How is my sleep?" : "You slept 7 h 32 min of the 7 h 58 min you needed. You are 1 h 35 min behind over the last days.",
       "How was my week?" : "Your average recovery was 64. You slept 7 h 22 min a night.",
-      "What suits today?" : "You slept 7 h 32 min, 26 min short of your need. A load of 54–72 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 60. Heart rate variability took 2 points off and sleep added 2 points."
     },
     "2026-05-02" : {
+      "How hard should I go today?" : "You slept 7 h 9 min, 46 min short of your need. Your HRV is right where it usually is. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 7 h 9 min of the 7 h 55 min you needed. You are 1 h 48 min behind over the last days.",
       "How was my week?" : "Your average recovery was 61. You slept 7 h 12 min a night.",
-      "What suits today?" : "You slept 7 h 9 min, 46 min short of your need. Your HRV is right where it usually is. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is 61. Everything is close to your usual."
     },
     "2026-05-03" : {
+      "How hard should I go today?" : "You slept 7 h 27 min, 31 min short of your need. Resting heart rate is 1 bpm below usual. Aim for a load of 55–73 today.",
       "How is my sleep?" : "You slept 7 h 27 min of the 7 h 58 min you needed. You are 1 h 41 min behind over the last days.",
       "How was my week?" : "Your average recovery was 66. You slept 7 h 14 min a night.",
-      "What suits today?" : "You slept 7 h 27 min, 31 min short of your need. Resting heart rate is 1 bpm below usual. A load of 55–73 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 62. Heart rate variability took 4 points off and sleep added 2 points."
     },
     "2026-05-04" : {
+      "How hard should I go today?" : "Your HRV is 12% above usual. You slept 7 h 30 min, 26 min short of your need. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 30 min of the 7 h 56 min you needed. You are 1 h 32 min behind over the last days.",
       "How was my week?" : "Your average recovery was 64. You slept 7 h 17 min a night.",
-      "What suits today?" : "Your HRV is 12% above usual. You slept 7 h 30 min, 26 min short of your need. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 72. Sleep added 2 points and heart rate variability added 9 points."
     },
     "2026-05-05" : {
+      "How hard should I go today?" : "Your HRV is 12% below usual. Resting heart rate is 2 bpm above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 21 min of the 7 h 54 min you needed. You are 1 h 33 min behind over the last days.",
       "How was my week?" : "Your average recovery was 62. You slept 7 h 16 min a night.",
-      "What suits today?" : "Your HRV is 12% below usual. Resting heart rate is 2 bpm above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 49. Heart rate variability took 10 points off and resting heart rate took 5 points off."
     },
     "2026-05-06" : {
+      "How hard should I go today?" : "You got the sleep you needed. Your HRV is right where it usually is. Aim for a load of 55–73 today.",
       "How is my sleep?" : "You slept 8 h 2 min of the 7 h 55 min you needed.",
       "How was my week?" : "Your average recovery was 63. You slept 7 h 27 min a night.",
-      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. A load of 55–73 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 62. Resting heart rate took 5 points off and sleep added 4 points."
     },
     "2026-05-07" : {
+      "How hard should I go today?" : "Resting heart rate is 2 bpm above usual. Your HRV is right where it usually is. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 8 h 2 min of the 7 h 47 min you needed.",
       "How was my week?" : "Your average recovery was 60. You slept 7 h 35 min a night.",
-      "What suits today?" : "Resting heart rate is 2 bpm above usual. Your HRV is right where it usually is. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is 57. Resting heart rate took 8 points off and sleep added 4 points."
     },
     "2026-05-08" : {
+      "How hard should I go today?" : "Your HRV is 14% below usual. Resting heart rate is 3 bpm above usual. Aim for a load of 42–60 today.",
       "How is my sleep?" : "You slept 8 h 21 min of the 7 h 40 min you needed.",
       "How was my week?" : "Your average recovery was 58. You slept 7 h 42 min a night.",
-      "What suits today?" : "Your HRV is 14% below usual. Resting heart rate is 3 bpm above usual. A load of 42–60 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 44. Heart rate variability took 12 points off, resting heart rate took 9 points off and sleep added 4 points."
     },
     "2026-05-09" : {
+      "How hard should I go today?" : "Your HRV is 16% below usual. Resting heart rate is 6 bpm above usual. Aim for a load of 35–53 today.",
       "How is my sleep?" : "You slept 7 h 33 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 55. That is 11 points below the four weeks before. You slept 7 h 45 min a night.",
-      "What suits today?" : "Your HRV is 16% below usual. Resting heart rate is 6 bpm above usual. A load of 35–53 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 38. Heart rate variability took 13 points off, resting heart rate took 12 points off, breathing rate took 3 points off and sleep added 4 points."
     },
     "2026-05-10" : {
+      "How hard should I go today?" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "How is my sleep?" : "You slept 7 h 27 min of the 7 h 37 min you needed.",
       "How was my week?" : "Your average recovery was 50. That is 16 points below the four weeks before. You slept 7 h 45 min a night.",
-      "What suits today?" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "Why is my recovery what it is?" : "Recovery is 30. Heart rate variability took 17 points off, resting heart rate took 12 points off, breathing rate took 6 points off and sleep added 3 points."
     },
     "2026-05-11" : {
+      "How hard should I go today?" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed. Aim for a load of 52–70 today.",
       "How is my sleep?" : "You slept 7 h 35 min of the 7 h 38 min you needed.",
       "How was my week?" : "Your average recovery was 49. That is 17 points below the four weeks before. You slept 7 h 46 min a night.",
-      "What suits today?" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed. A load of 52–70 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 66. Heart rate variability took 4 points off, sleep added 4 points and resting heart rate added 4 points."
     },
     "2026-05-12" : {
+      "How hard should I go today?" : "Your HRV is 7% below usual. Resting heart rate is 1 bpm above usual. Aim for a load of 43–61 today.",
       "How is my sleep?" : "You slept 8 h 6 min of the 7 h 38 min you needed.",
       "How was my week?" : "Your average recovery was 50. That is 15 points below the four weeks before. You slept 7 h 52 min a night.",
-      "What suits today?" : "Your HRV is 7% below usual. Resting heart rate is 1 bpm above usual. A load of 43–61 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 55. Heart rate variability took 6 points off, resting heart rate took 4 points off and sleep added 4 points."
     },
     "2026-05-13" : {
+      "How hard should I go today?" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed. Aim for a load of 48–66 today.",
       "How is my sleep?" : "You slept 7 h 49 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 51. That is 14 points below the four weeks before. You slept 7 h 50 min a night.",
-      "What suits today?" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed. A load of 48–66 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 65. Heart rate variability took 5 points off, sleep added 4 points and resting heart rate added 4 points."
     },
     "2026-05-14" : {
+      "How hard should I go today?" : "You got the sleep you needed. Your HRV is right where it usually is. Aim for a load of 44–62 today.",
       "How is my sleep?" : "You slept 7 h 59 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 51. That is 13 points below the four weeks before. You slept 7 h 50 min a night.",
-      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. A load of 44–62 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 62. Resting heart rate took 4 points off and sleep added 4 points."
     },
     "2026-05-15" : {
+      "How hard should I go today?" : "Your HRV is 5% below usual. Resting heart rate is 1 bpm above usual. Aim for a load of 40–58 today.",
       "How is my sleep?" : "You slept 7 h 57 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 53. That is 10 points below the four weeks before. You slept 7 h 47 min a night.",
-      "What suits today?" : "Your HRV is 5% below usual. Resting heart rate is 1 bpm above usual. A load of 40–58 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 57. Heart rate variability took 5 points off, resting heart rate took 4 points off and sleep added 4 points."
     },
     "2026-05-16" : {
+      "How hard should I go today?" : "Your HRV is 12% above usual. You got the sleep you needed. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 8 h 15 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 59. That is 4 points below the four weeks before. You slept 7 h 53 min a night.",
-      "What suits today?" : "Your HRV is 12% above usual. You got the sleep you needed. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 76. Sleep added 4 points and heart rate variability added 9 points."
     },
     "2026-05-17" : {
+      "How hard should I go today?" : "You got the sleep you needed. Aim for a load of 43–61 today.",
       "How is my sleep?" : "You slept 7 h 42 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 63. That is in line with the four weeks before. You slept 7 h 55 min a night.",
-      "What suits today?" : "You got the sleep you needed. A load of 43–61 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 61. Heart rate variability took 4 points off and sleep added 4 points."
     },
     "2026-05-18" : {
+      "How hard should I go today?" : "Your HRV is 19% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 43 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 66. That is 5 points above the four weeks before. You slept 7 h 56 min a night.",
-      "What suits today?" : "Your HRV is 19% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 86. Sleep added 4 points, resting heart rate added 7 points and heart rate variability added 13 points."
     },
     "2026-05-19" : {
+      "How hard should I go today?" : "Your HRV is 13% above usual. Resting heart rate is 3 bpm below usual. Aim for a load of 56–74 today.",
       "How is my sleep?" : "You slept 7 h 38 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 70. That is 9 points above the four weeks before. You slept 7 h 52 min a night.",
-      "What suits today?" : "Your HRV is 13% above usual. Resting heart rate is 3 bpm below usual. A load of 56–74 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 81. Sleep added 4 points, resting heart rate added 6 points and heart rate variability added 10 points."
     },
     "2026-05-21" : {
+      "How hard should I go today?" : "You slept 6 h 59 min, 37 min short of your need. Resting heart rate is 1 bpm below usual. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 6 h 59 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 70. That is 8 points above the four weeks before. You slept 7 h 45 min a night.",
-      "What suits today?" : "You slept 6 h 59 min, 37 min short of your need. Resting heart rate is 1 bpm below usual. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is 64. Everything is close to your usual."
     },
     "2026-05-22" : {
+      "How hard should I go today?" : "Resting heart rate is 2 bpm below usual. You slept 7 h 23 min, 20 min short of your need. Aim for a load of 50–68 today.",
       "How is my sleep?" : "You slept 7 h 23 min of the 7 h 43 min you needed.",
       "How was my week?" : "Your average recovery was 71. That is 10 points above the four weeks before. You slept 7 h 40 min a night.",
-      "What suits today?" : "Resting heart rate is 2 bpm below usual. You slept 7 h 23 min, 20 min short of your need. A load of 50–68 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 70. Sleep added 3 points and resting heart rate added 4 points."
     },
     "2026-05-23" : {
+      "How hard should I go today?" : "Your HRV is 25% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 59 min of the 7 h 45 min you needed.",
       "How was my week?" : "Your average recovery was 75. That is 14 points above the four weeks before. You slept 7 h 40 min a night.",
-      "What suits today?" : "Your HRV is 25% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 89. Sleep added 4 points, resting heart rate added 8 points and heart rate variability added 15 points."
     },
     "2026-05-24" : {
+      "How hard should I go today?" : "Your day starts here once your band has synced.",
       "How is my sleep?" : "No sleep was recorded.",
       "How was my week?" : "Your average recovery was 75. That is 14 points above the four weeks before. You slept 7 h 34 min a night.",
-      "What suits today?" : "Your day starts here once your band has synced.",
       "Why is my recovery what it is?" : "There is no recovery score for this day."
     },
     "2026-05-25" : {
+      "How hard should I go today?" : "Resting heart rate is 5 bpm below usual. Your HRV is 12% above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 8 h 12 min of the 7 h 39 min you needed.",
       "How was my week?" : "Your average recovery was 79. That is 18 points above the four weeks before. You slept 7 h 39 min a night.",
-      "What suits today?" : "Resting heart rate is 5 bpm below usual. Your HRV is 12% above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 85. Sleep added 4 points, heart rate variability added 9 points and resting heart rate added 10 points."
     },
     "2026-05-26" : {
+      "How hard should I go today?" : "You got the sleep you needed. Your HRV is right where it usually is. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 54 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 76. That is 14 points above the four weeks before. You slept 7 h 41 min a night.",
-      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 68. Sleep added 4 points."
     },
     "2026-05-27" : {
+      "How hard should I go today?" : "Your HRV is 18% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 8 h 12 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 77. That is 14 points above the four weeks before. You slept 7 h 47 min a night.",
-      "What suits today?" : "Your HRV is 18% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 84. Sleep added 4 points, resting heart rate added 6 points and heart rate variability added 12 points."
     },
     "2026-05-28" : {
+      "How hard should I go today?" : "Resting heart rate is 3 bpm below usual. You slept 7 h 13 min, 23 min short of your need. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 13 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 81. That is 18 points above the four weeks before. You slept 7 h 49 min a night.",
-      "What suits today?" : "Resting heart rate is 3 bpm below usual. You slept 7 h 13 min, 23 min short of your need. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 87. Sleep added 4 points and resting heart rate added 12 points."
     },
     "2026-05-29" : {
+      "How hard should I go today?" : "Your HRV is 16% above usual. Resting heart rate is 2 bpm below usual. Aim for a load of 58–76 today.",
       "How is my sleep?" : "You slept 7 h 33 min of the 7 h 41 min you needed.",
       "How was my week?" : "Your average recovery was 82. That is 21 points above the four weeks before. You slept 7 h 51 min a night.",
-      "What suits today?" : "Your HRV is 16% above usual. Resting heart rate is 2 bpm below usual. A load of 58–76 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 80. Sleep added 3 points, resting heart rate added 5 points and heart rate variability added 11 points."
     },
     "2026-05-30" : {
+      "How hard should I go today?" : "Your HRV is 15% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 8 min of the 7 h 41 min you needed.",
       "How was my week?" : "Your average recovery was 81. That is 18 points above the four weeks before. You slept 7 h 42 min a night.",
-      "What suits today?" : "Your HRV is 15% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 81. Resting heart rate added 5 points and heart rate variability added 12 points."
     },
     "2026-05-31" : {
+      "How hard should I go today?" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "How is my sleep?" : "You slept 6 h 49 min of the 7 h 45 min you needed. You are 1 h 27 min behind over the last days.",
       "How was my week?" : "Your average recovery was 73. That is 11 points above the four weeks before. You slept 7 h 34 min a night.",
-      "What suits today?" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "Why is my recovery what it is?" : "Recovery is 28. Heart rate variability took 18 points off, resting heart rate took 9 points off, breathing rate took 3 points off and blood oxygen or skin temperature took 5 points off."
     },
     "2026-06-01" : {
+      "How hard should I go today?" : "Your HRV is 23% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 26 min of the 7 h 53 min you needed. You are 1 h 24 min behind over the last days.",
       "How was my week?" : "Your average recovery was 73. That is 9 points above the four weeks before. You slept 7 h 28 min a night.",
-      "What suits today?" : "Your HRV is 23% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 84. Sleep added 2 points, resting heart rate added 5 points and heart rate variability added 14 points."
     },
     "2026-06-02" : {
+      "How hard should I go today?" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "How is my sleep?" : "You slept 8 h 4 min of the 7 h 53 min you needed.",
       "How was my week?" : "Your average recovery was 67. That is 3 points above the four weeks before. You slept 7 h 29 min a night.",
-      "What suits today?" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "Why is my recovery what it is?" : "Recovery is 22. Heart rate variability took 20 points off, resting heart rate took 12 points off, breathing rate took 6 points off, sleep added 4 points and blood oxygen or skin temperature took 5 points off."
     },
     "2026-06-03" : {
+      "How hard should I go today?" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "How is my sleep?" : "You slept 7 h 3 min of the 7 h 45 min you needed. You are 1 h 10 min behind over the last days.",
       "How was my week?" : "Your average recovery was 58. That is 7 points below the four weeks before. You slept 7 h 19 min a night.",
-      "What suits today?" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "Why is my recovery what it is?" : "Recovery is 21. Heart rate variability took 19 points off, resting heart rate took 12 points off, breathing rate took 6 points off and blood oxygen or skin temperature took 5 points off."
     },
     "2026-06-04" : {
+      "How hard should I go today?" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 7 h 53 min of the 7 h 50 min you needed.",
       "How was my week?" : "Your average recovery was 55. That is 10 points below the four weeks before. You slept 7 h 25 min a night.",
-      "What suits today?" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is 69. Resting heart rate added 3 points and sleep added 4 points."
     },
     "2026-06-05" : {
+      "How hard should I go today?" : "You got the sleep you needed. Resting heart rate is at your usual 57. Aim for a load of 43–61 today.",
       "How is my sleep?" : "You slept 8 h of the 7 h 44 min you needed.",
       "How was my week?" : "Your average recovery was 52. That is 14 points below the four weeks before. You slept 7 h 29 min a night.",
-      "What suits today?" : "You got the sleep you needed. Resting heart rate is at your usual 57. A load of 43–61 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 58. Sleep added 4 points and blood oxygen or skin temperature took 7 points off."
     },
     "2026-06-06" : {
+      "How hard should I go today?" : "Your HRV is 17% below usual. Resting heart rate is 2 bpm above usual. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 7 h 2 min of the 7 h 38 min you needed.",
       "How was my week?" : "Your average recovery was 48. That is 19 points below the four weeks before. You slept 7 h 28 min a night.",
-      "What suits today?" : "Your HRV is 17% below usual. Resting heart rate is 2 bpm above usual. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is 53. Heart rate variability took 8 points off and resting heart rate took 3 points off."
     },
     "2026-06-07" : {
+      "How hard should I go today?" : "Your HRV is 34% below usual. Resting heart rate is 6 bpm above usual. Aim for a load of 31–49 today.",
       "How is my sleep?" : "You slept 7 h 8 min of the 7 h 45 min you needed. You are 1 h 6 min behind over the last days.",
       "How was my week?" : "Your average recovery was 50. That is 16 points below the four weeks before. You slept 7 h 31 min a night.",
-      "What suits today?" : "Your HRV is 34% below usual. Resting heart rate is 6 bpm above usual. A load of 31–49 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 40. Heart rate variability took 15 points off and resting heart rate took 8 points off."
     },
     "2026-06-08" : {
+      "How hard should I go today?" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 8 h 9 min of the 7 h 49 min you needed.",
       "How was my week?" : "Your average recovery was 48. That is 18 points below the four weeks before. You slept 7 h 37 min a night.",
-      "What suits today?" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is 70. Resting heart rate added 4 points and sleep added 4 points."
     },
     "2026-06-09" : {
+      "How hard should I go today?" : "You got the sleep you needed. Your HRV is right where it usually is. Aim for a load of 51–69 today.",
       "How is my sleep?" : "You slept 7 h 27 min of the 7 h 41 min you needed.",
       "How was my week?" : "Your average recovery was 54. That is 11 points below the four weeks before. You slept 7 h 32 min a night.",
-      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. A load of 51–69 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 64. Sleep added 3 points."
     },
     "2026-06-10" : {
+      "How hard should I go today?" : "Your HRV is 12% above usual. You got the sleep you needed. Aim for a load of 59–77 today.",
       "How is my sleep?" : "You slept 8 h 1 min of the 7 h 42 min you needed.",
       "How was my week?" : "Your average recovery was 61. That is in line with the four weeks before. You slept 7 h 40 min a night.",
-      "What suits today?" : "Your HRV is 12% above usual. You got the sleep you needed. A load of 59–77 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 73. Sleep added 4 points and heart rate variability added 5 points."
     },
     "2026-06-11" : {
+      "How hard should I go today?" : "Your HRV is 20% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 8 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 62. That is in line with the four weeks before. You slept 7 h 34 min a night.",
-      "What suits today?" : "Your HRV is 20% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 75. Sleep added 2 points, resting heart rate added 3 points and heart rate variability added 8 points."
     },
     "2026-06-12" : {
+      "How hard should I go today?" : "Your HRV is 14% above usual. You got the sleep you needed. Aim for a load of 63–81 today.",
       "How is my sleep?" : "You slept 8 h 9 min of the 7 h 42 min you needed.",
       "How was my week?" : "Your average recovery was 64. That is in line with the four weeks before. You slept 7 h 35 min a night.",
-      "What suits today?" : "Your HRV is 14% above usual. You got the sleep you needed. A load of 63–81 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 71. Sleep added 4 points and heart rate variability added 5 points."
     },
     "2026-06-13" : {
+      "How hard should I go today?" : "You got the sleep you needed. Your HRV is 6% above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 8 h 2 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 66. That is in line with the four weeks before. You slept 7 h 43 min a night.",
-      "What suits today?" : "You got the sleep you needed. Your HRV is 6% above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 70. Heart rate variability added 3 points and sleep added 4 points."
     },
     "2026-06-14" : {
+      "How hard should I go today?" : "Resting heart rate is 5 bpm above usual. Your HRV is 14% below usual. Aim for a load of 47–65 today.",
       "How is my sleep?" : "You slept 6 h 56 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was 67. That is 4 points above the four weeks before. You slept 7 h 42 min a night.",
-      "What suits today?" : "Resting heart rate is 5 bpm above usual. Your HRV is 14% below usual. A load of 47–65 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 49. Resting heart rate took 8 points off and heart rate variability took 6 points off."
     },
     "2026-06-15" : {
+      "How hard should I go today?" : "Your HRV is 11% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 4 min of the 7 h 44 min you needed. You are 1 h 6 min behind over the last days.",
       "How was my week?" : "Your average recovery was 68. That is in line with the four weeks before. You slept 7 h 32 min a night.",
-      "What suits today?" : "Your HRV is 11% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is 71. Resting heart rate added 3 points and heart rate variability added 4 points."
     },
     "2026-06-16" : {
+      "How hard should I go today?" : "Your HRV is 12% above usual. You slept 7 h 4 min, 45 min short of your need. Aim for a load of 65–83 today.",
       "How is my sleep?" : "You slept 7 h 4 min of the 7 h 49 min you needed. You are 1 h 28 min behind over the last days.",
       "How was my week?" : "Your average recovery was 68. That is 3 points above the four weeks before. You slept 7 h 29 min a night.",
-      "What suits today?" : "Your HRV is 12% above usual. You slept 7 h 4 min, 45 min short of your need. A load of 65–83 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 70. Heart rate variability added 5 points."
     },
     "2026-06-17" : {
+      "How hard should I go today?" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed. Aim for a load of 66–84 today.",
       "How is my sleep?" : "You slept 7 h 59 min of the 7 h 54 min you needed.",
       "How was my week?" : "Your average recovery was 68. That is 3 points above the four weeks before. You slept 7 h 29 min a night.",
-      "What suits today?" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed. A load of 66–84 suits you today.",
       "Why is my recovery what it is?" : "Recovery is 73. Heart rate variability added 3 points, sleep added 4 points and resting heart rate added 4 points."
     }
   },
   "answersInWords" : {
     "2026-04-19" : {
+      "How hard should I go today?" : "Night 1 of 5. Scores settle once there’s enough to compare with. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 24 min of the 7 h 36 min you needed.",
       "How was my week?" : "There are not enough nights this week for a review.",
-      "What suits today?" : "Night 1 of 5. Scores settle once there’s enough to compare with. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 1."
     },
     "2026-04-20" : {
+      "How hard should I go today?" : "Night 2 of 5. Scores settle once there’s enough to compare with. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 51 min of the 7 h 38 min you needed.",
       "How was my week?" : "There are not enough nights this week for a review.",
-      "What suits today?" : "Night 2 of 5. Scores settle once there’s enough to compare with. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 2."
     },
     "2026-04-21" : {
+      "How hard should I go today?" : "Night 3 of 5. Scores settle once there’s enough to compare with. Aim for a typical day.",
       "How is my sleep?" : "You slept 6 h 44 min of the 7 h 36 min you needed.",
       "How was my week?" : "There are not enough nights this week for a review.",
-      "What suits today?" : "Night 3 of 5. Scores settle once there’s enough to compare with. A typical day suits you today.",
       "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 3."
     },
     "2026-04-22" : {
+      "How hard should I go today?" : "Night 4 of 5. Scores settle once there’s enough to compare with. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 9 min of the 7 h 46 min you needed. You are 1 h 11 min behind over the last days.",
       "How was my week?" : "Your average recovery was high. You slept 7 h 17 min a night.",
-      "What suits today?" : "Night 4 of 5. Scores settle once there’s enough to compare with. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 4."
     },
     "2026-04-23" : {
+      "How hard should I go today?" : "Night 5 of 5. Scores settle once there’s enough to compare with. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 8 h 2 min of the 7 h 50 min you needed.",
       "How was my week?" : "Your average recovery was high. You slept 7 h 26 min a night.",
-      "What suits today?" : "Night 5 of 5. Scores settle once there’s enough to compare with. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Your score gets personal after 5 nights. You have 5."
     },
     "2026-04-24" : {
+      "How hard should I go today?" : "Your HRV is right where it usually is. You slept 7 h 8 min, 35 min short of your need. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 8 min of the 7 h 43 min you needed.",
       "How was my week?" : "Your average recovery was high. You slept 7 h 23 min a night.",
-      "What suits today?" : "Your HRV is right where it usually is. You slept 7 h 8 min, 35 min short of your need. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Resting heart rate lowered it. Heart rate variability raised it."
     },
     "2026-04-25" : {
+      "How hard should I go today?" : "Your HRV is 6% above usual. You got the sleep you needed. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 8 h 18 min of the 7 h 47 min you needed.",
       "How was my week?" : "Your average recovery was high. You slept 7 h 31 min a night.",
-      "What suits today?" : "Your HRV is 6% above usual. You got the sleep you needed. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep and heart rate variability raised it."
     },
     "2026-04-26" : {
+      "How hard should I go today?" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "How is my sleep?" : "You slept 7 h 16 min of the 7 h 37 min you needed.",
       "How was my week?" : "Your average recovery was high. You slept 7 h 30 min a night.",
-      "What suits today?" : "HRV and resting heart rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "Why is my recovery what it is?" : "Recovery is low. Heart rate variability, resting heart rate and breathing rate lowered it. Sleep raised it."
     },
     "2026-04-27" : {
+      "How hard should I go today?" : "Your HRV is 22% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 8 min of the 7 h 41 min you needed.",
       "How was my week?" : "Your average recovery was high. You slept 7 h 24 min a night.",
-      "What suits today?" : "Your HRV is 22% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Resting heart rate and heart rate variability raised it."
     },
     "2026-04-28" : {
+      "How hard should I go today?" : "You slept 7 h 25 min, 21 min short of your need. Resting heart rate is 1 bpm below usual. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 25 min of the 7 h 46 min you needed.",
       "How was my week?" : "Your average recovery was high. You slept 7 h 29 min a night.",
-      "What suits today?" : "You slept 7 h 25 min, 21 min short of your need. Resting heart rate is 1 bpm below usual. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep raised it."
     },
     "2026-04-29" : {
+      "How hard should I go today?" : "Your HRV is 12% below usual. You slept 6 h 49 min, 58 min short of your need. Aim for a typical day.",
       "How is my sleep?" : "You slept 6 h 49 min of the 7 h 47 min you needed. You are 1 h 32 min behind over the last days.",
       "How was my week?" : "Your average recovery was high. You slept 7 h 27 min a night.",
-      "What suits today?" : "Your HRV is 12% below usual. You slept 6 h 49 min, 58 min short of your need. A typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Heart rate variability lowered it."
     },
     "2026-04-30" : {
+      "How hard should I go today?" : "Your HRV is 14% above usual. Resting heart rate is at your usual 55. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 7 min of the 7 h 54 min you needed. You are 1 h 48 min behind over the last days.",
       "How was my week?" : "Your average recovery was medium. You slept 7 h 19 min a night.",
-      "What suits today?" : "Your HRV is 14% above usual. Resting heart rate is at your usual 55. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Heart rate variability raised it."
     },
     "2026-05-01" : {
+      "How hard should I go today?" : "You slept 7 h 32 min, 26 min short of your need. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 32 min of the 7 h 58 min you needed. You are 1 h 35 min behind over the last days.",
       "How was my week?" : "Your average recovery was medium. You slept 7 h 22 min a night.",
-      "What suits today?" : "You slept 7 h 32 min, 26 min short of your need. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Heart rate variability lowered it. Sleep raised it."
     },
     "2026-05-02" : {
+      "How hard should I go today?" : "You slept 7 h 9 min, 46 min short of your need. Your HRV is right where it usually is. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 7 h 9 min of the 7 h 55 min you needed. You are 1 h 48 min behind over the last days.",
       "How was my week?" : "Your average recovery was medium. You slept 7 h 12 min a night.",
-      "What suits today?" : "You slept 7 h 9 min, 46 min short of your need. Your HRV is right where it usually is. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is medium. Everything is close to your usual."
     },
     "2026-05-03" : {
+      "How hard should I go today?" : "You slept 7 h 27 min, 31 min short of your need. Resting heart rate is 1 bpm below usual. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 27 min of the 7 h 58 min you needed. You are 1 h 41 min behind over the last days.",
       "How was my week?" : "Your average recovery was high. You slept 7 h 14 min a night.",
-      "What suits today?" : "You slept 7 h 27 min, 31 min short of your need. Resting heart rate is 1 bpm below usual. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Heart rate variability lowered it. Sleep raised it."
     },
     "2026-05-04" : {
+      "How hard should I go today?" : "Your HRV is 12% above usual. You slept 7 h 30 min, 26 min short of your need. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 30 min of the 7 h 56 min you needed. You are 1 h 32 min behind over the last days.",
       "How was my week?" : "Your average recovery was medium. You slept 7 h 17 min a night.",
-      "What suits today?" : "Your HRV is 12% above usual. You slept 7 h 30 min, 26 min short of your need. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep and heart rate variability raised it."
     },
     "2026-05-05" : {
+      "How hard should I go today?" : "Your HRV is 12% below usual. Resting heart rate is 2 bpm above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 21 min of the 7 h 54 min you needed. You are 1 h 33 min behind over the last days.",
       "How was my week?" : "Your average recovery was medium. You slept 7 h 16 min a night.",
-      "What suits today?" : "Your HRV is 12% below usual. Resting heart rate is 2 bpm above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is medium. Heart rate variability and resting heart rate lowered it."
     },
     "2026-05-06" : {
+      "How hard should I go today?" : "You got the sleep you needed. Your HRV is right where it usually is. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 8 h 2 min of the 7 h 55 min you needed.",
       "How was my week?" : "Your average recovery was medium. You slept 7 h 27 min a night.",
-      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Resting heart rate lowered it. Sleep raised it."
     },
     "2026-05-07" : {
+      "How hard should I go today?" : "Resting heart rate is 2 bpm above usual. Your HRV is right where it usually is. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 8 h 2 min of the 7 h 47 min you needed.",
       "How was my week?" : "Your average recovery was medium. You slept 7 h 35 min a night.",
-      "What suits today?" : "Resting heart rate is 2 bpm above usual. Your HRV is right where it usually is. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is medium. Resting heart rate lowered it. Sleep raised it."
     },
     "2026-05-08" : {
+      "How hard should I go today?" : "Your HRV is 14% below usual. Resting heart rate is 3 bpm above usual. Aim for a typical day.",
       "How is my sleep?" : "You slept 8 h 21 min of the 7 h 40 min you needed.",
       "How was my week?" : "Your average recovery was medium. You slept 7 h 42 min a night.",
-      "What suits today?" : "Your HRV is 14% below usual. Resting heart rate is 3 bpm above usual. A typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is low. Heart rate variability and resting heart rate lowered it. Sleep raised it."
     },
     "2026-05-09" : {
+      "How hard should I go today?" : "Your HRV is 16% below usual. Resting heart rate is 6 bpm above usual. Aim for a typical day.",
       "How is my sleep?" : "You slept 7 h 33 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 45 min a night.",
-      "What suits today?" : "Your HRV is 16% below usual. Resting heart rate is 6 bpm above usual. A typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is low. Heart rate variability, resting heart rate and breathing rate lowered it. Sleep raised it."
     },
     "2026-05-10" : {
+      "How hard should I go today?" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "How is my sleep?" : "You slept 7 h 27 min of the 7 h 37 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 45 min a night.",
-      "What suits today?" : "HRV, resting heart rate and breathing rate are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "Why is my recovery what it is?" : "Recovery is low. Heart rate variability, resting heart rate and breathing rate lowered it. Sleep raised it."
     },
     "2026-05-11" : {
+      "How hard should I go today?" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 35 min of the 7 h 38 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 46 min a night.",
-      "What suits today?" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is high. Heart rate variability lowered it. Sleep and resting heart rate raised it."
     },
     "2026-05-12" : {
+      "How hard should I go today?" : "Your HRV is 7% below usual. Resting heart rate is 1 bpm above usual. Aim for a typical day.",
       "How is my sleep?" : "You slept 8 h 6 min of the 7 h 38 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 52 min a night.",
-      "What suits today?" : "Your HRV is 7% below usual. Resting heart rate is 1 bpm above usual. A typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Heart rate variability and resting heart rate lowered it. Sleep raised it."
     },
     "2026-05-13" : {
+      "How hard should I go today?" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 49 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 50 min a night.",
-      "What suits today?" : "Resting heart rate is 2 bpm below usual. You got the sleep you needed. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is high. Heart rate variability lowered it. Sleep and resting heart rate raised it."
     },
     "2026-05-14" : {
+      "How hard should I go today?" : "You got the sleep you needed. Your HRV is right where it usually is. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 59 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 50 min a night.",
-      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Resting heart rate lowered it. Sleep raised it."
     },
     "2026-05-15" : {
+      "How hard should I go today?" : "Your HRV is 5% below usual. Resting heart rate is 1 bpm above usual. Aim for a typical day.",
       "How is my sleep?" : "You slept 7 h 57 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 47 min a night.",
-      "What suits today?" : "Your HRV is 5% below usual. Resting heart rate is 1 bpm above usual. A typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Heart rate variability and resting heart rate lowered it. Sleep raised it."
     },
     "2026-05-16" : {
+      "How hard should I go today?" : "Your HRV is 12% above usual. You got the sleep you needed. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 8 h 15 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 53 min a night.",
-      "What suits today?" : "Your HRV is 12% above usual. You got the sleep you needed. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep and heart rate variability raised it."
     },
     "2026-05-17" : {
+      "How hard should I go today?" : "You got the sleep you needed. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 42 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is in line with the four weeks before. You slept 7 h 55 min a night.",
-      "What suits today?" : "You got the sleep you needed. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Heart rate variability lowered it. Sleep raised it."
     },
     "2026-05-18" : {
+      "How hard should I go today?" : "Your HRV is 19% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 43 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 56 min a night.",
-      "What suits today?" : "Your HRV is 19% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep, resting heart rate and heart rate variability raised it."
     },
     "2026-05-19" : {
+      "How hard should I go today?" : "Your HRV is 13% above usual. Resting heart rate is 3 bpm below usual. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 38 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 52 min a night.",
-      "What suits today?" : "Your HRV is 13% above usual. Resting heart rate is 3 bpm below usual. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep, resting heart rate and heart rate variability raised it."
     },
     "2026-05-21" : {
+      "How hard should I go today?" : "You slept 6 h 59 min, 37 min short of your need. Resting heart rate is 1 bpm below usual. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 6 h 59 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 45 min a night.",
-      "What suits today?" : "You slept 6 h 59 min, 37 min short of your need. Resting heart rate is 1 bpm below usual. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is medium. Everything is close to your usual."
     },
     "2026-05-22" : {
+      "How hard should I go today?" : "Resting heart rate is 2 bpm below usual. You slept 7 h 23 min, 20 min short of your need. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 23 min of the 7 h 43 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 40 min a night.",
-      "What suits today?" : "Resting heart rate is 2 bpm below usual. You slept 7 h 23 min, 20 min short of your need. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep and resting heart rate raised it."
     },
     "2026-05-23" : {
+      "How hard should I go today?" : "Your HRV is 25% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 59 min of the 7 h 45 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 40 min a night.",
-      "What suits today?" : "Your HRV is 25% above usual. Resting heart rate is 3 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep, resting heart rate and heart rate variability raised it."
     },
     "2026-05-24" : {
+      "How hard should I go today?" : "Your day starts here once your band has synced.",
       "How is my sleep?" : "No sleep was recorded.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 34 min a night.",
-      "What suits today?" : "Your day starts here once your band has synced.",
       "Why is my recovery what it is?" : "There is no recovery score for this day."
     },
     "2026-05-25" : {
+      "How hard should I go today?" : "Resting heart rate is 5 bpm below usual. Your HRV is 12% above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 8 h 12 min of the 7 h 39 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 39 min a night.",
-      "What suits today?" : "Resting heart rate is 5 bpm below usual. Your HRV is 12% above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep, heart rate variability and resting heart rate raised it."
     },
     "2026-05-26" : {
+      "How hard should I go today?" : "You got the sleep you needed. Your HRV is right where it usually is. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 54 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 41 min a night.",
-      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep raised it."
     },
     "2026-05-27" : {
+      "How hard should I go today?" : "Your HRV is 18% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 8 h 12 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 47 min a night.",
-      "What suits today?" : "Your HRV is 18% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep, resting heart rate and heart rate variability raised it."
     },
     "2026-05-28" : {
+      "How hard should I go today?" : "Resting heart rate is 3 bpm below usual. You slept 7 h 13 min, 23 min short of your need. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 13 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 49 min a night.",
-      "What suits today?" : "Resting heart rate is 3 bpm below usual. You slept 7 h 13 min, 23 min short of your need. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep and resting heart rate raised it."
     },
     "2026-05-29" : {
+      "How hard should I go today?" : "Your HRV is 16% above usual. Resting heart rate is 2 bpm below usual. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 33 min of the 7 h 41 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 51 min a night.",
-      "What suits today?" : "Your HRV is 16% above usual. Resting heart rate is 2 bpm below usual. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep, resting heart rate and heart rate variability raised it."
     },
     "2026-05-30" : {
+      "How hard should I go today?" : "Your HRV is 15% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 8 min of the 7 h 41 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 42 min a night.",
-      "What suits today?" : "Your HRV is 15% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Resting heart rate and heart rate variability raised it."
     },
     "2026-05-31" : {
+      "How hard should I go today?" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "How is my sleep?" : "You slept 6 h 49 min of the 7 h 45 min you needed. You are 1 h 27 min behind over the last days.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 34 min a night.",
-      "What suits today?" : "HRV and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "Why is my recovery what it is?" : "Recovery is low. Heart rate variability, resting heart rate, breathing rate and blood oxygen or skin temperature lowered it."
     },
     "2026-06-01" : {
+      "How hard should I go today?" : "Your HRV is 23% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 26 min of the 7 h 53 min you needed. You are 1 h 24 min behind over the last days.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 28 min a night.",
-      "What suits today?" : "Your HRV is 23% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep, resting heart rate and heart rate variability raised it."
     },
     "2026-06-02" : {
+      "How hard should I go today?" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "How is my sleep?" : "You slept 8 h 4 min of the 7 h 53 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 29 min a night.",
-      "What suits today?" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "Why is my recovery what it is?" : "Recovery is low. Heart rate variability, resting heart rate, breathing rate and blood oxygen or skin temperature lowered it. Sleep raised it."
     },
     "2026-06-03" : {
+      "How hard should I go today?" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "How is my sleep?" : "You slept 7 h 3 min of the 7 h 45 min you needed. You are 1 h 10 min behind over the last days.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 19 min a night.",
-      "What suits today?" : "HRV, resting heart rate, breathing rate and skin temperature are outside your usual range. A short night, alcohol, heat or feeling run-down can do that. Keep today light and see how tomorrow looks.",
       "Why is my recovery what it is?" : "Recovery is low. Heart rate variability, resting heart rate, breathing rate and blood oxygen or skin temperature lowered it."
     },
     "2026-06-04" : {
+      "How hard should I go today?" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 7 h 53 min of the 7 h 50 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 25 min a night.",
-      "What suits today?" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is high. Resting heart rate and sleep raised it."
     },
     "2026-06-05" : {
+      "How hard should I go today?" : "You got the sleep you needed. Resting heart rate is at your usual 57. Aim for a typical day.",
       "How is my sleep?" : "You slept 8 h of the 7 h 44 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 29 min a night.",
-      "What suits today?" : "You got the sleep you needed. Resting heart rate is at your usual 57. A typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Blood oxygen or skin temperature lowered it. Sleep raised it."
     },
     "2026-06-06" : {
+      "How hard should I go today?" : "Your HRV is 17% below usual. Resting heart rate is 2 bpm above usual. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 7 h 2 min of the 7 h 38 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 28 min a night.",
-      "What suits today?" : "Your HRV is 17% below usual. Resting heart rate is 2 bpm above usual. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is medium. Heart rate variability and resting heart rate lowered it."
     },
     "2026-06-07" : {
+      "How hard should I go today?" : "Your HRV is 34% below usual. Resting heart rate is 6 bpm above usual. Aim for a typical day.",
       "How is my sleep?" : "You slept 7 h 8 min of the 7 h 45 min you needed. You are 1 h 6 min behind over the last days.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 31 min a night.",
-      "What suits today?" : "Your HRV is 34% below usual. Resting heart rate is 6 bpm above usual. A typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is low. Heart rate variability and resting heart rate lowered it."
     },
     "2026-06-08" : {
+      "How hard should I go today?" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
       "How is my sleep?" : "You slept 8 h 9 min of the 7 h 49 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 37 min a night.",
-      "What suits today?" : "You got the sleep you needed. Resting heart rate is 2 bpm below usual. You’re past today’s range. An early night will help most.",
       "Why is my recovery what it is?" : "Recovery is high. Resting heart rate and sleep raised it."
     },
     "2026-06-09" : {
+      "How hard should I go today?" : "You got the sleep you needed. Your HRV is right where it usually is. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 27 min of the 7 h 41 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is below the four weeks before. You slept 7 h 32 min a night.",
-      "What suits today?" : "You got the sleep you needed. Your HRV is right where it usually is. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Sleep raised it."
     },
     "2026-06-10" : {
+      "How hard should I go today?" : "Your HRV is 12% above usual. You got the sleep you needed. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 8 h 1 min of the 7 h 42 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is in line with the four weeks before. You slept 7 h 40 min a night.",
-      "What suits today?" : "Your HRV is 12% above usual. You got the sleep you needed. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep and heart rate variability raised it."
     },
     "2026-06-11" : {
+      "How hard should I go today?" : "Your HRV is 20% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 8 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is in line with the four weeks before. You slept 7 h 34 min a night.",
-      "What suits today?" : "Your HRV is 20% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep, resting heart rate and heart rate variability raised it."
     },
     "2026-06-12" : {
+      "How hard should I go today?" : "Your HRV is 14% above usual. You got the sleep you needed. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 8 h 9 min of the 7 h 42 min you needed.",
       "How was my week?" : "Your average recovery was medium. That is in line with the four weeks before. You slept 7 h 35 min a night.",
-      "What suits today?" : "Your HRV is 14% above usual. You got the sleep you needed. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is high. Sleep and heart rate variability raised it."
     },
     "2026-06-13" : {
+      "How hard should I go today?" : "You got the sleep you needed. Your HRV is 6% above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 8 h 2 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was high. That is in line with the four weeks before. You slept 7 h 43 min a night.",
-      "What suits today?" : "You got the sleep you needed. Your HRV is 6% above usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Heart rate variability and sleep raised it."
     },
     "2026-06-14" : {
+      "How hard should I go today?" : "Resting heart rate is 5 bpm above usual. Your HRV is 14% below usual. Aim for a typical day.",
       "How is my sleep?" : "You slept 6 h 56 min of the 7 h 36 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 42 min a night.",
-      "What suits today?" : "Resting heart rate is 5 bpm above usual. Your HRV is 14% below usual. A typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is medium. Resting heart rate and heart rate variability lowered it."
     },
     "2026-06-15" : {
+      "How hard should I go today?" : "Your HRV is 11% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "How is my sleep?" : "You slept 7 h 4 min of the 7 h 44 min you needed. You are 1 h 6 min behind over the last days.",
       "How was my week?" : "Your average recovery was high. That is in line with the four weeks before. You slept 7 h 32 min a night.",
-      "What suits today?" : "Your HRV is 11% above usual. Resting heart rate is 2 bpm below usual. You’re inside today’s range. You can stop here, or keep it easy.",
       "Why is my recovery what it is?" : "Recovery is high. Resting heart rate and heart rate variability raised it."
     },
     "2026-06-16" : {
+      "How hard should I go today?" : "Your HRV is 12% above usual. You slept 7 h 4 min, 45 min short of your need. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 4 min of the 7 h 49 min you needed. You are 1 h 28 min behind over the last days.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 29 min a night.",
-      "What suits today?" : "Your HRV is 12% above usual. You slept 7 h 4 min, 45 min short of your need. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is high. Heart rate variability raised it."
     },
     "2026-06-17" : {
+      "How hard should I go today?" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed. You can do more than on a typical day.",
       "How is my sleep?" : "You slept 7 h 59 min of the 7 h 54 min you needed.",
       "How was my week?" : "Your average recovery was high. That is above the four weeks before. You slept 7 h 29 min a night.",
-      "What suits today?" : "Resting heart rate is 3 bpm below usual. You got the sleep you needed. More than a typical day suits you today.",
       "Why is my recovery what it is?" : "Recovery is high. Heart rate variability, sleep and resting heart rate raised it."
     }
   },
