@@ -15,6 +15,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -76,6 +77,8 @@ enum class Role(val size: Int, private val line: Int, val weight: Int, private v
         // Figures of equal width, so numbers never jump.
         fontFeatureSettings = "tnum",
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+        // A headline breaks into lines of similar length.
+        lineBreak = if (this == VERDICT || this == TITLE) LineBreak.Heading else LineBreak.Unspecified,
     )
 }
 
@@ -93,7 +96,15 @@ fun Text(
     weight: Int = role.weight,
     align: TextAlign = TextAlign.Unspecified,
     maxLines: Int = Int.MAX_VALUE,
-) = Text(AnnotatedString(text), role, modifier, color, weight, align, maxLines)
+) = Text(AnnotatedString(if (role == Role.REASON) text.keepingLastWords else text), role, modifier, color, weight, align, maxLines)
+
+/** No short word stands alone on the last line of a sentence. */
+internal val String.keepingLastWords: String
+    get() {
+        val space = lastIndexOf(' ')
+        val isLong = count { it == ' ' } >= 4
+        return if (isLong && length - space <= 11) replaceRange(space, space + 1, "\u00A0") else this
+    }
 
 @Composable
 fun Text(

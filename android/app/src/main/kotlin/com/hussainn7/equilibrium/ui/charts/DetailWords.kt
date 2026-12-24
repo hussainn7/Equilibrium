@@ -20,12 +20,14 @@ import com.hussainn7.equilibrium.ui.design.EngravedRule
 import com.hussainn7.equilibrium.ui.design.Role
 import com.hussainn7.equilibrium.ui.design.Text
 import com.hussainn7.equilibrium.ui.design.ThatFits
+import com.hussainn7.equilibrium.ui.design.keepingLastWords
 import com.hussainn7.equilibrium.ui.design.margin
 import com.hussainn7.equilibrium.ui.design.palette
 
 /** Running text under a title. */
 @Composable
-fun Prose(text: String, modifier: Modifier = Modifier) = Text(text, Role.ROW, modifier, color = palette.ink2, weight = 400)
+fun Prose(text: String, modifier: Modifier = Modifier) =
+    Text(text.keepingLastWords, Role.ROW, modifier, color = palette.ink2, weight = 400)
 
 /**
  * The top of a detail screen: the verdict, one value with its usual, and why.
