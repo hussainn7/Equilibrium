@@ -66,7 +66,7 @@ struct PickerMonth: Identifiable {
         let id: String
         let number: Int
         let isAvailable: Bool
-        /// −1…1 inside that day's range, further out beyond it, nil without a range.
+        /// −1…1 inside that day's range, further out beyond it, nil without a settled range.
         let level: Double?
         let word: String
     }
@@ -90,12 +90,12 @@ struct PickerMonth: Identifiable {
     private static func month(id: String, keys: [String], _ summaries: [String: DaySummary], today: String) -> PickerMonth {
         let calendar = Calendar.current
         let days = keys.enumerated().map { i, key -> Day in
-            let day = summaries[key], isKnown = day.map { $0.balance.state != .unknown } ?? false
+            let day = summaries[key], isKnown = day.map { $0.balance.state != .unknown && !$0.isLearning } ?? false
             let half = day.map { ($0.balance.targetHigh - $0.balance.targetLow) / 2 } ?? 0
             let level = isKnown && half > 0 ? day.map { ($0.balance.load - ($0.balance.targetLow + half)) / half } : nil
             return Day(
                 id: key, number: i + 1, isAvailable: day != nil || key == today, level: level,
-                word: day.map { Words.day($0.balance.state, isToday: key == today) } ?? "No data"
+                word: day?.rangeWord(isToday: key == today) ?? "No data"
             )
         }
         let firstDate = keys.first.flatMap(DayKey.date) ?? .now
@@ -106,7 +106,7 @@ struct PickerMonth: Identifiable {
         return PickerMonth(
             id: id,
             title: firstDate.formatted(isThisYear ? .dateTime.month(.wide) : .dateTime.month(.wide).year()),
-            summary: Words.week(keys.compactMap { summaries[$0] }, today: today),
+            summary: keys.compactMap { summaries[$0] }.rangeSummary(today: today),
             weeks: stride(from: 0, to: places.count, by: 7).map { Array(places[$0..<$0 + 7]) }
         )
     }
@@ -133,8 +133,10 @@ private struct PickerMonthView: View {
     let today: String
     let onSelect: (String) -> Void
 
+    @Environment(\.dynamicTypeSize) private var textSize
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 4) {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline) { title; Spacer(minLength: 12); summary }
                 VStack(alignment: .leading, spacing: 2) { title; summary }
@@ -155,11 +157,11 @@ private struct PickerMonthView: View {
                 if let day = days[i] { number(day) } else { Color.clear.frame(maxWidth: .infinity) }
             }
         }
-        .frame(height: 66)
+        .frame(height: textSize.isAccessibilitySize ? 80 : 69)
         .background(alignment: .bottom) {
-            Staff(levels: days.map { $0?.level }, places: days.map { $0 != nil }).padding(.bottom, 6)
+            Staff(levels: days.map { $0?.level }, places: days.map { $0 != nil }).padding(.bottom, 4)
         }
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
     private func number(_ day: PickerMonth.Day) -> some View {
@@ -169,6 +171,7 @@ private struct PickerMonthView: View {
                 .type(.label, weight: isOn || isToday ? 650 : 500)
                 .foregroundStyle(isOn ? Palette.enamel : (isToday ? Palette.steel : (day.isAvailable ? Palette.ink : Palette.ink2)))
                 .opacity(day.isAvailable ? 1 : 0.45)
+                .padding(.horizontal, 4)
                 .frame(minWidth: 28, minHeight: 24)
                 .background { if isOn { RoundedRectangle(cornerRadius: 7).fill(Palette.ink) } }
                 .padding(.top, 3)
@@ -212,7 +215,7 @@ private struct Staff: View {
                 ctx.stroke(bubble, with: .color(Palette.rim), lineWidth: 1.3)
             }
         }
-        .frame(height: 34)
+        .frame(height: 38)
         .accessibilityHidden(true)
     }
 }
