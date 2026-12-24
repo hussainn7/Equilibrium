@@ -27,5 +27,11 @@
             android:name=".widget.WidgetLab"
             android:exported="true"
             android:permission="android.permission.DUMP" />
+
+        <!-- Any time and state: am broadcast -n com.hussainn7.equilibrium/.today.TodayLab -e time 2026-12-24T21:40 -e state learning -->
+        <receiver
+            android:name=".today.TodayLab"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
     </application>
 </manifest>
