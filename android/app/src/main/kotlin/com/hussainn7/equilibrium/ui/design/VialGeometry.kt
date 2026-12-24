@@ -36,8 +36,23 @@ data class VialReading(val load: Double?, val low: Double, val high: Double, val
 
     val hasBubble: Boolean get() = state != State.UNKNOWN && load != null
 
-    /** "Load 12 so far. Today’s range 40 to 58. A typical day is 36." */
-    fun spoken(isToday: Boolean = true): String = listOfNotNull(
+    /**
+     * "Load 12 so far. Today’s range 40 to 58. A typical day is 36."
+     *
+     * @param showsNumbers off when scores are hidden: "Load is inside today’s range."
+     */
+    fun spoken(isToday: Boolean = true, showsNumbers: Boolean = true): String = if (showsNumbers) numbers(isToday) else words(isToday)
+
+    private fun words(isToday: Boolean): String = when {
+        state == State.UNKNOWN -> if (isToday) "No range today." else "No range."
+        load == null -> "No load yet."
+        else -> {
+            val place = if (load < low) "below" else if (load > high) "above" else "inside"
+            "Load is $place ${if (isToday) "today’s range" else "that day’s range"}."
+        }
+    }
+
+    private fun numbers(isToday: Boolean): String = listOfNotNull(
         load?.let { "Load ${it.roundToInt()}${if (isToday) " so far" else ""}." },
         when (state) {
             State.UNKNOWN -> if (isToday) "No range today." else "No range."

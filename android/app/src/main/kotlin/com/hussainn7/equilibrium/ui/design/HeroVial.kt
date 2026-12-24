@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -62,9 +63,17 @@ import kotlin.math.sqrt
  *
  * @param day a new result for this day lets the bubble travel once.
  * @param isStale the data is hours old: the vial steps back.
+ * @param showsNumbers off when scores are hidden.
  */
 @Composable
-fun HeroVial(reading: VialReading, day: String, modifier: Modifier = Modifier, isToday: Boolean = true, isStale: Boolean = false) {
+fun HeroVial(
+    reading: VialReading,
+    day: String,
+    modifier: Modifier = Modifier,
+    isToday: Boolean = true,
+    isStale: Boolean = false,
+    showsNumbers: Boolean = true,
+) {
     val colors = palette
     val density = LocalDensity.current
     // Text in the drawing stops growing at 1.4×; the verdict above it never does.
@@ -72,19 +81,21 @@ fun HeroVial(reading: VialReading, day: String, modifier: Modifier = Modifier, i
     val top = 15 * (textScale - 1) * 1.2f
     val height = 180 + top + 13 * (textScale - 1) * 1.4f
     val measurer = rememberTextMeasurer()
-    val words = remember(reading, isToday, colors, density) {
-        HeroWords(measurer, Density(density.density, textScale), reading, isToday, colors)
+    val words = remember(reading, isToday, showsNumbers, colors, density) {
+        HeroWords(measurer, Density(density.density, textScale), reading, isToday, showsNumbers, colors)
     }
     val settle = rememberSettle(reading, day, isToday)
-    val tilt = rememberTilt()
+    var isOnScreen by remember { mutableStateOf(false) }
+    val tilt = rememberTilt(isOnScreen)
 
     Box(
-        modifier.fillMaxWidth().height(height.dp).clearAndSetSemantics {
-            contentDescription = "Balance. ${reading.spoken(isToday)}"
+        modifier.fillMaxWidth().height(height.dp).onVisibilityChanged(minFractionVisible = 0.3f) { isOnScreen = it }.clearAndSetSemantics {
+            contentDescription = "Balance. ${reading.spoken(isToday, showsNumbers)}"
         },
     ) {
         Canvas(Modifier.matchParentSize()) {
-            inDp { width, _ -> translate(top = top) { groove(colors, 36f, 100f, width) } }
+            // The groove runs from edge to edge, also where the page is narrower than the screen.
+            inDp { width, _ -> translate(-width, top) { groove(colors, 36f, 100f, width * 3) } }
         }
         Canvas(Modifier.matchParentSize()) {
             inDp { width, _ ->
@@ -118,7 +129,12 @@ private const val GROOVE_BOTTOM = 136f
 
 /** The range label with its bracket, the pointer, and the words on the axis. */
 private class HeroWords(
-    measurer: TextMeasurer, private val words: Density, private val reading: VialReading, isToday: Boolean, private val palette: Palette,
+    measurer: TextMeasurer,
+    private val words: Density,
+    private val reading: VialReading,
+    isToday: Boolean,
+    showsNumbers: Boolean,
+    private val palette: Palette,
 ) {
     private fun TextMeasurer.word(text: String, color: Color, weight: Int = 500): TextLayoutResult =
         measure(text, fixedStyle(13.sp, weight, color), density = words, maxLines = 1)
@@ -137,7 +153,7 @@ private class HeroWords(
                     State.KNOWN -> if (isToday) "Today’s range" else "That day’s range"
                 },
             )
-            if (reading.state != State.UNKNOWN) {
+            if (reading.state != State.UNKNOWN && showsNumbers) {
                 withStyle(SpanStyle(palette.ink, fontWeight = FontWeight(650))) {
                     append(" ${reading.low.roundToInt()}–${reading.high.roundToInt()}")
                 }
@@ -278,9 +294,10 @@ private fun rememberSettle(reading: VialReading, day: String, isToday: Boolean):
         do {
             val t = withFrameNanos { it - start } / 1e9f
             settle.time.floatValue = t
-            if (!felt && t >= 0.45f && isToday && reading.hasBubble) {
+            if (!felt && t >= 0.45f) {
                 felt = true
-                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                // Nothing for too much: the phone doesn't scold.
+                if (isToday && reading.load != null && reading.load <= reading.high) view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
             }
         } while (t < Settle.REST)
         pending = false
@@ -292,12 +309,12 @@ fun Context.reducesMotion(): Boolean = Settings.Global.getFloat(contentResolver,
 
 /** Moves only the reflection on the glass. The bubble is data and never follows the hand. */
 @Composable
-private fun rememberTilt(): FloatState {
+private fun rememberTilt(isOnScreen: Boolean): FloatState {
     val context = LocalContext.current
     val offset = remember { mutableFloatStateOf(0f) }
-    LifecycleResumeEffect(Unit) {
+    LifecycleResumeEffect(isOnScreen) {
         val sensors = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
-        val sensor = sensors.getDefaultSensor(Sensor.TYPE_GRAVITY).takeUnless { context.reducesMotion() }
+        val sensor = sensors.getDefaultSensor(Sensor.TYPE_GRAVITY).takeIf { isOnScreen && !context.reducesMotion() }
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent) {
                 val next = (event.values[0] / SensorManager.GRAVITY_EARTH * 14).coerceIn(-8f, 8f)
