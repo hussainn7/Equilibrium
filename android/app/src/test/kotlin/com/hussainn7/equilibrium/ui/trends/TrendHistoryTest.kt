@@ -1,9 +1,12 @@
 package com.hussainn7.equilibrium.ui.trends
 
+import com.hussainn7.equilibrium.core.engine.Vital
+import com.hussainn7.equilibrium.core.model.DayRecord
 import com.hussainn7.equilibrium.core.model.HRVKind
 import com.hussainn7.equilibrium.ui.TODAY
 import com.hussainn7.equilibrium.ui.charts.ChartReading
 import com.hussainn7.equilibrium.ui.charts.ClockHours
+import com.hussainn7.equilibrium.ui.charts.Usual
 import com.hussainn7.equilibrium.ui.days
 import com.hussainn7.equilibrium.ui.daysAgo
 import com.hussainn7.equilibrium.ui.shell.PhoneSettings
@@ -47,6 +50,18 @@ class TrendHistoryTest {
     fun `only the current kind of HRV counts`() {
         val history = TrendHistory.of(days(10) { ago, day -> if (ago > 5) day.copy(hrvKind = HRVKind.SDNN) else day }, TODAY)
         assertEquals(6, history.days.count { it.hrv != null })
+    }
+
+    @Test
+    fun `a vital has the same usual as on its own page`() {
+        fun change(ago: Int, day: DayRecord) = day.copy(hrv = 50.0 + ago % 5 * 5)
+        val summaries = days(30, change = ::change)
+        val vital = summaries.getValue(TODAY).vital(Vital.HRV)!!
+        assertEquals(Usual(vital.normal!!, vital.low!!..vital.high!!), TrendHistory.of(summaries, TODAY).usual(TrendMeasure.HRV))
+        // Before last night is in, yesterday's still holds.
+        val unmeasured = days(30, today = DayRecord(TODAY), change = ::change)
+        assertNotNull(TrendHistory.of(unmeasured, TODAY).usual(TrendMeasure.HRV))
+        assertNull(TrendHistory.of(days(2), TODAY).usual(TrendMeasure.HRV))
     }
 
     @Test

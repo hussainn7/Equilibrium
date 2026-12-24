@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import com.hussainn7.equilibrium.core.engine.BalanceState
 import com.hussainn7.equilibrium.core.engine.DaySummary
 import com.hussainn7.equilibrium.core.engine.Stats
+import com.hussainn7.equilibrium.core.engine.Vital
 import com.hussainn7.equilibrium.core.model.DayKey
 import com.hussainn7.equilibrium.core.model.HRVKind
 import com.hussainn7.equilibrium.core.model.rounded
@@ -96,7 +97,12 @@ data class TrendDay(
  * @param typicalLoad the load of an ordinary day.
  */
 @Immutable
-class TrendHistory(val today: String, val days: List<TrendDay>, val typicalLoad: Double? = null) {
+class TrendHistory(
+    val today: String,
+    val days: List<TrendDay>,
+    val typicalLoad: Double? = null,
+    private val usualVitals: Map<TrendMeasure, Usual?> = emptyMap(),
+) {
     /** Exactly [count] days ending today. Days before the first one are empty. */
     fun last(count: Int): List<TrendDay> {
         if (days.size >= count) return days.takeLast(count)
@@ -107,7 +113,10 @@ class TrendHistory(val today: String, val days: List<TrendDay>, val typicalLoad:
     fun before(skipped: Int, count: Int): List<TrendDay> = days.dropLast(skipped).takeLast(count)
 
     /** Your usual for a value: the 30 days before today. */
-    fun usual(value: (TrendDay) -> Double?): Usual? = Usual.of(before(1, 30).mapNotNull(value))
+    fun usual(measure: TrendMeasure): Usual? = when (measure) {
+        TrendMeasure.HRV, TrendMeasure.RESTING_HR -> usualVitals[measure]
+        else -> Usual.of(before(1, 30).mapNotNull(measure.value))
+    }
 
     /**
      * Averages of seven days each, the last one ending today. At least a quarter of a year,
@@ -127,7 +136,11 @@ class TrendHistory(val today: String, val days: List<TrendDay>, val typicalLoad:
             val days = DayKey.keys(maxOf(first, DayKey.addDays(today, -363)), today).map { key ->
                 summaries[key]?.let { TrendDay.of(it, kind) } ?: TrendDay(key)
             }
-            return TrendHistory(today, days, summaries[today]?.balance?.typicalLoad)
+            // From the last night that has one, because today may not be measured yet.
+            val week = DayKey.last(7, today).reversed().mapNotNull { summaries[it] }
+            fun usual(vital: Vital) = week.firstNotNullOfOrNull { day -> day.vital(vital)?.let(Usual::of) }
+            val vitals = mapOf(TrendMeasure.HRV to usual(Vital.HRV), TrendMeasure.RESTING_HR to usual(Vital.RESTING_HR))
+            return TrendHistory(today, days, summaries[today]?.balance?.typicalLoad, vitals)
         }
     }
 }

@@ -39,6 +39,13 @@ struct Usual: Hashable {
         average = Stats.mean(values)
         range = Stats.usualRange(values)
     }
+
+    /// The range a vital is checked against, so it means the same on every screen.
+    init?(_ reading: VitalReading) {
+        guard let normal = reading.normal, let low = reading.low, let high = reading.high else { return nil }
+        average = normal
+        range = low...high
+    }
 }
 
 /// Numbers and names the way the app writes them.

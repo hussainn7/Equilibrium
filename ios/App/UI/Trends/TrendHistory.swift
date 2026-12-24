@@ -50,6 +50,7 @@ struct TrendHistory: Hashable {
     let days: [TrendDay]
     /// The load of an ordinary day.
     let typicalLoad: Double?
+    private let usualVitals: [TrendMeasure: Usual]
 
     init(summaries: [String: DaySummary], today: String) {
         self.today = today
@@ -59,6 +60,10 @@ struct TrendHistory: Hashable {
         days = DayKey.keys(from: max(known, DayKey.addDays(today, -363)), to: today).map { key in
             summaries[key].map { TrendDay($0, hrvKind: kind) } ?? TrendDay(day: key)
         }
+        // From the last night that has one, because today may not be measured yet.
+        let week = DayKey.last(7, endingAt: today).reversed().compactMap { summaries[$0] }
+        func usual(_ vital: Vital) -> Usual? { week.lazy.compactMap { $0.vital(vital).flatMap(Usual.init) }.first }
+        usualVitals = [.hrv: usual(.hrv), .restingHR: usual(.restingHR)].compactMapValues { $0 }
     }
 
     /// Exactly `count` days ending today. Days before the first one are empty.
@@ -72,7 +77,9 @@ struct TrendHistory: Hashable {
     func before(_ skipped: Int, _ count: Int) -> [TrendDay] { Array(days.dropLast(skipped).suffix(count)) }
 
     /// Your usual for a value: the 30 days before today.
-    func usual(_ value: (TrendDay) -> Double?) -> Usual? { Usual(before(1, 30).compactMap(value)) }
+    func usual(_ measure: TrendMeasure) -> Usual? {
+        measure == .hrv || measure == .restingHR ? usualVitals[measure] : Usual(before(1, 30).compactMap(measure.value))
+    }
 
     /// Averages of seven days each, the last one ending today. At least a quarter of a year,
     /// at most all of it, and no empty stretch before the first data beyond that.

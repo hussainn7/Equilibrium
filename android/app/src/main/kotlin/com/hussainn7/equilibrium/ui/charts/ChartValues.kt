@@ -5,6 +5,7 @@ import com.hussainn7.equilibrium.core.engine.Baseline
 import com.hussainn7.equilibrium.core.engine.BriefEngine
 import com.hussainn7.equilibrium.core.engine.DaySummary
 import com.hussainn7.equilibrium.core.engine.Stats
+import com.hussainn7.equilibrium.core.engine.VitalReading
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.max
@@ -45,6 +46,11 @@ data class Usual(val average: Double, val range: ClosedFloatingPointRange<Double
     companion object {
         fun of(values: List<Double>): Usual? =
             if (values.size < Baseline.RELIABLE_COUNT) null else Usual(Stats.mean(values), Stats.usualRange(values))
+
+        /** The range a vital is checked against, so it means the same on every screen. */
+        fun of(reading: VitalReading): Usual? {
+            return Usual(reading.normal ?: return null, (reading.low ?: return null)..(reading.high ?: return null))
+        }
     }
 }
 

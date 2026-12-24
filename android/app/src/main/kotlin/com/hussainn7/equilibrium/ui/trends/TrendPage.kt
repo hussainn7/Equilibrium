@@ -26,7 +26,7 @@ class TrendPage(
 
     // "Usual" is about the last month, so it says nothing about a year of averages.
     val usual: Map<TrendMeasure, Usual?> =
-        if (period == TrendPeriod.YEAR) emptyMap() else TrendMeasure.entries.associateWith { history.usual(it.value) }
+        if (period == TrendPeriod.YEAR) emptyMap() else TrendMeasure.entries.associateWith { history.usual(it) }
     val usualHours: UsualHours? = if (period == TrendPeriod.YEAR) null else UsualHours.of(history.before(1, 30).mapNotNull { it.hours })
     val regularity: String? =
         if (metric == TrendMetric.SLEEP) TrendStories.regularity(history.last(period.length).mapNotNull { it.hours }) else null

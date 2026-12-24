@@ -30,7 +30,7 @@ struct TrendPage {
 
         // "Usual" is about the last month, so it says nothing about a year of averages.
         var usual: [TrendMeasure: Usual] = [:]
-        if period != .year { for measure in TrendMeasure.allCases { usual[measure] = history.usual(measure.value) } }
+        if period != .year { for measure in TrendMeasure.allCases { usual[measure] = history.usual(measure) } }
         self.usual = usual
         usualHours = period == .year ? nil : UsualHours(history.before(1, 30).compactMap(\.hours))
         regularity = metric == .sleep ? TrendStories.regularity(history.last(period.length).compactMap(\.hours)) : nil
