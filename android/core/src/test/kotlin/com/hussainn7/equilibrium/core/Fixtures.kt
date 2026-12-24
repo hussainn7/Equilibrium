@@ -13,6 +13,8 @@ object Fixtures {
 
     val daysText: String get() = file("days.json")
     val expectedText: String get() = file("expected.json")
+    val assistantText: String get() = file("assistant.json")
+    val answerChecksText: String get() = file("answer-checks.json")
     val days: Map<String, DayRecord> get() = EquilibriumJson.decodeFromString(daysText)
 
     private fun file(name: String) = File(checkNotNull(System.getProperty("fixtures")), name).readText()

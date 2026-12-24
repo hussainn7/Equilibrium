@@ -146,6 +146,6 @@ object BriefEngine {
         }
     }
 
-    private fun list(items: List<String>): String =
+    internal fun list(items: List<String>): String =
         if (items.size < 2) items.joinToString() else items.dropLast(1).joinToString() + " and " + items.last()
 }
