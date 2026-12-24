@@ -36,7 +36,7 @@ fun SentPage() {
         if (day == null) {
             Opening(
                 "Nothing yet",
-                "There is no day to summarise, so there is nothing that could be sent. Come back once your data is in.",
+                "There is no day to summarize, so there is nothing that could be sent. Come back once your data is in.",
             )
         } else {
             Opening(

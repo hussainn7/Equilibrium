@@ -35,8 +35,8 @@ class ControlsTest {
     }
 
     @Test
-    fun `licences lose the breaks inside their paragraphs`() {
-        val text = "Copyright 2020\r\nThe Authors\r\n\r\n-----------\r\nSIL OPEN FONT LICENSE\r\n-----------\r\n\r\nPREAMBLE\r\nThe goals of\r\nthis licence"
-        assertEquals("Copyright 2020 The Authors\n\nSIL OPEN FONT LICENSE\n\nPREAMBLE\nThe goals of this licence", flowing(text))
+    fun `licenses lose the breaks inside their paragraphs`() {
+        val text = "Copyright 2020\r\nThe Authors\r\n\r\n-----------\r\nSIL OPEN FONT LICENSE\r\n-----------\r\n\r\nPREAMBLE\r\nThe goals of\r\nthis license"
+        assertEquals("Copyright 2020 The Authors\n\nSIL OPEN FONT LICENSE\n\nPREAMBLE\nThe goals of this license", flowing(text))
     }
 }

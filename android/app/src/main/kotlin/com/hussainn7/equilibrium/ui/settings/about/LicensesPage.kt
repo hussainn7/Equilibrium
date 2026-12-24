@@ -34,9 +34,9 @@ import kotlinx.coroutines.withContext
 
 /** What other people made that this app is built with. */
 @Composable
-fun LicencesPage() {
+fun LicensesPage() {
     val context = LocalContext.current
-    DetailScreen("Licences") {
+    DetailScreen("Licenses") {
         Opening(
             "Made with the work of others",
             "The lettering is National Park, drawn after the routed wooden signs in US national parks by Andrea Herstowski and " +
@@ -53,9 +53,9 @@ fun LicencesPage() {
             )
         }
         RowSection {
-            Licence("SIL Open Font License", "the typeface", R.raw.ofl)
+            License("SIL Open Font License", "the typeface", R.raw.ofl)
             Hairline()
-            Licence("Apache License 2.0", "the libraries except ML Kit", R.raw.apache_license)
+            License("Apache License 2.0", "the libraries except ML Kit", R.raw.apache_license)
         }
         Part("ML Kit") {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -67,7 +67,7 @@ fun LicencesPage() {
 }
 
 @Composable
-private fun Licence(name: String, covers: String, @RawRes file: Int) {
+private fun License(name: String, covers: String, @RawRes file: Int) {
     var isOpen by rememberSaveable { mutableStateOf(false) }
     val resources = LocalResources.current
     FoldingRow(name, covers, isOpen, { isOpen = !isOpen }) {

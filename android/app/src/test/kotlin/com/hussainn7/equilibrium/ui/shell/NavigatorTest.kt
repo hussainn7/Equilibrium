@@ -19,7 +19,7 @@ class NavigatorTest {
     @Test
     fun `every page of Settings and an open sheet are still there after Android rebuilds the screen`() {
         val pages = listOf(
-            SettingsPage.Source, SettingsPage.Connect, SettingsPage.Erase, SettingsPage.Scores, SettingsPage.Privacy, SettingsPage.Licences,
+            SettingsPage.Source, SettingsPage.Connect, SettingsPage.Erase, SettingsPage.Scores, SettingsPage.Privacy, SettingsPage.Licenses,
             SettingsPage.Choices, SettingsPage.Choice(AiChoice.LOCAL), SettingsPage.Models, SettingsPage.Sent, SettingsPage.Handoff(TODAY, "Why “low”?"),
         )
         val navigator = Navigator()

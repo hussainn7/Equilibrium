@@ -33,7 +33,7 @@ fun About() {
         Hairline()
         WebRow("Report a problem", null, "$SOURCE/issues")
         Hairline()
-        PageRow("Licences", SettingsPage.Licences, "typeface and libraries")
+        PageRow("Licenses", SettingsPage.Licenses, "typeface and libraries")
     }
     Column(Modifier.padding(start = margin, end = margin, top = 22.dp, bottom = 40.dp), Arrangement.spacedBy(8.dp)) {
         SmallPrint(

@@ -48,7 +48,7 @@ Code: [`LoadEngine.swift`](../ios/Core/Engine/LoadEngine.swift)
 
 The idea the app is named after: what you ask of your body should follow how well it has recovered.
 
-Today's range is centred on `your average load × (0.3 + 1.5 × recovery / 100)`, 9 points either side. The average covers your last 28 days, rest days included.
+Today's range is centered on `your average load × (0.3 + 1.5 × recovery / 100)`, 9 points either side. The average covers your last 28 days, rest days included.
 
 - **Below the range:** there is room to do more.
 - **Inside it:** you are in balance.

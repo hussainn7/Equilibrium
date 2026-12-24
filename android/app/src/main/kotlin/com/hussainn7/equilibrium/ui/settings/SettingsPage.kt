@@ -3,7 +3,7 @@ package com.hussainn7.equilibrium.ui.settings
 import androidx.compose.runtime.Composable
 import com.hussainn7.equilibrium.core.ai.AiChoice
 import com.hussainn7.equilibrium.ui.ask.HandoffPage
-import com.hussainn7.equilibrium.ui.settings.about.LicencesPage
+import com.hussainn7.equilibrium.ui.settings.about.LicensesPage
 import com.hussainn7.equilibrium.ui.settings.about.PrivacyPage
 import com.hussainn7.equilibrium.ui.settings.about.ScoresPage
 import com.hussainn7.equilibrium.ui.settings.assistant.ChoicePage
@@ -37,7 +37,7 @@ sealed interface SettingsPage {
     data object Privacy : SettingsPage
 
     @Serializable
-    data object Licences : SettingsPage
+    data object Licenses : SettingsPage
 
     /** Who writes the words. */
     @Serializable
@@ -72,7 +72,7 @@ fun SettingsPageScreen(page: SettingsPage) = when (page) {
     SettingsPage.Erase -> ErasePage()
     SettingsPage.Scores -> ScoresPage()
     SettingsPage.Privacy -> PrivacyPage()
-    SettingsPage.Licences -> LicencesPage()
+    SettingsPage.Licenses -> LicensesPage()
     SettingsPage.Choices -> ChoicesPage()
     is SettingsPage.Choice -> ChoicePage(page.choice)
     SettingsPage.Models -> ModelsPage()

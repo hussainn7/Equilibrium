@@ -12,7 +12,7 @@ struct SentPage: View {
                 Opening("This is all of it", "The text for \(dayName), exactly as a model gets it. If you ask something, your question follows at the end, together with the last question and answer.")
                 Exact(text: text)
             } else {
-                Opening("Nothing yet", "There is no day to summarise, so there is nothing that could be sent. Come back once your data is in.")
+                Opening("Nothing yet", "There is no day to summarize, so there is nothing that could be sent. Come back once your data is in.")
             }
             EngravedRule()
             Button { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.25)) { showsInstructions.toggle() } } label: {
