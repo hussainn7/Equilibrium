@@ -71,7 +71,7 @@ struct AskScreen: View {
                 }
             }
         }
-        RowSection("Your own question", note: assistant.isReady ? nil : ownQuestion) {
+        RowSection("Your own question", note: ownQuestion) {
             if !assistant.isReady {
                 PageLink("Choose who answers", page: AssistantPage.choices)
                 Hairline()
@@ -79,7 +79,7 @@ struct AskScreen: View {
             PageLink("Ask in another app", detail: "ChatGPT, Claude or Gemini", page: Handover(question: exchanges.last?.question ?? ""))
         }
         Text(assistant.isReady
-             ? "\(assistant.settings.choice.writer) answers from your numbers. Each sentence is checked against them before you see it. It can still be wrong and is not medical advice."
+             ? "An answer can still be wrong, and none is medical advice. If something worries you, talk to a doctor."
              : "Not medical advice. If something worries you, talk to a doctor.")
             .type(.label).foregroundStyle(Palette.ink2)
             .padding(.horizontal, margin)
@@ -103,6 +103,9 @@ struct AskScreen: View {
     }
 
     private var ownQuestion: String {
+        if assistant.isReady {
+            return "Write it below. \(assistant.settings.choice.writer) answers from your numbers, and each sentence is checked against them before you see it."
+        }
         switch assistant.settings.choice {
         case .onDevice: return "This needs a language model. \(assistant.onDevice.whyNot) There are other ways, also free ones."
         case .off: return "This needs a language model, and you chose to use none."
