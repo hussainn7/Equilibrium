@@ -1,0 +1,298 @@
+import Foundation
+import Observation
+import WidgetKit
+
+/// What went wrong, in words for the person using the app.
+struct AppProblem: Identifiable, Equatable {
+    enum Fix: Equatable { case reconnectGoogle, openHealth }
+
+    let id = UUID()
+    let message: String
+    var fix: Fix?
+
+    static func == (a: AppProblem, b: AppProblem) -> Bool { a.message == b.message && a.fix == b.fix }
+}
+
+/// The single source of truth for the UI. Holds the days, the scores made from them and
+/// the state of syncing. Heavy work happens off the main thread.
+@MainActor
+@Observable
+final class AppModel {
+    var settings: Settings {
+        didSet {
+            guard settings != oldValue else { return }
+            settings.save()
+            if settings.analysis != oldValue.analysis { Task { await analyze() } }
+        }
+    }
+
+    private(set) var isLoading = true
+    private(set) var days: [String: DayRecord] = [:]
+    private(set) var summaries: [String: DaySummary] = [:]
+    private(set) var journal: [String: JournalEntry] = [:]
+
+    private(set) var isSyncing = false
+    private(set) var progress: SyncProgress?
+    private(set) var lastSync: Date?
+    private(set) var syncLog: [SyncLogEntry] = []
+    var problem: AppProblem?
+
+    /// Changes at midnight and when the app comes back to the front.
+    private(set) var today = DayKey.today()
+    var selectedDay = DayKey.today()
+
+    private let store: DayStore
+    private let auth: GoogleAuth
+    private let endpoints: GoogleEndpoints
+    private let webSignIn = WebSignIn()
+    private let defaults = UserDefaults.standard
+    private static let lastSyncKey = "lastSync"
+
+    init() {
+        endpoints = Self.googleEndpoints
+        store = DayStore(directory: AppGroup.directory)
+        auth = GoogleAuth(endpoints: endpoints)
+        settings = Settings.load()
+        lastSync = defaults.object(forKey: Self.lastSyncKey) as? Date
+    }
+
+    /// `-mockGoogle http://127.0.0.1:8787` points a debug build at tools/mock-google-health.
+    private static var googleEndpoints: GoogleEndpoints {
+        #if DEBUG
+        if let mock = UserDefaults.standard.string(forKey: "mockGoogle"), let url = URL(string: mock) { return .mock(url) }
+        #endif
+        return .production
+    }
+
+    // MARK: Reading
+
+    func summary(_ key: String) -> DaySummary? { summaries[key] }
+    var selected: DaySummary? { summaries[selectedDay] }
+    var isDemo: Bool { settings.source == .demo }
+    var isConnected: Bool { settings.source == .appleHealth || settings.source == .google }
+    var hasData: Bool { !summaries.isEmpty }
+
+    func brief(for key: String) -> Brief? {
+        summaries[key].map {
+            BriefEngine.brief(for: $0, isToday: key == today, hour: Calendar.current.component(.hour, from: Date()))
+        }
+    }
+
+    /// One value per day, oldest first; days without a value are skipped.
+    func series(_ count: Int, endingAt key: String? = nil, _ value: (DaySummary) -> Double?) -> [(day: String, value: Double)] {
+        DayKey.last(count, endingAt: key ?? today).compactMap { day in
+            summaries[day].flatMap(value).map { (day, $0) }
+        }
+    }
+
+    var factorEffects: [FactorEffect] {
+        JournalEngine.effects(entries: journal, recoveryByDay: summaries.compactMapValues { $0.recovery?.score })
+    }
+
+    // MARK: Lifecycle
+
+    func load() async {
+        guard isLoading else { return }
+        days = await store.loadDays()
+        journal = await store.loadJournal()
+        if isDemo { await startDemo() } else { await analyze() }
+        isLoading = false
+        await refreshIfStale()
+    }
+
+    func becameActive() async {
+        let now = DayKey.today()
+        if now != today {
+            if selectedDay == today { selectedDay = now }
+            today = now
+            if isDemo { await startDemo() } else { await analyze() }
+        }
+        await refreshIfStale()
+    }
+
+    private func refreshIfStale() async {
+        guard !isLoading, isConnected else { return }
+        if let lastSync, Date().timeIntervalSince(lastSync) < 15 * 60 { return }
+        await sync()
+    }
+
+    private func analyze() async {
+        let days = days, config = settings.analysis
+        summaries = await Task.detached(priority: .userInitiated) { Analyzer.run(days, config: config) }.value
+        publishSnapshot()
+    }
+
+    private func publishSnapshot() {
+        // Keep showing the last good day until today has something to show.
+        let key = summaries[today] != nil ? today : summaries.keys.max()
+        guard let key, let brief = brief(for: key),
+              let snapshot = Snapshot(summaries: summaries, today: key, brief: brief, isDemo: isDemo, now: lastSync ?? Date()) else {
+            try? FileManager.default.removeItem(at: AppGroup.directory.appending(path: Snapshot.fileName))
+            WidgetCenter.shared.reloadAllTimelines()
+            return
+        }
+        try? snapshot.write(to: AppGroup.directory)
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    // MARK: Connecting
+
+    func startDemo() async {
+        let demo = await Task.detached { DemoData.generate() }.value
+        days = demo.days
+        journal = demo.journal
+        settings.source = .demo
+        await analyze()
+    }
+
+    func connectAppleHealth() async {
+        guard AppleHealthSource.isAvailable else {
+            problem = AppProblem(message: "Apple Health isn’t available on this device.")
+            return
+        }
+        do {
+            try await AppleHealthSource.requestAccess()
+        } catch {
+            problem = AppProblem(message: "Apple Health didn’t open: \(error.localizedDescription)")
+            return
+        }
+        await use(.appleHealth)
+        if problem == nil, !hasData {
+            // HealthKit never says whether reading was refused; it just returns nothing.
+            problem = AppProblem(
+                message: "Nothing found in Apple Health yet. In the Google Health app, turn on Apple Health under Connections, and check that Equilibrium may read your data.",
+                fix: .openHealth
+            )
+        }
+    }
+
+    func connectGoogle() async {
+        let config = GoogleOAuthConfig(clientID: settings.googleClientID)
+        guard let scheme = config.callbackScheme else {
+            problem = AppProblem(message: AuthError.invalidClientID.localizedDescription)
+            return
+        }
+        let pkce = PKCE(), state = UUID().uuidString
+        guard let url = auth.authorizationURL(config: config, pkce: pkce, state: state) else { return }
+        do {
+            let callback = try await webSignIn.open(url, callbackScheme: scheme)
+            try await auth.exchange(code: GoogleAuth.code(from: callback, state: state), pkce: pkce, config: config)
+        } catch AuthError.declined {
+            return
+        } catch {
+            problem = AppProblem(message: error.localizedDescription)
+            return
+        }
+        await use(.google)
+    }
+
+    private func use(_ source: DataSource) async {
+        problem = nil
+        if isDemo {
+            days = [:]
+            journal = [:]
+            summaries = [:]
+            try? await store.save(journal: [:])
+        } else if settings.source != source {
+            // A different source fills in different things, so look at the whole history again.
+            for key in days.keys {
+                days[key]?.syncedAt = nil
+                days[key]?.hrSyncedAt = nil
+            }
+        }
+        settings.source = source
+        selectedDay = today
+        await sync()
+    }
+
+    // MARK: Syncing
+
+    func sync() async {
+        guard !isSyncing, isConnected else { return }
+        isSyncing = true
+        progress = nil
+        defer {
+            isSyncing = false
+            progress = nil
+        }
+
+        let source: HealthSource
+        let config = GoogleOAuthConfig(clientID: settings.googleClientID)
+        let client = GoogleHealthClient(base: endpoints.health) { [auth] in
+            try await auth.accessToken(config: config, forceRefresh: $0)
+        }
+        if settings.source == .google {
+            source = GoogleHealthSource(client: client)
+            if !settings.ageIsManual, let age = try? await client.age() { settings.age = age }
+        } else {
+            source = AppleHealthSource()
+        }
+
+        do {
+            let outcome = try await SyncEngine.run(source, existing: days, window: .next(after: days)) { progress in
+                Task { @MainActor [weak self] in self?.progress = progress }
+            }
+            if let error = outcome.authError {
+                problem = AppProblem(message: error.localizedDescription, fix: .reconnectGoogle)
+                return
+            }
+            days = outcome.days
+            syncLog = outcome.log
+            if outcome.loadedAnything || outcome.failures.isEmpty {
+                lastSync = Date()
+                defaults.set(lastSync, forKey: Self.lastSyncKey)
+                problem = nil
+            } else {
+                problem = AppProblem(message: outcome.failures.first?.message ?? "Couldn’t sync right now.")
+            }
+            await analyze()
+            try await store.save(days: days)
+        } catch is CancellationError {
+            return
+        } catch {
+            problem = AppProblem(message: "Couldn’t save your data: \(error.localizedDescription)")
+        }
+    }
+
+    // MARK: Journal
+
+    func setJournal(_ entry: JournalEntry) {
+        journal[entry.date] = entry.factors.isEmpty && (entry.note ?? "").isEmpty ? JournalEntry(date: entry.date) : entry
+        guard !isDemo else { return }
+        let journal = journal
+        Task { try? await store.save(journal: journal) }
+    }
+
+    // MARK: Data ownership
+
+    struct Export: Codable {
+        var version = 1
+        var days: [String: DayRecord]
+        var journal: [String: JournalEntry]
+    }
+
+    func exportFile() throws -> URL {
+        let url = URL.temporaryDirectory.appending(path: "Equilibrium \(today).json")
+        try DayStore.encoder.encode(Export(days: days, journal: journal)).write(to: url, options: .atomic)
+        return url
+    }
+
+    func disconnect() {
+        if settings.source == .google { auth.disconnect() }
+        settings.source = .none
+    }
+
+    /// Removes everything the app has stored on this phone.
+    func eraseEverything() async {
+        auth.disconnect()
+        await store.wipe()
+        days = [:]
+        journal = [:]
+        summaries = [:]
+        syncLog = []
+        lastSync = nil
+        defaults.removeObject(forKey: Self.lastSyncKey)
+        settings = Settings()
+        publishSnapshot()
+    }
+}
