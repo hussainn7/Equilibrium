@@ -6,6 +6,7 @@ import com.hussainn7.equilibrium.core.ai.AiProblem
 import com.hussainn7.equilibrium.core.ai.AiSettings
 import com.hussainn7.equilibrium.core.ai.Exchange
 import com.hussainn7.equilibrium.core.ai.OnDeviceStatus
+import com.hussainn7.equilibrium.core.ai.Provider
 
 /** Everything screens need to know about the assistant, as of one moment. */
 data class AssistantState(
@@ -35,7 +36,11 @@ data class AssistantState(
         else -> choice in connected && !needsConsent(choice)
     }
 
-    fun needsConsent(choice: AiChoice): Boolean = choice.sendsDataToCompany && choice !in settings.consented
+    /** A computer of one's own counts too when its address may lie outside the home network. */
+    fun needsConsent(choice: AiChoice): Boolean {
+        val leaves = if (choice == AiChoice.LOCAL) Provider.local(settings.localAddress)?.mayLeaveHome == true else choice.sendsDataToCompany
+        return leaves && choice !in settings.consented
+    }
 }
 
 data class ConnectFailure(val choice: AiChoice, val problem: AiProblem, val message: String)

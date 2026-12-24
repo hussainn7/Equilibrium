@@ -52,6 +52,8 @@ class ProviderTest {
         assertEquals("http://mac.local:1234/v1", url("mac.local:1234/v1/"))
         assertEquals("https://my-server.example/api/v1", url("https://my-server.example/api"))
         for (bad in listOf("", "  ", "http://", "two words", "ftp://mac.local")) assertNull(url(bad), bad)
+        assertFalse(Provider.local("192.168.1.20:11434")!!.mayLeaveHome)
+        assertTrue(Provider.local("https://my-server.example")!!.mayLeaveHome)
     }
 
     // Reading answers

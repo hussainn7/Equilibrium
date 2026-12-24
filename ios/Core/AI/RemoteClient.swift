@@ -39,9 +39,46 @@ public struct Provider: Codable, Hashable, Sendable, Identifiable {
         baseURL: URL(string: "https://generativelanguage.googleapis.com/v1beta/openai")!,
         preferredModels: ["gemini-3.5-flash-lite", "gemini-helium"]
     )
-    /// For example http://192.168.1.20:11434/v1 or http://mac.local:1234/v1.
-    public static func local(_ baseURL: URL) -> Provider {
-        Provider(id: "local", name: "My computer", format: .chatCompletions, baseURL: baseURL, preferredModels: [])
+    /// A model on the person's own computer. Accepts "mac.local:1234", "192.168.1.20:11434"
+    /// and full addresses; nil for anything else.
+    public static func local(_ address: String) -> Provider? {
+        var text = address.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return nil }
+        if !text.contains("://") { text = "http://" + text }
+        while text.hasSuffix("/") { text.removeLast() }
+        if !text.hasSuffix("/v1") { text += "/v1" }
+        guard let url = URL(string: text), url.host?.isEmpty == false,
+              ["http", "https"].contains(url.scheme?.lowercased()) else { return nil }
+        return Provider(id: "local", name: "My computer", format: .chatCompletions, baseURL: url, preferredModels: [])
+    }
+
+    /// Plain http can be read on the way, so it only goes to addresses that exist at home.
+    public var isPrivateEnough: Bool {
+        baseURL.scheme?.lowercased() == "https" || HomeNetwork.contains(baseURL.host ?? "")
+    }
+
+    /// An https address may lie anywhere, so the person is asked before numbers go there.
+    public var mayLeaveHome: Bool { id != "local" || baseURL.scheme?.lowercased() == "https" }
+}
+
+/// The addresses that are never reached through the internet.
+enum HomeNetwork {
+    static func contains(_ host: String) -> Bool {
+        let host = host.lowercased().trimmingCharacters(in: ["[", "]", "."])
+        if host.contains(":") {
+            // Loopback, link-local fe80::/10 and unique local fc00::/7.
+            let start = UInt16(host.prefix { $0 != ":" }, radix: 16) ?? 0
+            return host == "::1" || (0xfe80...0xfebf).contains(start) || (0xfc00...0xfdff).contains(start)
+        }
+        let parts = host.split(separator: ".", omittingEmptySubsequences: false).map { UInt8($0) }
+        if parts.count == 4, let a = parts[0], let b = parts[1], parts[2] != nil, parts[3] != nil {
+            switch (a, b) {
+            case (127, _), (10, _), (192, 168), (169, 254), (172, 16...31): return true
+            default: return false
+            }
+        }
+        // A name like "mac" or "mac.local". A bare number would be an address in disguise.
+        return host.first?.isLetter == true && (!host.contains(".") || host.hasSuffix(".local"))
     }
 }
 
@@ -194,14 +231,17 @@ public struct RemoteClient: Sendable {
 
     static func models(from data: Data) -> [Model] {
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return [] }
-        // The ChatGPT plan answers with "models", everyone else with "data".
-        let items = (root["models"] ?? root["data"]) as? [[String: Any]] ?? []
-        return items.compactMap { item in
-            if let visibility = item["visibility"] as? String, visibility != "list" { return nil }
-            guard var id = (item["slug"] ?? item["id"]) as? String else { return nil }
-            if id.hasPrefix("models/") { id.removeFirst("models/".count) } // Gemini
-            return Model(id: id, name: (item["display_name"] ?? item["name"]) as? String ?? id)
-        }
+        // The ChatGPT plan lists "models" with slugs, everyone else "data" with ids.
+        // llama.cpp sends both, and its "models" have neither.
+        let lists = ["models", "data"].map { key in (root[key] as? [[String: Any]] ?? []).compactMap(model) }
+        return lists.first { !$0.isEmpty } ?? []
+    }
+
+    private static func model(from item: [String: Any]) -> Model? {
+        if let visibility = item["visibility"] as? String, visibility != "list" { return nil }
+        guard var id = item["slug"] as? String ?? item["id"] as? String else { return nil }
+        if id.hasPrefix("models/") { id.removeFirst("models/".count) } // Gemini
+        return Model(id: id, name: item["display_name"] as? String ?? item["name"] as? String ?? id)
     }
 
     public func defaultModel(from available: [Model]) -> String? {
@@ -215,7 +255,7 @@ public struct RemoteClient: Sendable {
             ?? ((try? JSONSerialization.jsonObject(with: body)) as? [[String: Any]])?.first // Gemini wraps errors in a list
         let inner = root?["error"] as? [String: Any]
         let code = (inner?["code"] as? String) ?? ((root?["detail"] as? [String: Any])?["code"] as? String) ?? ""
-        let message = (inner?["message"] ?? root?["detail"] ?? root?["error"]) as? String ?? ""
+        let message = inner?["message"] as? String ?? root?["detail"] as? String ?? root?["error"] as? String ?? ""
         switch (status, code) {
         case (_, "subscription_sharing_usage_limit_exceeded"), (_, "subscription_sharing_usage_unavailable"): return .planLimit
         case (_, "insufficient_quota"), (402, _): return .noCredit
@@ -244,7 +284,8 @@ struct StreamParser {
         guard let event = try? JSONSerialization.jsonObject(with: Data(payload.utf8)) as? [String: Any] else { return nil }
 
         if format == .chatCompletions {
-            if event["error"] != nil { throw RemoteClient.error(status: 200, body: Data(payload.utf8), retryAfter: nil) }
+            // Some servers send "error": null with every piece.
+            if let error = event["error"], !(error is NSNull) { throw RemoteClient.error(status: 200, body: Data(payload.utf8), retryAfter: nil) }
             let choice = (event["choices"] as? [[String: Any]])?.first
             if choice?["finish_reason"] as? String == "length" { throw RemoteError.cutOff }
             if choice?["finish_reason"] as? String == "content_filter" { throw RemoteError.refused }

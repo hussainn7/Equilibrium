@@ -89,7 +89,7 @@ struct Exchange: Identifiable, Equatable {
 }
 
 enum AssistantError: LocalizedError {
-    case notConnected, needsConsent, unreliable, badAddress
+    case notConnected, needsConsent, unreliable, badAddress, notPrivate
 
     var errorDescription: String? {
         switch self {
@@ -97,6 +97,7 @@ enum AssistantError: LocalizedError {
         case .needsConsent: return "Allow sending your numbers first."
         case .unreliable: return "The answer didn’t match your data, so it isn’t shown. Try asking differently."
         case .badAddress: return "Enter an address like 192.168.1.20:11434."
+        case .notPrivate: return "Use an https address. Plain http only works with addresses in your own network, like 192.168.1.20."
         }
     }
 }
@@ -130,6 +131,8 @@ final class Assistant {
     private let mock: URL?
     private var refreshTask: Task<ChatGPTSession, Error>?
     private var answerTask: Task<Void, Never>?
+    /// Counts up when everything is erased, so that work begun before can't bring anything back.
+    private var erasures = 0
 
     private static let settingsKey = "assistant"
     private static let writtenKey = "assistantBriefs"
@@ -168,7 +171,8 @@ final class Assistant {
     }
 
     func needsConsent(_ choice: AIChoice) -> Bool {
-        choice.sendsDataToCompany && !settings.consented.contains(choice.rawValue)
+        let leaves = choice == .local ? Provider.local(settings.localAddress)?.mayLeaveHome == true : choice.sendsDataToCompany
+        return leaves && !settings.consented.contains(choice.rawValue)
     }
 
     func allow(_ choice: AIChoice) { settings.consented.insert(choice.rawValue) }
@@ -215,8 +219,7 @@ final class Assistant {
 
     func connectLocal(_ address: String) async throws {
         try await connecting {
-            guard let url = Self.localURL(address) else { throw AssistantError.badAddress }
-            let client = RemoteClient(provider: .local(url), credential: nil)
+            let client = try localClient(address)
             let found: [RemoteClient.Model]
             do {
                 found = try await client.models()
@@ -226,21 +229,18 @@ final class Assistant {
                 found = try await client.models()
             }
             settings.localAddress = address
+            // Permission was for the address before.
+            settings.consented.remove(AIChoice.local.rawValue)
             connected.insert(.local)
             settings.choice = .local
             models = found
         }
     }
 
-    /// Accepts "mac.local:1234", "192.168.1.20:11434" and full addresses.
-    static func localURL(_ text: String) -> URL? {
-        var text = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { return nil }
-        if !text.contains("://") { text = "http://" + text }
-        while text.hasSuffix("/") { text.removeLast() }
-        if !text.hasSuffix("/v1") { text += "/v1" }
-        guard let url = URL(string: text), url.host?.isEmpty == false else { return nil }
-        return url
+    private func localClient(_ address: String) throws -> RemoteClient {
+        guard let provider = Provider.local(address) else { throw AssistantError.badAddress }
+        guard provider.isPrivateEnough else { throw AssistantError.notPrivate }
+        return RemoteClient(provider: provider, credential: nil)
     }
 
     func disconnect(_ choice: AIChoice) {
@@ -252,6 +252,7 @@ final class Assistant {
     }
 
     func eraseEverything() {
+        erasures += 1
         answerTask?.cancel()
         AIChoice.allCases.forEach { secrets.delete($0.rawValue) }
         [Self.settingsKey, Self.writtenKey, Self.hostKey, Self.chatGPTClientKey].forEach(defaults.removeObject)
@@ -264,7 +265,10 @@ final class Assistant {
     private func connecting(_ work: () async throws -> Void) async throws {
         isConnecting = true
         defer { isConnecting = false }
+        let before = erasures
         try await work()
+        // Erased meanwhile, so what has just arrived goes too.
+        if erasures != before { eraseEverything() }
     }
 
     private func save(_ key: String, for choice: AIChoice) {
@@ -305,8 +309,9 @@ final class Assistant {
         guard settings.writesBrief, isReady, let recovery = day.recovery, !recovery.isCalibrating else { return nil }
         let key = [day.date, "\(recovery.score)", day.balance.state.rawValue, settings.choice.rawValue].joined(separator: "|")
         if let text = written[key] { return text }
+        let before = erasures
         guard let text = try? await generate([ChatMessage(.user, Prompts.brief(context))], sources: [context.rendered()], onText: { _ in }),
-              text.count < 320 else { return nil }
+              text.count < 320, erasures == before else { return nil }
         written = written.filter { $0.key > DayKey.addDays(day.date, -3) }
         written[key] = text
         defaults.set(written, forKey: Self.writtenKey)
@@ -412,8 +417,7 @@ final class Assistant {
         case .chatGPT:
             return client(.chatGPT, credential: try await chatGPTToken())
         case .local:
-            guard let url = Self.localURL(settings.localAddress) else { throw AssistantError.badAddress }
-            return RemoteClient(provider: .local(url), credential: nil)
+            return try localClient(settings.localAddress)
         default:
             guard let data = secrets.read(settings.choice.rawValue) else { throw AssistantError.notConnected }
             return client(settings.choice, credential: String(decoding: data, as: UTF8.self))
@@ -443,13 +447,15 @@ final class Assistant {
         guard let data = secrets.read(AIChoice.chatGPT.rawValue),
               let session = try? JSONDecoder().decode(ChatGPTSession.self, from: data) else { throw AssistantError.notConnected }
         guard session.expiresSoon else { return session.accessToken }
-        if refreshTask == nil {
-            let login = chatGPTLogin
-            refreshTask = Task { try await login.refresh(session) }
+        let task = refreshTask ?? Task {
+            defer { refreshTask = nil }
+            let fresh = try await chatGPTLogin.refresh(session)
+            // Disconnected or signed in again meanwhile: this session is over.
+            guard secrets.read(AIChoice.chatGPT.rawValue) == data else { throw AssistantError.notConnected }
+            secrets.write(AIChoice.chatGPT.rawValue, try JSONEncoder().encode(fresh))
+            return fresh
         }
-        defer { refreshTask = nil }
-        guard let fresh = try await refreshTask?.value else { throw AssistantError.notConnected }
-        secrets.write(AIChoice.chatGPT.rawValue, try JSONEncoder().encode(fresh))
-        return fresh.accessToken
+        refreshTask = task
+        return try await task.value.accessToken
     }
 }

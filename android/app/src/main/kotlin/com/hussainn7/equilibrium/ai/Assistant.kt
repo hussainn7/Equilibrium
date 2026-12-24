@@ -105,7 +105,8 @@ class Assistant(
     /** @param address "192.168.1.20:11434", "mac.local:1234" or a full address. */
     fun connectLocal(address: String): Job = connecting(AiChoice.LOCAL) {
         val models = localClient(address).models()
-        applySettings { it.copy(localAddress = address.trim()) }
+        // Permission was for the address before.
+        applySettings { it.copy(localAddress = address.trim(), consented = it.consented - AiChoice.LOCAL) }
         connected(AiChoice.LOCAL, models)
     }
 

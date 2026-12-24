@@ -261,6 +261,17 @@ class AssistantTest {
     }
 
     @Test
+    fun anAddressThatMayLieAnywhereNeedsConsent() {
+        val away = AssistantState(
+            AiSettings(choice = AiChoice.LOCAL, localAddress = "https://my-server.example"),
+            connected = setOf(AiChoice.LOCAL),
+        )
+        assertTrue(away.needsConsent(AiChoice.LOCAL))
+        assertFalse(away.isReady)
+        assertTrue(away.copy(settings = away.settings.copy(consented = setOf(AiChoice.LOCAL))).isReady)
+    }
+
+    @Test
     fun aComputerAtHomeNeedsNoConsent() = OneReplyServer("HTTP/1.1 200 OK\n\n{\"data\":[{\"id\":\"small-model\"}]}").use { server ->
         runBlocking {
             val assistant = assistant()

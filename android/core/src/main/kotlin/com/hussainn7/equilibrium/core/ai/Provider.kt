@@ -25,6 +25,9 @@ data class Provider(
     fun defaultModel(available: List<AiModel>): AiModel? =
         preferredModels.firstNotNullOfOrNull { id -> available.firstOrNull { it.id == id } } ?: available.firstOrNull()
 
+    /** Plain http only works at home, but an https address may lie anywhere, so the person is asked first. */
+    val mayLeaveHome: Boolean get() = id != LOCAL_ID || baseUrl.startsWith("https", ignoreCase = true)
+
     companion object {
         internal const val LOCAL_ID = "local"
 

@@ -70,7 +70,9 @@ final class AssistantTests: XCTestCase {
         XCTAssertTrue(ChatGPTLogin.isValid(idToken: token(good), clientID: "oaiapp_1", nonce: "n"))
         XCTAssertFalse(ChatGPTLogin.isValid(idToken: token(good), clientID: "oaiapp_2", nonce: "n"))
         XCTAssertFalse(ChatGPTLogin.isValid(idToken: token(good), clientID: "oaiapp_1", nonce: "other"))
-        XCTAssertFalse(ChatGPTLogin.isValid(idToken: token(good.merging(["iss": "https://evil.example"]) { $1 }), clientID: "oaiapp_1", nonce: "n"))
+        for issuer in ["https://evil.example", "https://notopenai.com", "https://openai.com.evil.example", "auth.openai.com"] {
+            XCTAssertFalse(ChatGPTLogin.isValid(idToken: token(good.merging(["iss": issuer]) { $1 }), clientID: "oaiapp_1", nonce: "n"), issuer)
+        }
         XCTAssertFalse(ChatGPTLogin.isValid(idToken: nil, clientID: "oaiapp_1", nonce: "n"))
     }
 
@@ -78,11 +80,45 @@ final class AssistantTests: XCTestCase {
         var chat = StreamParser(format: .chatCompletions)
         XCTAssertNil(try chat.text(from: ": OPENROUTER PROCESSING"))
         XCTAssertEqual(try chat.text(from: #"data: {"choices":[{"delta":{"content":"Hi"}}]}"#), "Hi")
+        XCTAssertEqual(try chat.text(from: #"data: {"choices":[{"delta":{"content":"!"},"finish_reason":null}],"error":null}"#), "!")
+        XCTAssertThrowsError(try chat.text(from: #"data: {"error":{"code":502,"message":"Busy"}}"#)) {
+            XCTAssertEqual($0 as? RemoteError, .server(status: 200, message: "Busy"))
+        }
         _ = try chat.text(from: "data: [DONE]")
         XCTAssertTrue(chat.isDone)
         var claude = StreamParser(format: .anthropic)
         XCTAssertNil(try claude.text(from: #"data: {"type":"content_block_delta","delta":{"type":"thinking_delta","thinking":"x"}}"#))
         XCTAssertThrowsError(try claude.text(from: #"data: {"type":"message_delta","delta":{"stop_reason":"refusal"}}"#))
+    }
+
+    func testModelListsAreRead() {
+        func models(_ reply: String) -> [String] { RemoteClient.models(from: Data(reply.utf8)).map { "\($0.id) \($0.name)" } }
+        XCTAssertEqual(models(#"{"models":[{"slug":"a","visibility":"hide"},{"slug":"b","display_name":"B","visibility":"list"}]}"#), ["b B"])
+        XCTAssertEqual(models(#"{"data":[{"id":"models/gemini-helium","display_name":null}]}"#), ["gemini-helium gemini-helium"])
+        // llama.cpp
+        XCTAssertEqual(models(#"{"models":[{"name":"qwen","model":"qwen"}],"object":"list","data":[{"id":"qwen"}]}"#), ["qwen qwen"])
+        XCTAssertEqual(models("<html>"), [])
+    }
+
+    func testLocalAddressesComeInManyShapes() {
+        func url(_ text: String) -> String? { Provider.local(text)?.baseURL.absoluteString }
+        XCTAssertEqual(url(" 192.168.1.20:11434 "), "http://192.168.1.20:11434/v1")
+        XCTAssertEqual(url("mac.local:1234/v1/"), "http://mac.local:1234/v1")
+        XCTAssertEqual(url("https://my-server.example/api"), "https://my-server.example/api/v1")
+        for bad in ["", "  ", "http://", "ftp://mac.local"] { XCTAssertNil(url(bad), bad) }
+    }
+
+    func testPlainHTTPStaysAtHome() throws {
+        func provider(_ address: String) throws -> Provider { try XCTUnwrap(Provider.local(address), address) }
+        for home in ["127.0.0.1", "10.0.0.2", "172.16.0.1", "192.168.1.20:11434", "169.254.1.1", "[::1]:80", "[fe80::1]", "[fd12:3456::1]", "mac", "Mac.local:1234"] {
+            XCTAssertTrue(try provider(home).isPrivateEnough, home)
+            XCTAssertFalse(try provider(home).mayLeaveHome, home)
+        }
+        for away in ["8.8.8.8", "172.32.0.1", "192.169.0.1", "134744072", "[2001:4860:4860::8888]", "[::ffff:8.8.8.8]", "my-server.example", "10.example"] {
+            XCTAssertFalse(try provider(away).isPrivateEnough, away)
+        }
+        XCTAssertTrue(try provider("https://my-server.example").isPrivateEnough)
+        XCTAssertTrue(try provider("https://my-server.example").mayLeaveHome)
     }
 
     // MARK: Against tools/mock-ai, when MOCK_AI is set
