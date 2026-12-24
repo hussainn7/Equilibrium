@@ -102,9 +102,18 @@ struct ThreeValues: View {
             // Without three nights to compare with, a score would be made up.
             let isKnown = recovery.components.contains { $0.normal != nil }
             words = isKnown ? Words.recovery(day, usual: page.usualRecovery) : "learning"
-            if isKnown { value = .text(model.settings.hideScores ? recovery.zone.word : "\(recovery.score)") }
+            if isKnown { value = .text(model.settings.hideScores ? word(recovery.zone) : "\(recovery.score)") }
         }
         return Item(title: "Recovery", value: value, comparison: words, route: .recovery(page.key))
+    }
+
+    /// For people who switched scores off.
+    private func word(_ zone: Zone) -> String {
+        switch zone {
+        case .high: return "High"
+        case .medium: return "Medium"
+        case .low: return "Low"
+        }
     }
 
     private var sleep: Item {
@@ -149,17 +158,6 @@ struct MissingValue: View {
         Text("0").type(.value).hidden()
             .overlay(alignment: .leading) { Palette.tick.frame(width: 22, height: 2.4) }
             .accessibilityHidden(true)
-    }
-}
-
-extension Zone {
-    /// For people who switched scores off.
-    var word: String {
-        switch self {
-        case .high: return "High"
-        case .medium: return "Medium"
-        case .low: return "Low"
-        }
     }
 }
 
