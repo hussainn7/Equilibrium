@@ -21,5 +21,10 @@
             android:name=".seed.SeedActivity"
             android:exported="true"
             android:label="Seed Health Connect" />
+
+        <!-- Puts any state on the widgets: am broadcast -n com.hussainn7.equilibrium/.widget.WidgetLab -e state stale -->
+        <receiver
+            android:name=".widget.WidgetLab"
+            android:exported="true" />
     </application>
 </manifest>
