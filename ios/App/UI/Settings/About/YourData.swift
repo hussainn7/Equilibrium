@@ -30,6 +30,7 @@ struct YourData: View {
     private func share() {
         isPreparing = true
         remark = nil
+        ExportedFiles.remove()
         Task {
             // Lets the row show that it is working before a few megabytes are written.
             await Task.yield()
@@ -45,10 +46,23 @@ private struct ShareSheet: UIViewControllerRepresentable {
     let url: URL
 
     func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        let controller = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        controller.completionWithItemsHandler = { _, isDone, _, _ in if isDone { ExportedFiles.remove() } }
+        return controller
     }
 
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+/// The copies made for the share sheet. They hold everything, so they don't stay around.
+enum ExportedFiles {
+    static func remove() {
+        let files = FileManager.default
+        let all = (try? files.contentsOfDirectory(at: .temporaryDirectory, includingPropertiesForKeys: nil)) ?? []
+        for file in all where file.lastPathComponent.hasPrefix("Equilibrium ") && file.pathExtension == "json" {
+            try? files.removeItem(at: file)
+        }
+    }
 }
 
 /// A screen of its own is the confirmation: it says what goes and what stays.
@@ -91,6 +105,7 @@ struct ErasePage: View {
             // The sheet belongs to a screen that is about to go away.
             try? await Task.sleep(for: .milliseconds(450))
             await model.eraseEverything()
+            ExportedFiles.remove()
         }
     }
 }

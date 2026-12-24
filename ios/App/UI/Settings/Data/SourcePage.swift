@@ -78,6 +78,8 @@ struct SourcePage: View {
                 .padding(.vertical, 10)
             }
         }
+        // Another source starts at the top, where its name is.
+        .id(model.settings.source)
         .task(id: "\(model.settings.source) \(model.lastSync?.timeIntervalSince1970 ?? 0) \(model.days.count)") {
             found = await FoundData.count(model.days, log: model.syncLog, today: model.today)
         }

@@ -41,7 +41,7 @@ struct ScoresPage: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("How last night compares with your usual. Four things count:").type(.reason)
                     Statements(items: [
-                        "Heart rate variability, 40 %", "Resting heart rate, 25 %", "Sleep, 25 %", "Breathing rate, 10 %",
+                        "Heart rate variability, 40%", "Resting heart rate, 25%", "Sleep, 25%", "Breathing rate, 10%",
                     ])
                     Text("If one is missing, the others share its part. From 65 on it counts as high, below 45 as low.").type(.label).foregroundStyle(Palette.ink2)
                 }
@@ -71,6 +71,20 @@ struct ScoresPage: View {
 struct TypefacePage: View {
     @State private var license = ""
 
+    /// The file breaks its lines at 80 characters. Only its paragraphs are kept.
+    static func flowing(_ text: String) -> String {
+        text.replacingOccurrences(of: "\r\n", with: "\n")
+            .components(separatedBy: "\n\n")
+            .map { paragraph in
+                paragraph.split(separator: "\n").filter { !$0.hasPrefix("---") }
+                    // Headings are in capitals and keep a line of their own.
+                    .reduce(into: "") { $0 += $1 + ($1 == $1.uppercased() ? "\n" : " ") }
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+            .filter { !$0.isEmpty }
+            .joined(separator: "\n\n")
+    }
+
     var body: some View {
         DetailScreen(title: "Typeface") {
             Opening("National Park", "Drawn after the routed wooden signs in US national parks, by Andrea Herstowski and Ben Hoepner. Free under the SIL Open Font License.")
@@ -81,7 +95,7 @@ struct TypefacePage: View {
         }
         .task {
             guard let url = Bundle.main.url(forResource: "OFL", withExtension: "txt") else { return }
-            license = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+            license = Self.flowing((try? String(contentsOf: url, encoding: .utf8)) ?? "")
         }
     }
 }
