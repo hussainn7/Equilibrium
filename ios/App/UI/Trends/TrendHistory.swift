@@ -35,7 +35,13 @@ struct TrendDay: Hashable {
         vo2Max = summary.record.vo2Max
     }
 
-    var isOver: Bool { load.flatMap { load in range.map { load > $0.upperBound } } ?? false }
+    /// The load against its range, compared as both are shown. Nil when either is missing.
+    var state: BalanceState? {
+        guard let load = load?.rounded(), let range else { return nil }
+        return load > range.upperBound.rounded() ? .over : (load < range.lowerBound.rounded() ? .room : .balanced)
+    }
+
+    var isOver: Bool { state == .over }
 }
 
 /// Up to a year of days without holes in the calendar, oldest first and ending today.

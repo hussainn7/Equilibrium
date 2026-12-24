@@ -32,7 +32,7 @@ struct Reading: TimelineEntry {
     var vial: VialReading {
         guard let s = today else { return .empty }
         return VialReading(
-            load: s.load, low: s.targetLow, high: s.targetHigh, typical: s.typicalLoad,
+            load: s.load.rounded(), low: s.targetLow.rounded(), high: s.targetHigh.rounded(), typical: s.typicalLoad,
             state: s.state == .unknown ? .unknown : (s.learningNight == nil ? .known : .learning)
         )
     }

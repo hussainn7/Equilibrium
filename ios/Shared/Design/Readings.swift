@@ -1,11 +1,13 @@
 import Foundation
 
 extension VialReading {
+    /// Whole numbers, as they are written and as the state compares them. So a bubble never
+    /// contradicts its word.
     init(_ day: DaySummary) {
         let measured = !day.record.hrSamples.isEmpty || day.record.steps != nil || !day.record.workouts.isEmpty
         self.init(
-            load: measured || day.load.score > 0 ? day.load.score : nil,
-            low: day.balance.targetLow, high: day.balance.targetHigh,
+            load: measured || day.load.score > 0 ? day.load.score.rounded() : nil,
+            low: day.balance.targetLow.rounded(), high: day.balance.targetHigh.rounded(),
             typical: day.balance.typicalLoad ?? 40,
             state: day.recovery.map { $0.isCalibrating ? .learning : .known } ?? .unknown
         )

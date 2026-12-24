@@ -51,7 +51,7 @@ private struct WeekView: View {
     private func row(_ point: Snapshot.Point, _ snapshot: Snapshot) -> some View {
         let isToday = point.date == DayKey.string(from: reading.date), weight: CGFloat = isToday ? 650 : 500
         let vial = VialReading(
-            load: point.load, low: point.low ?? 0, high: point.high ?? 0, typical: snapshot.typicalLoad,
+            load: point.load?.rounded(), low: point.low?.rounded() ?? 0, high: point.high?.rounded() ?? 0, typical: snapshot.typicalLoad,
             state: point.low == nil ? .unknown : .known
         )
         return HStack(spacing: 0) {

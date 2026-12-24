@@ -8,6 +8,7 @@ import com.hussainn7.equilibrium.core.engine.Words
 import com.hussainn7.equilibrium.core.engine.Zone
 import com.hussainn7.equilibrium.core.model.DayKey
 import com.hussainn7.equilibrium.core.model.Night
+import com.hussainn7.equilibrium.core.model.rounded
 import com.hussainn7.equilibrium.ui.design.BalanceScale
 import com.hussainn7.equilibrium.ui.design.VialReading
 import java.time.Duration
@@ -56,7 +57,7 @@ class Reading(private val snapshot: Snapshot?, private val now: Instant, private
         VialReading.Empty
     } else {
         VialReading(
-            load = today.load, low = today.targetLow, high = today.targetHigh, typical = today.typicalLoad,
+            load = today.load.rounded(), low = today.targetLow.rounded(), high = today.targetHigh.rounded(), typical = today.typicalLoad,
             state = when {
                 today.state == BalanceState.UNKNOWN -> VialReading.State.UNKNOWN
                 today.learningNight != null -> VialReading.State.LEARNING
@@ -121,7 +122,7 @@ class Reading(private val snapshot: Snapshot?, private val now: Instant, private
         Day(
             name = DayKey.date(point.date)?.let(clock::weekday).orEmpty(),
             vial = VialReading(
-                load = point.load, low = low ?: 0.0, high = high ?: 0.0, typical = snapshot?.typicalLoad ?: 0.0,
+                load = point.load?.rounded(), low = low?.rounded() ?: 0.0, high = high?.rounded() ?: 0.0, typical = snapshot?.typicalLoad ?: 0.0,
                 state = if (low == null || high == null) VialReading.State.UNKNOWN else VialReading.State.KNOWN,
             ),
             word = if (point.load == null) NOTHING else Words.day(point.state, isToday),

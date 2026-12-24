@@ -93,7 +93,7 @@ struct LoadRangeChart: View {
         let known = days.filter { $0.load != nil && $0.range != nil }
         guard !known.isEmpty else { return "No ranges yet." }
         guard days.count <= 8, showsNumbers else {
-            let over = known.filter { ($0.load ?? 0) > ($0.range?.upperBound ?? 100) }.count
+            let over = known.filter { ($0.load ?? 0).rounded() > ($0.range?.upperBound ?? 100).rounded() }.count
             return "Above the range \(over) times out of \(known.count)."
         }
         return known.map { day in

@@ -87,14 +87,19 @@ struct PickerMonth: Identifiable {
         return grouped.keys.sorted().map { month(id: $0, keys: grouped[$0] ?? [], summaries, today: today) }
     }
 
+    /// Where the load is in the range: -1 and 1 are its ends.
+    private static func level(_ day: DaySummary) -> Double? {
+        let reading = VialReading(day), half = (reading.high - reading.low) / 2
+        guard day.balance.state != .unknown, !day.isLearning, half > 0, let load = reading.load else { return nil }
+        return (load - reading.low - half) / half
+    }
+
     private static func month(id: String, keys: [String], _ summaries: [String: DaySummary], today: String) -> PickerMonth {
         let calendar = Calendar.current
         let days = keys.enumerated().map { i, key -> Day in
-            let day = summaries[key], isKnown = day.map { $0.balance.state != .unknown && !$0.isLearning } ?? false
-            let half = day.map { ($0.balance.targetHigh - $0.balance.targetLow) / 2 } ?? 0
-            let level = isKnown && half > 0 ? day.map { ($0.balance.load - ($0.balance.targetLow + half)) / half } : nil
+            let day = summaries[key]
             return Day(
-                id: key, number: i + 1, isAvailable: day != nil || key == today, level: level,
+                id: key, number: i + 1, isAvailable: day != nil || key == today, level: day.flatMap(level),
                 word: day?.rangeWord(isToday: key == today) ?? "No data"
             )
         }
