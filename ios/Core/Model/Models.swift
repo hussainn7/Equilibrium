@@ -261,4 +261,7 @@ public struct JournalEntry: Codable, Hashable, Sendable {
         self.factors = factors
         self.note = note
     }
+
+    /// Answered, and nothing was different.
+    public var isNothing: Bool { factors.isEmpty && (note ?? "").isEmpty }
 }

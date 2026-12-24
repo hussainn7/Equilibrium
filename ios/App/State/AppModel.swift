@@ -312,7 +312,31 @@ final class AppModel {
     // MARK: Journal
 
     func setJournal(_ entry: JournalEntry) {
-        journal[entry.date] = entry.factors.isEmpty && (entry.note ?? "").isEmpty ? JournalEntry(date: entry.date) : entry
+        journal[entry.date] = entry.isNothing ? JournalEntry(date: entry.date) : entry
+        saveJournal()
+    }
+
+    /// Back to "not answered". A day marked "nothing" counts in comparisons, this one doesn't.
+    func clearJournal(on date: String) {
+        journal[date] = nil
+        saveJournal()
+    }
+
+    /// One tap on a chip. Taking the last one back leaves the day unanswered.
+    func toggle(_ factor: JournalFactor, on date: String) {
+        var entry = journal[date] ?? JournalEntry(date: date)
+        let wasOn = entry.factors.remove(factor) != nil
+        if !wasOn { entry.factors.insert(factor) }
+        if wasOn, entry.isNothing { clearJournal(on: date) } else { setJournal(entry) }
+    }
+
+    /// A tap on "Nothing": none of the factors applied. A second tap takes the answer back.
+    func toggleNothing(on date: String) {
+        let entry = journal[date]
+        if entry?.isNothing == true { clearJournal(on: date) } else { setJournal(JournalEntry(date: date, note: entry?.note)) }
+    }
+
+    private func saveJournal() {
         guard !isDemo else { return }
         let journal = journal
         Task { try? await store.save(journal: journal) }

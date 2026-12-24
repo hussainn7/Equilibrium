@@ -82,13 +82,13 @@ private struct DayNotes: View {
             Flow(spacing: 8, lineSpacing: 8) {
                 ForEach(JournalFactor.allCases) { factor in
                     let isOn = entry?.factors.contains(factor) ?? false
-                    Button(factor.label) { toggle(factor) }
+                    Button(factor.label) { model.toggle(factor, on: day) }
                         .buttonStyle(ChipStyle(isOn: isOn))
                         .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
                 // A day without any of them is what the others are compared with.
                 let isNone = entry?.factors.isEmpty ?? false
-                Button("None of these") { save(factors: []) }
+                Button("None of these") { model.toggleNothing(on: day) }
                     .buttonStyle(ChipStyle(isOn: isNone))
                     .accessibilityAddTraits(isNone ? .isSelected : [])
             }
@@ -131,19 +131,10 @@ private struct DayNotes: View {
         return words == "out of 100" ? "Your recovery \(morning) was \(recovery.score)." : "Your recovery \(morning) was \(recovery.score), \(words)."
     }
 
-    private func toggle(_ factor: JournalFactor) {
-        var factors = entry?.factors ?? []
-        if factors.remove(factor) == nil { factors.insert(factor) }
-        save(factors: factors)
-    }
-
-    private func save(factors: Set<JournalFactor>) {
-        model.setJournal(JournalEntry(date: day, factors: factors, note: entry?.note))
-    }
-
     private func saveLine() {
         let text = String(line.trimmingCharacters(in: .whitespacesAndNewlines).prefix(200))
         guard text != entry?.note ?? "" else { return }
-        model.setJournal(JournalEntry(date: day, factors: entry?.factors ?? [], note: text.isEmpty ? nil : text))
+        let changed = JournalEntry(date: day, factors: entry?.factors ?? [], note: text.isEmpty ? nil : text)
+        if changed.isNothing { model.clearJournal(on: day) } else { model.setJournal(changed) }
     }
 }

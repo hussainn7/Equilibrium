@@ -26,4 +26,14 @@ data class JournalEntry(
     val date: String,
     val factors: Set<JournalFactor> = emptySet(),
     val note: String? = null,
-)
+) {
+    /** Answered, and nothing was different. */
+    val isNothing: Boolean get() = factors.isEmpty() && note.isNullOrBlank()
+
+    /** One tap on a chip; null when that takes the last answer back. */
+    fun toggled(factor: JournalFactor): JournalEntry? {
+        val isOn = factor in factors
+        val next = copy(factors = if (isOn) factors - factor else factors + factor)
+        return next.takeUnless { isOn && it.isNothing }
+    }
+}

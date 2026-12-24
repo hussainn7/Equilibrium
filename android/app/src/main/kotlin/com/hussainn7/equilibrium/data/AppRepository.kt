@@ -155,11 +155,16 @@ class AppRepository(
         if (last == null || Duration.between(last, now()) > STALE_AFTER || accessChanged()) sync().join()
     }
 
-    fun saveJournal(entry: JournalEntry): Job = scope.launch {
+    fun saveJournal(entry: JournalEntry): Job = changeJournal { it + (entry.date to entry) }
+
+    /** Back to "not answered". A day marked "nothing" counts in comparisons, this one doesn't. */
+    fun clearJournal(date: String): Job = changeJournal { it - date }
+
+    private fun changeJournal(change: (Map<String, JournalEntry>) -> Map<String, JournalEntry>): Job = scope.launch {
         loading.join()
         guarded {
             lock.withLock {
-                _journal.update { it + (entry.date to entry) }
+                _journal.update(change)
                 if (!_settings.value.isDemo) store.saveJournal(_journal.value)
             }
         }

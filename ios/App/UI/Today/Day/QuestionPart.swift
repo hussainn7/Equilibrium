@@ -26,11 +26,9 @@ struct QuestionPart: View {
                     .padding(.top, -14)
                 Flow(spacing: 10, lineSpacing: 10) {
                     ForEach(factors) { factor in
-                        chip(factor.label, isOn: entry?.factors.contains(factor) == true) { toggle(factor) }
+                        chip(factor.label, isOn: entry?.factors.contains(factor) == true) { model.toggle(factor, on: morning) }
                     }
-                    chip("Nothing", isOn: entry.map { $0.factors.isEmpty && ($0.note ?? "").isEmpty } ?? false) {
-                        model.setJournal(JournalEntry(date: morning, note: entry?.note))
-                    }
+                    chip("Nothing", isOn: entry?.isNothing == true) { model.toggleNothing(on: morning) }
                     Button("More") { router.sheet = .notes(day: morning) }
                         .buttonStyle(QuietButtonStyle())
                         .padding(.horizontal, 8)
@@ -45,11 +43,5 @@ struct QuestionPart: View {
         Button(label, action: action)
             .buttonStyle(ChipStyle(isOn: isOn))
             .accessibilityAddTraits(isOn ? .isSelected : [])
-    }
-
-    private func toggle(_ factor: JournalFactor) {
-        var next = entry ?? JournalEntry(date: morning)
-        if next.factors.remove(factor) == nil { next.factors.insert(factor) }
-        model.setJournal(next)
     }
 }

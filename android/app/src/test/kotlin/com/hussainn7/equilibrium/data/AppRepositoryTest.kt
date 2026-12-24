@@ -110,6 +110,8 @@ class AppRepositoryTest {
         val repository = repository()
         repository.connect().join()
         repository.saveJournal(entry("2026-06-16")).join()
+        repository.saveJournal(entry("2026-06-10")).join()
+        repository.clearJournal("2026-06-10").join()
         repository.startDemo().join()
         repository.saveJournal(entry(today)).join()
         assertEquals(120, repository.days.value.size)
